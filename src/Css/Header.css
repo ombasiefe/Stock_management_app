@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    @apply relative bg-fixed;
+}
+
+/* Header container */
+#main-header-container {
+    @apply flex justify-between items-center text-[22px] p-2 mb-3 rounded-lg border border-white backdrop-blur-md relative bg-transparent mx-3 w-[98%] z-[5];
+    @apply md:w-auto;
+}
+
+/* Logo */
+#Logo {
+    @apply text-[24px] font-bold text-yellow-400 cursor-pointer;
+}
+
+/* Search bar wrapper */
+#Search-bar {
+    @apply flex gap-2 max-w-[350px] ml-[65vw] flex-1 cursor-pointer mb-1;
+}
+
+/* Search input */
+#Search-bar input {
+    @apply border border-white rounded text-[17px] italic px-2 py-1 bg-white focus:outline-none;
+}
+
+/* User avatar / menu */
+#User-avatar,
+#User_menu {
+    @apply mr-auto cursor-pointer;
+}
+
+/* Responsive (<=768px) */
+@media (max-width: 768px) {
+    #main-header-container {
+        @apply mx-[10px] backdrop-blur-md;
+    }
+
+    #User_menu {
+        @apply w-fit items-center;
+    }
+
+    #Search-bar {
+        @apply ml-[45vw];
+    }
+}
+
+/* Responsive (<=375px) */
+@media (max-width: 375px) {
+    #main-header-container {
+        @apply backdrop-blur-md ml-[100px] mr-[10px] w-[100vw];
+    }
+
+    #User_menu {
+        @apply w-fit items-center;
+    }
+
+    #Search-bar {
+        @apply ml-[20vw];
+    }
+
+    #Search-bar input {
+        @apply w-[100px];
+    }
+}

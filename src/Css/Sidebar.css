@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Sidebar Container === */
+.sidebar {
+    @apply flex flex-col w-[250px] h-[500px] bg-[#f4f4f4] p-5 text-center text-[20px] font-sans fixed left-0 rounded-lg ml-[5px] z-[6] overflow-y-auto overflow-x-hidden shadow-md;
+    @apply md:flex;
+}
+
+/* === Sidebar Item === */
+.sidebar_items {
+    @apply text-[20px] mr-[5px] mt-[10px] p-[5px] rounded-lg shadow-md;
+
+}
+
+/* Hover effects */
+.sidebar_items:hover {
+    @apply translate-x-[10px] transition-transform duration-300 cursor-pointer;
+}
+
+/* === Expand / Minimize Button === */
+.Sidebar-expand-minimze-btn {
+    @apply text-[30px] mt-[25px];
+
+}
+
+.Sidebar-expand-minimze-btn:hover {
+    @apply cursor-pointer;
+}
+
+#sidebarOpen_mobile_btn {
+    @apply md:visible text-[30px] mt-[25px] bg-white p-2 rounded-lg shadow-md cursor-pointer;
+    @apply md:block;
+    @apply fixed top-14 left-2 z-[7];
+    @apply md:hidden
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .sidebar {
+        @apply w-[200px];
+    }
+}

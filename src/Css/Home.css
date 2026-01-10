@@ -1,0 +1,21 @@
+body {
+    position: relative;
+    background-attachment: fixed;
+    overflow-x: hidden;
+
+}
+
+#Statistics_Card_container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+}
+
+#Stock_Infos_Card_container {
+    width: 100vw;
+    margin-top: 2%;
+    display: flex;
+    flex: 1;
+    overflow-x: scroll;
+    justify-content: space-between;
+}

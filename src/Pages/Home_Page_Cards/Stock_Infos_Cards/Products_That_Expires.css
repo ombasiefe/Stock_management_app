@@ -1,0 +1,20 @@
+#Card_View {
+    justify-content: center;
+    align-items: center;
+    margin-left: 10svw;
+    width: 30svw;
+    border: 1px solid white;
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    color: white;
+    padding: 5px, 3px, 0, 3px;
+    min-width: 450px;
+
+}
+
+table,
+th,
+td {
+    padding: 5px;
+    border: 1px solid white;
+}

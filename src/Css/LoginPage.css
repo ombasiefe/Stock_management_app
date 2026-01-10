@@ -1,0 +1,67 @@
+body {
+    text-align: center;
+    justify-items: center;
+    background-image: url("../images/warehouse-management.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+#Login_container {
+    width: 400px;
+    padding: 30px;
+    border: 1px solid black;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-size: 19px;
+    backdrop-filter: blur(3px);
+    align-items: center;
+    text-align: center;
+}
+
+#Login_container:hover {
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 10;
+}
+
+
+.Login_info {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    padding: 10px;
+    background-color: transparent;
+}
+
+.Login_info:hover {
+    cursor: pointer;
+}
+
+#login_btn {
+    width: 120px;
+    padding: 10px;
+    font-size: 17px;
+    border: 1px solid white;
+    border-radius: 10px;
+    background-color: transparent;
+    color: white;
+    margin-top: 10px;
+}
+
+#login_btn:hover {
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+
+#login_btn:active {
+    transform: translateX(10px);
+    transition: 10;
+}

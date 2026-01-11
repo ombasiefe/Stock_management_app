@@ -1,11 +1,9 @@
-/** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   corePlugins: {
-    preflight: false, // 🚫 disables Tailwind's CSS reset
+    preflight: false,
   },
   content: [
-    "./index.html",
+    "./public/index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
 }
-

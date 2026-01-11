@@ -1,8 +1,8 @@
 import React from 'react'
 import Sales_Charts from '../../Charts/Sales_Charts'
 const Search_prods = () => {
-    const from_date = document.getElementById('from_date').value;
-    const to_date = document.getElementById('to_date').value;
+    //const from_date = document.getElementById('from_date').value;
+    //const to_date = document.getElementById('to_date').value;
 }
 function Sales_Statistics() {
     return (
@@ -16,7 +16,7 @@ function Sales_Statistics() {
                 <button type="submit" className='ml-1' onClick={Search_prods}> Search</button>
             </div>
             <div>
-                <Sales_Charts fromDate={from_date} toDate={to_date} />
+                {/* <Sales_Charts fromDate={from_date} toDate={to_date} /> */}
             </div>
         </div>
     )

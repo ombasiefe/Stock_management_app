@@ -1,10 +1,10 @@
 import React from 'react'
-import BarChart from '../Charts/BarChart'
+import Sales_Statistics from './Statistics/Sales_Statistics'
 
 function Statistics() {
     return (
         <div>
-            <BarChart />
+            <Sales_Statistics />
         </div>
     )
 }

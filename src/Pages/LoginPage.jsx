@@ -13,7 +13,7 @@ function LoginPage() {
         axios.get(`http://localhost:8080/login/${username}/${password}`, { withCredentials: true })
             .then(res => {
                 if (res.data.user) {
-                    //localStorage.setItem("user_id", res.data.user.User_id)
+                    sessionStorage.setItem("user_id", res.data.user.User_id)
                     alert(`Welcome back ${username}`)
                     navigate('/my-dashboard');
                 } else {

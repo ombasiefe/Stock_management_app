@@ -7,6 +7,7 @@ import Home from './Pages/Home';
 import Sold_Products from './Pages/Sold_products/Sold_Products';
 import Supplied_Products from './Pages/Supplied_Products/Supplied_Products';
 import Sales_Statistics from './Pages/Statistics/Sales_Statistics';
+import { useEffect } from 'react';
 
 function App() {
 
@@ -14,7 +15,8 @@ function App() {
 
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<LoginPage />} />
+        {/* <Route path='/' element={<LoginPage />} /> */}
+        <Route path='/' element={<Dashboard />} />
         <Route path='/my-dashboard' element={<Dashboard />} >
           <Route index element={<Home />} />    //Default component
           <Route path='products' element={<All_Products />} />

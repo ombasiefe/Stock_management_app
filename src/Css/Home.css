@@ -1,21 +1,23 @@
-body {
-    position: relative;
-    background-attachment: fixed;
-    overflow-x: hidden;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+body {
+    @apply relative bg-fixed bg-cover overflow-x-hidden w-full;
 }
 
 #Statistics_Card_container {
-    display: flex;
-    justify-content: center;
-    gap: 4rem;
+    /* Stack on mobile, side-by-side on Medium screens (768px+) */
+    @apply flex flex-col md:flex-row justify-center items-center gap-6 md:gap-16 px-4;
 }
 
 #Stock_Infos_Card_container {
-    width: 100vw;
-    margin-top: 2%;
-    display: flex;
-    flex: 1;
-    overflow-x: scroll;
-    justify-content: space-between;
+    /* Allow horizontal scrolling while keeping cards in a line */
+    @apply flex flex-col flex-wrap md:flex-row overflow-hidden w-full mt-6 pb-4 gap-4;
+
+}
+
+/* Ensure individual cards inside the container don't shrink */
+#Stock_Infos_Card_container>* {
+    @apply flex-shrink-0 w-[280px] max-w-[85vw] md:w-[320px] sm:w-[200px] transition-transform;
 }

@@ -59,6 +59,16 @@ function Sidebar() {
         }
     }, []);
 
+    const Log_out = () => {
+        if (window.confirm("Are you sure to Log-Out")) {
+            navigate('/');
+            sessionStorage.removeItem("user_id");
+
+        } else {
+            return
+        }
+    }
+
     return (
         <div ><GoSidebarCollapse id='sidebarOpen_mobile_btn' style={{ visibility: mobileOpen ? 'visible' : 'hidden' }} onClick={showMobileView} />
             <div className='sidebar' id='sidebar-div' style={{ visibility: mobileOpen ? 'hidden' : 'visible' }}>
@@ -71,7 +81,7 @@ function Sidebar() {
                 <div className='sidebar_items' ><FaRegEdit /> <span >Edit products</span></div>
                 <div className='sidebar_items' ><FaBrain style={{ marginBottom: '-2px' }} /> <span >AI product_list</span> </div>
 
-                <div className='sidebar_items' style={{ bottom: '0', position: 'relative', marginBottom: '10px' }} ><TbLogout2 style={{ fontSize: '20px', marginBottom: '-2px' }} /> <span >Log-Out</span> </div>
+                <div className='sidebar_items' onClick={Log_out} style={{ bottom: '0', position: 'relative', marginBottom: '10px' }} ><TbLogout2 style={{ fontSize: '20px', marginBottom: '-2px' }} /> <span >Log-Out</span> </div>
             </div >
         </div>
     )

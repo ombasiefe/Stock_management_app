@@ -8,13 +8,16 @@ function All_Products() {
                 Setproducts(res.data)
                 console.log(res.data);
             })
-            .catch(err => console.error('Error fetching products:', err));
+            .catch(err => {
+                console.error('Error fetching products:', err)
+                alert("Error fetching products !");
+            });
     }, []);
 
     return (
-        <div className="text-white backdrop-blur-sm p-1 rounded-md" style={{ border: '1px solid white' }}>
+        <div className="text-white backdrop-blur-md p-1 rounded-md text-center w-fit justify-center items-center mx-2 sm:items-center" style={{ border: '1px solid white' }}>
             <h2>Products</h2>
-            <table className='table-auto md:table-auto '>
+            <table className='table-auto md:table-auto sm:table-auto '>
                 <thead>
                     <tr>
                         <th>Product Code</th>

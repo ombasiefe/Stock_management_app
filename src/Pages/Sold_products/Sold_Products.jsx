@@ -14,6 +14,7 @@ function Sold_Products() {
             })
             .catch(err => console.error('Error fetching Sold_products_date_based', err));
     }
+
     useEffect(() => {
         axios.get('http://localhost:8080/sold_products', { withCredentials: true })
             .then(res => {
@@ -24,38 +25,45 @@ function Sold_Products() {
     }, []);
 
     return (
-        <div className='text-white backdrop-blur-sm p-1 rounded-md ' style={{ border: '1px solid white' }}>
-            <h2>Sold Products</h2>
-            <div className='w-auto p-1 bg-white text-black rounded mx-16 justify-items-center space-x-4  '>
-                <label htmlFor="">From </label>
-                <input type="date" id='Sold_date_from' />
-                <label htmlFor=""> To </label>
-                <input type="date" id='Sold_date_to' />
-                <button type="submit" className='ml-2' onClick={getSold_products_Date_based}>Search</button>
+        <div className='text-white p-2 rounded-md w-full items-center' >
+            <h1 className='text-center text-2xl'>Sold Products</h1><br />
+            <div className=' p-1 bg-white text-black rounded gap-2 flex flex-wrap justify-center items-center shadow-md '>
+                <div className='w-fit items-center justify-center '>
+
+                    <label className='my-3'>From </label>
+                    <input type="date" id='Sold_date_from' className='input bg-gray-500' />
+                    <label className='my-3'> To </label>
+                    <input type="date" id='Sold_date_to' className='input bg-gray-500' />
+                    <button type="submit" className='ml-2 text-orange-400 bg-[#2C3B59] p-2 rounded-md self-center' onClick={getSold_products_Date_based}>Search</button>
+
+                </div>
+
             </div>
             <br />
-            <table>
-                <thead>
-                    <tr>
-                        <th>Sale Date</th>
-                        <th>Product Code</th>
-                        <th>Product Name</th>
-                        <th>Quantity</th>
-                        <th>Category</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {Sold_Products.map((sold_pr) => (
-                        <tr key={sold_pr.Prod_code}>
-                            <td>{sold_pr.sale_date}</td>
-                            <td>{sold_pr.Prod_code}</td>
-                            <td>{sold_pr.Prod_name}</td>
-                            <td>{sold_pr.Quantity}</td>
-                            <td>{sold_pr.Cat_name}</td>
+            <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+                <table className='table '>
+                    <thead>
+                        <tr>
+                            <th>Sale Date</th>
+                            <th>Product Code</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {Sold_Products.map((sold_pr) => (
+                            <tr key={sold_pr.Prod_code}>
+                                <td>{sold_pr.sale_date}</td>
+                                <td>{sold_pr.Prod_code}</td>
+                                <td>{sold_pr.Prod_name}</td>
+                                <td>{sold_pr.Quantity}</td>
+                                <td>{sold_pr.Cat_name}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }

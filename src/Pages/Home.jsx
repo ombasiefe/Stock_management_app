@@ -1,24 +1,26 @@
 import React from 'react'
-import Most_Salesstats from './Home_Page_Cards/Statistics_Cards/Most_Sales_stats';
-import '../Css/Home.css';
-import Last7days_Sales from './Home_Page_Cards/Statistics_Cards/Last7days_Sales';
-import Products_That_Expires from './Home_Page_Cards/Stock_Infos_Cards/Products_That_Expires';
+import Products_Number_Card from "./Home_Page_Cards/Info_Cards/Products_Number_Card"
+import Sold_Products_Number_Card from './Home_Page_Cards/Info_Cards/Sold_Products_Number_Card'
+import Low_Stock_Products_Card from './Home_Page_Cards/Info_Cards/Low_Stock_Products_Card'
+import Last7days_Sales from './Home_Page_Cards/Statistics_Cards/Last7days_Sales'
+import Most_Sales_stats from './Home_Page_Cards/Statistics_Cards/Most_Sales_stats'
+import Low_Stock_Products_Table from './Home_Page_Cards/Info_Cards/Low_Stock_Products_Table'
 function Home() {
     return (
-        <div className='flex flex-col gap-8 w-full max-w-7xl mx-auto p-4'>
-            <div id='Statistics_Card_container'>
-                <Most_Salesstats />
+        <div className='flex flex-col justify-between gap-4'>
+            <div className='flex md:flex-wrap md:justify-between  '>
+                <Products_Number_Card />
+                <Sold_Products_Number_Card />
+                <Low_Stock_Products_Card />
+            </div>
+            <div className='w-full flex justify-between gap-2 flex-wrap md:flex-nowrap  '>
                 <Last7days_Sales />
-
+                <Most_Sales_stats />
             </div>
-            <div id='Stock_Infos_Card_container'>
-                <Products_That_Expires />
-                <Products_That_Expires />
-                <Products_That_Expires />
-            </div>
+            <Low_Stock_Products_Table />
 
 
-        </div>
+        </div >
     )
 }
 

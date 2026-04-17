@@ -15,29 +15,30 @@ function All_Products() {
     }, []);
 
     return (
-        <div className="text-white backdrop-blur-md p-1 rounded-md text-center w-fit justify-center items-center mx-2 sm:items-center" style={{ border: '1px solid white' }}>
-            <h2>Products</h2>
-            <table className='table-auto md:table-auto sm:table-auto '>
-                <thead>
-                    <tr>
-                        <th>Product Code</th>
-                        <th>Product name</th>
-                        <th>Quantity</th>
-                        <th>Category</th>
-                    </tr>
-                </thead>
-                <tbody >
-                    {products.map((product) => (
-                        <tr key={product.prod_code}>
-                            <td >{product.prod_code}</td>
-                            <td >{product.prod_name}</td>
-                            <td >{product.quantity}</td>
-                            <td >{product.category}</td>
+        <div className="overflow-x-auto rounded-box  bg-base-100" >
+            <h1 className='text-center text-2xl text-white'>Products</h1><br />
+            <div className='border border-base-content/5 bg-base-100'>
+                <table className='table text-white'>
+                    <thead>
+                        <tr>
+                            <th>Product Code</th>
+                            <th>Product name</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
-
+                    </thead>
+                    <tbody >
+                        {products.map((product) => (
+                            <tr key={product.prod_code}>
+                                <td >{product.prod_code}</td>
+                                <td >{product.prod_name}</td>
+                                <td >{product.quantity}</td>
+                                <td >{product.category}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }

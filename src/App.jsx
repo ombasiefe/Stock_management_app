@@ -1,5 +1,5 @@
-import './App.css';
 import LoginPage from './Pages/LoginPage';
+import "./App.css"
 import Dashboard from './Components/Dashboard';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import All_Products from './Pages/View_Products/All_Products';
@@ -8,22 +8,29 @@ import Sold_Products from './Pages/Sold_products/Sold_Products';
 import Supplied_Products from './Pages/Supplied_Products/Supplied_Products';
 import Sales_Statistics from './Pages/Statistics/Sales_Statistics';
 import { useEffect } from 'react';
+import { Toaster } from 'react-hot-toast';
+import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';
 
 function App() {
 
   return (
 
     <BrowserRouter>
+      <Toaster position='top-center' />
       <Routes>
-        {/* <Route path='/' element={<LoginPage />} /> */}
-        <Route path='/' element={<Dashboard />} />
-        <Route path='/my-dashboard' element={<Dashboard />} >
-          <Route index element={<Home />} />    //Default component
+        <Route path='/' element={<LoginPage />} />
+        {/* <Route path='/' element={<Dashboard />} /> */}
+        {/* Parent Route */}
+        <Route path='/my-dashboard' element={<Dashboard />}>
+          {/* Index means this loads when the URL is exactly "/my-dashboard" */}
+          <Route index element={<Home />} />
+
+          {/* These will load at "/my-dashboard/products", etc. */}
           <Route path='products' element={<All_Products />} />
           <Route path='sold_products' element={<Sold_Products />} />
           <Route path='supplied_products' element={<Supplied_Products />} />
           <Route path='statistics' element={<Sales_Statistics />} />
-
+          <Route path='low_stock_products' element={<Low_Stock_Page />} />
         </Route>
       </Routes>
     </BrowserRouter>

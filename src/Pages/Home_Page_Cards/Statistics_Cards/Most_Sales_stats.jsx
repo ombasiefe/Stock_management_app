@@ -10,9 +10,10 @@ function Most_Sales_stats() {
             borderRadius: '10px',
             backdropFilter: 'blur(10px)',
             color: 'white',
-            padding: '10px'
+            padding: '10px',
+            minWidth: '400px'
         }}>
-            <h2>Most Sales</h2>
+            <h2>Sales By Category</h2>
             <Most_Sold_Categories />
         </div>
     )

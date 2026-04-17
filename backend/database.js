@@ -23,7 +23,7 @@ const pool = mysql.createPool({
         console.error("❌ MySQL connection failed!", err.message);
     }
 })();
-
+//GET METHODS 
 export async function Login(Username, Password) {
     const [user] = await pool.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
     return user.length > 0 ? user[0] : null;
@@ -46,10 +46,6 @@ export async function get_Sold_products_Date_Category_based(from_date, to_date, 
     const [sold_products_date_category_based] = await pool.query('SELECT * FROM Sold_products_View WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=?', [from_date, to_date, category]);
     return sold_products_date_category_based;
 }
-export async function getMost_Sold_Categories() {
-    const [most_sold_categories] = await pool.query('SELECT Cat_name, COUNT(Cat_name) AS Count FROM Sold_products_View GROUP BY Cat_name');
-    return most_sold_categories;
-}
 
 export async function getSupplied_products(user_id) {
     const [supplied_products] = await pool.query('SELECT * FROM Supplied_products_View  WHERE User_id=?', [user_id]);
@@ -59,4 +55,38 @@ export async function getSupplied_products(user_id) {
 export async function get_Supplied_products_Date_based(from_date, to_date) {
     const [supplied_products_date_based] = await pool.query('SELECT * FROM Supplied_products_View WHERE Sup_date BETWEEN  ? AND  ?', [from_date, to_date]);
     return supplied_products_date_based;
+}
+//Home page get APIs
+export async function get_Name(user_id) {
+    const [rows] = await pool.query(
+        "SELECT LEFT(UPPER(Username),1) AS Username FROM users WHERE User_id = ?",
+        [user_id]
+    );
+
+    if (rows.length === 0) {
+        return null;
+    }
+    return rows[0].Username;
+}
+export async function get_Low_Stock_Products(user_id) {
+    const [Low_Stock_products] = await pool.query(
+        "SELECT Products.Prod_code, Products.Prod_name, Users_products.Quantity, Users_products.Category FROM Products, Users_products WHERE User_id=? AND Products.Prod_code=Users_products.Prod_code AND Quantity<=10", [user_id]
+    );
+    console.log(Low_Stock_products)
+    return Low_Stock_products;
+}
+//Home page Charts APIs 
+export async function get_Sold_Products_Statistics(user_id) {
+    const [Sold_Products_Statistics] = await pool.query(
+        "SELECT DATE_FORMAT(Sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, Sales.User_id FROM sold_products, products,sales,users WHERE sold_products.Sal_ID=sales.Sal_ID AND sold_products.Prod_code=products.Prod_code AND sales.User_id=users.User_id AND Sales.User_id=?", [user_id]
+    );
+    console.log(Sold_Products_Statistics);
+    return Sold_Products_Statistics;
+}
+
+export async function getMost_Sold_Categories(user_id) {
+    const [most_sold_categories] = await pool.query(
+        "SELECT Cat_name, SUM(Quantity) AS Tot_Count FROM Sold_products_View WHERE User_id=? GROUP BY Cat_name", [user_id]);
+    console.log("Most sold_categories", most_sold_categories)
+    return most_sold_categories;
 }

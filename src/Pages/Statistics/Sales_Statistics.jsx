@@ -1,20 +1,23 @@
 import React from 'react'
 import Sales_Charts from '../../Charts/Sales_Charts'
 const Search_prods = () => {
-    //const from_date = document.getElementById('from_date').value;
-    //const to_date = document.getElementById('to_date').value;
+    //const from_date = document.getElementById('Statistics_from_date').value;
+    //const to_date = document.getElementById('Statistics_to_date').value;
 }
 function Sales_Statistics() {
     return (
         <div className='text-white'>
-            <h2>Sales Statistics</h2>
-            <div className='w-auto bg-white p-2 rounded text-black'>
-                <label > From </label>
-                <input type="date" id="from_date" />
-                <label > To </label>
-                <input type="date" id="to_date" />
-                <button type="submit" className='ml-1' onClick={Search_prods}> Search</button>
+            <h1 className='text-center text-2xl'>Statistics</h1><br />
+            <div className=' p-1 bg-white text-black rounded gap-2 flex flex-wrap justify-center items-center shadow-md '>
+                <div className='w-fit items-center justify-center '>
+                    <label className='my-3'>From </label>
+                    <input type="date" id='Statistics_date_from' className='input bg-gray-500' />
+                    <label className='my-3'> To </label>
+                    <input type="date" id='Statistics_date_to' className='input bg-gray-500' />
+                    <button type="submit" className='ml-2 text-orange-400 bg-[#2C3B59] p-2 rounded-md self-center' onClick={Search_prods}>Search</button>
+                </div>
             </div>
+            <br />
             <div>
                 {/* <Sales_Charts fromDate={from_date} toDate={to_date} /> */}
             </div>

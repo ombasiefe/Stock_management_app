@@ -20,7 +20,7 @@ app.use((req, res, next) => {
 });
 
 
-app.get('/login/:username/:password', async (req, res) => {
+app.post('/login/:username/:password', async (req, res) => {
     const { username, password } = req.params;
     try {
         const user = await Login(username, password);

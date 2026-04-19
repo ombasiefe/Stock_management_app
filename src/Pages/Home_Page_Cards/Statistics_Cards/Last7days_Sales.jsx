@@ -1,7 +1,12 @@
 import React from 'react'
 import LineChart from '../../../Charts/LineChart';
-
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 function Last7days_Sales() {
+    const dark = createTheme({
+        palette: {
+            mode: 'dark'
+        }
+    })
     return (
         <div style={{
             width: '100vw',
@@ -13,7 +18,9 @@ function Last7days_Sales() {
             minWidth: '400px',
         }} className='text-center'>
             <h2>Last 7 days Sales</h2>
-            <LineChart />
+            <ThemeProvider theme={dark}>
+                <LineChart />
+            </ThemeProvider>
         </div>
     )
 }

@@ -59,7 +59,7 @@ export async function get_Supplied_products_Date_based(from_date, to_date) {
 //Home page get APIs
 export async function get_Name(user_id) {
     const [rows] = await pool.query(
-        "SELECT LEFT(UPPER(Username),1) AS Username FROM users WHERE User_id = ?",
+        "SELECT LEFT(UPPER(Username),1) AS Username FROM Users WHERE User_id = ?",
         [user_id]
     );
 
@@ -70,7 +70,7 @@ export async function get_Name(user_id) {
 }
 export async function get_Low_Stock_Products(user_id) {
     const [Low_Stock_products] = await pool.query(
-        "SELECT Products.Prod_code, Products.Prod_name, Users_products.Quantity, Users_products.Category FROM Products, Users_products WHERE User_id=? AND Products.Prod_code=Users_products.Prod_code AND Quantity<=10", [user_id]
+        "SELECT Products.Prod_code, Products.Prod_name, Users_Products.Quantity, Users_Products.Category FROM Products, Users_Products WHERE User_id=? AND Products.Prod_code=Users_Products.Prod_code AND Quantity<=10", [user_id]
     );
     console.log(Low_Stock_products)
     return Low_Stock_products;
@@ -78,7 +78,7 @@ export async function get_Low_Stock_Products(user_id) {
 //Home page Charts APIs 
 export async function get_Sold_Products_Statistics(user_id) {
     const [Sold_Products_Statistics] = await pool.query(
-        "SELECT DATE_FORMAT(Sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, Sales.User_id FROM sold_products, products,sales,users WHERE sold_products.Sal_ID=sales.Sal_ID AND sold_products.Prod_code=products.Prod_code AND sales.User_id=users.User_id AND Sales.User_id=?", [user_id]
+        "SELECT DATE_FORMAT(Sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, Sales.User_id FROM Sold_products, Products,Sales,Users WHERE Sold_products.Sal_ID=Sales.Sal_ID AND Sold_products.Prod_code=Products.Prod_code AND Sales.User_id=Users.User_id AND Sales.User_id=?", [user_id]
     );
     console.log(Sold_Products_Statistics);
     return Sold_Products_Statistics;

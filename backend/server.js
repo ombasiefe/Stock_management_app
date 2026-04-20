@@ -1,4 +1,4 @@
-import app from "./App";
+import app from "./App.js";
 
 const PORT = process.env.PORT || 8080;
 

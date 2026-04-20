@@ -2,7 +2,7 @@ import mysql from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
-const pool = mysql.createPool({
+const connection = mysql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     port: process.env.DB_PORT,
@@ -11,7 +11,8 @@ const pool = mysql.createPool({
     charset: process.env.DB_CHARSET,
     waitForConnections: true,
     connectionLimit: 10
-}).promise();
+});
+export default connection;
 
 // await pool.query("SET NAMES utf8mb4;");
 (async () => {

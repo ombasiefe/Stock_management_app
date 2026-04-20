@@ -150,6 +150,4 @@ app.get('/sold_products_statistics', async (req, res) => {
     }
 })
 
-app.listen(8080, () => {
-    console.log('Server is running on port 8080');
-})
+export default app;

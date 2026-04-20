@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
+import API_URL from '../../api';
+
 function Sold_Products() {
     const [Sold_Products, SetSold_Products] = useState([]);
 
@@ -7,7 +9,7 @@ function Sold_Products() {
         const from_date = document.getElementById('Sold_date_from').value;
         const to_date = document.getElementById('Sold_date_to').value;
         console.log(from_date, to_date)
-        axios.get(`http://localhost:8080/sold_products_date_based/${from_date}/${to_date}`, { withCredentials: true })
+        axios.get(`${API_URL}/sold_products_date_based/${from_date}/${to_date}`, { withCredentials: true })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);
@@ -16,7 +18,7 @@ function Sold_Products() {
     }
 
     useEffect(() => {
-        axios.get('http://localhost:8080/sold_products', { withCredentials: true })
+        axios.get(`${API_URL}/sold_products`, { withCredentials: true })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);

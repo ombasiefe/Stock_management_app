@@ -6,7 +6,7 @@ import session from "express-session";
 const app = express();
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:3000",
+    origin: "*",
     credentials: true
 }));
 app.use(session({
@@ -18,7 +18,6 @@ app.use((req, res, next) => {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     next();
 });
-
 
 app.post('/login/:username/:password', async (req, res) => {
     const { username, password } = req.params;

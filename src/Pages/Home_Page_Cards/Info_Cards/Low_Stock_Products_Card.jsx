@@ -4,12 +4,13 @@ import axios from 'axios';
 import { BiRightDownArrowCircle } from "react-icons/bi";
 import { IoIosWarning } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
+import API_URL from '../../../api';
 
 function Low_Stock_Products_Card() {
     const nav = useNavigate();
     const [Low_Stock_Num, Set_Low_Stock_Num] = useState(null)
     useEffect(() => {
-        axios.get('http://localhost:8080/low_stock_products', { withCredentials: true })
+        axios.get(`${API_URL}/low_stock_products`, { withCredentials: true })
             .then(res => {
                 const low_stock_product_num = res.data.length;
                 Set_Low_Stock_Num(low_stock_product_num)

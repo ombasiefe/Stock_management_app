@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import API_URL from '../../api';
 function All_Products() {
     const [products, Setproducts] = useState([]);
     useEffect(() => {
-        axios.get('http://localhost:8080/products', { withCredentials: true })
+        axios.get(`${API_URL}/products`, { withCredentials: true })
             .then(res => {
                 Setproducts(res.data)
                 console.log(res.data);

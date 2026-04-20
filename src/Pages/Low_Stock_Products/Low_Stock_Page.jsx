@@ -1,10 +1,12 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import toast from 'react-hot-toast'
+import toast from 'react-hot-toast';
+import API_URL from '../../api';
+
 function Low_Stock_Page() {
     const [low_stock_prods, Set_low_stock_prods] = useState([])
     useEffect(() => {
-        axios.get('http://localhost:8080/low_stock_products', { withCredentials: true })
+        axios.get(`${API_URL}/low_stock_products`, { withCredentials: true })
             .then(res => {
                 console.log(res.data);
                 Set_low_stock_prods(res.data);

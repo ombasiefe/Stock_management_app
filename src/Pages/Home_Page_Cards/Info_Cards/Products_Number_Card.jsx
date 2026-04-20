@@ -3,12 +3,13 @@ import axios from 'axios';
 import { AiFillProduct } from "react-icons/ai";
 import { BiRightDownArrowCircle } from 'react-icons/bi';
 import { useNavigate } from 'react-router-dom';
+import API_URL from '../../../api';
 
 function Products_Number_Card() {
     const [product_Number, SetProduct_number] = useState(null);
     const nav = useNavigate();
     useEffect(() => {
-        axios.get('http://localhost:8080/products', { withCredentials: true })
+        axios.get(`${API_URL}/products`, { withCredentials: true })
             .then(res => {
                 const product_num = res.data.length;
                 SetProduct_number(product_num)

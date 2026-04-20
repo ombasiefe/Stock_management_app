@@ -4,13 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { FaRegUser, FaLock } from "react-icons/fa";
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import API_URL from '../api';
 function LoginPage() {
     const navigate = useNavigate();
     //    const [Login, Set_Login] = useState(false);
     const User_Login = () => {
         const username = document.getElementById('username_field').value;
         const password = document.getElementById('password_field').value;
-        axios.get(`http://localhost:8080/login/${username}/${password}`, { withCredentials: true })
+        axios.get(`${API_URL}/login/${username}/${password}`, { withCredentials: true })
             .then(res => {
                 if (res.data.user) {
                     sessionStorage.setItem("user_id", res.data.user.User_id)

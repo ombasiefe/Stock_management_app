@@ -20,6 +20,22 @@ app.use((req, res, next) => {
     next();
 });
 
+app.get('/test-db', async (req, res) => {
+    try {
+        const result = await getAll_Products(1);
+        res.json({
+            message: "Backend + DB working !",
+            data: result
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            error: "Database connection failed"
+        });
+    }
+
+})
+
 app.post('/login/:username/:password', async (req, res) => {
     const { username, password } = req.params;
     try {

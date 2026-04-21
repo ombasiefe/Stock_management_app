@@ -17,7 +17,7 @@ export default connection;
 // await pool.query("SET NAMES utf8mb4;");
 (async () => {
     try {
-        const conn = await pool.getConnection();
+        const conn = await connection.getConnection();
         console.log("✅ MySQL connected successfully");
         conn.release();
     } catch (err) {
@@ -26,12 +26,12 @@ export default connection;
 })();
 //GET METHODS 
 export async function Login(Username, Password) {
-    const [user] = await pool.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
+    const [user] = await connection.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
     return user.length > 0 ? user[0] : null;
 }
 
 export async function getAll_Products(user_id) {
-    const [products] = await pool.query('SELECT * FROM All_products_view WHERE User_id=?', [user_id]);
+    const [products] = await connection.query('SELECT * FROM All_products_view WHERE User_id=?', [user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {

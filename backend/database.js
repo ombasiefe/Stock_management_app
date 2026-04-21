@@ -2,7 +2,7 @@ import mysql from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
-const connection = mysql.createConnection({
+const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     port: process.env.DB_PORT,
@@ -12,10 +12,10 @@ const connection = mysql.createConnection({
     waitForConnections: true,
     connectionLimit: 10
 });
-export default connection;
+export default pool;
 
 // await pool.query("SET NAMES utf8mb4;");
-(async () => {
+/*(async () => {
     try {
         const conn = await connection.getConnection();
         console.log("✅ MySQL connected successfully");
@@ -23,15 +23,15 @@ export default connection;
     } catch (err) {
         console.error("❌ MySQL connection failed!", err.message);
     }
-})();
+})();*/
 //GET METHODS 
 export async function Login(Username, Password) {
-    const [user] = await connection.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
+    const [user] = await pool.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
     return user.length > 0 ? user[0] : null;
 }
 
 export async function getAll_Products(user_id) {
-    const [products] = await connection.query('SELECT * FROM All_products_view WHERE User_id=?', [user_id]);
+    const [products] = await pool.query('SELECT * FROM All_products_view WHERE User_id=?', [user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {

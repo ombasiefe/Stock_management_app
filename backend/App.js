@@ -2,14 +2,11 @@ import express from "express";
 import cors from 'cors';
 import { Login, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
 import session from "express-session";
+import pool from "./database.js";
 
 const app = express();
 app.use(express.json());
-app.use(cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true
-}));
+app.use(cors({ origin: "*" }));
 app.use(session({
     secret: 'secret_user_id',
     resave: false,

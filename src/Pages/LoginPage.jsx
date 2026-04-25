@@ -8,26 +8,30 @@ import API_URL from '../api';
 function LoginPage() {
     const navigate = useNavigate();
     //    const [Login, Set_Login] = useState(false);
-    const User_Login = () => {
+    const User_Login = async () => {
         const username = document.getElementById('username_field').value;
         const password = document.getElementById('password_field').value;
-        axios.get(`${API_URL}/login/${username}/${password}`, { withCredentials: true })
-            .then(res => {
-                if (res.data.user) {
-                    sessionStorage.setItem("user_id", res.data.user.User_id)
-                    toast.success("Loged-in Successfully !")
-                    toast((t) => (
-                        <span>Welcome Back <b>{username}</b></span>
-                    ))
-                    navigate('/my-dashboard');
-                } else {
-                    toast.error('Invalid username or password !');
-                }
-            })
-            .catch(err => {
-                toast.error('User not found, Invalid username or password !');
-                console.error('Login error:', err);
+
+        try {
+            const res = await axios.post(`${API_URL}/login`, {
+                username,
+                password
             });
+
+            if (res.data.token) {
+                localStorage.setItem("token", res.data.token);
+                toast.success("Logged in Successfully !");
+                toast((t) => {
+                    <span>Welcome Back <b>{username}</b></span>
+                });
+            }
+            else {
+                toast.error("Invalid Username or Password !");
+            }
+        } catch (err) {
+            toast.error('Login failed !');
+            console.error("Login error !", err);
+        }
     }
     return (
         <div>

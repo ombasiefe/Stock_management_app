@@ -4,7 +4,9 @@ import API_URL from '../../api';
 function All_Products() {
     const [products, Setproducts] = useState([]);
     useEffect(() => {
-        axios.get(`${API_URL}/products`, { withCredentials: true })
+        axios.get(`${API_URL}/products`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+        })
             .then(res => {
                 Setproducts(res.data)
                 console.log(res.data);

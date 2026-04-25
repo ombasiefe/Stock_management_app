@@ -1,7 +1,6 @@
 import express from "express";
 import cors from 'cors';
 import { Login, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
-import pool from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
@@ -11,15 +10,16 @@ const app = express();
 app.use(express.json());
 app.use(cors({ origin: "*" }));
 
-app.use((req, res, next) => {
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    next();
-});
+
 const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+    console.error("JWT_SECRET is missing in .env");
+    process.exit(1);
+}
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader) {
+    if (!authHeader || !authHeader.startsWith("Bearer")) {
         return res.status(401).json({ error: "No token provided" });
     }
     const token = authHeader.split(" ")[1];
@@ -73,7 +73,7 @@ app.post('/login', async (req, res) => {
 });
 
 //Get all products from Table Products 
-app.get('/products/', verifyToken, async (req, res) => {
+app.get('/products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
         const products = await getAll_Products(user);

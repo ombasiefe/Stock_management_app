@@ -1,21 +1,36 @@
 import express from "express";
 import cors from 'cors';
 import { Login, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
-import session from "express-session";
 import pool from "./database.js";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(cors({ origin: "*" }));
-app.use(session({
-    secret: 'secret_user_id',
-    resave: false,
-    saveUninitialized: false
-}));
+
 app.use((req, res, next) => {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     next();
 });
+const JWT_SECRET = process.env.JWT_SECRET;
+
+const verifyToken = (req, res, next) => {
+    const authHeader = req.headers.authorization;
+    if (!authHeader) {
+        return res.status(401).json({ error: "No token provided" });
+    }
+    const token = authHeader.split(" ")[1];
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET);
+        req.user = decoded;
+        next();
+    } catch (err) {
+        return res.status(403).json({ error: "Invalid token" })
+    }
+};
 
 app.get('/test-db', async (req, res) => {
     try {
@@ -33,24 +48,33 @@ app.get('/test-db', async (req, res) => {
 
 })
 
-app.post('/login/:username/:password', async (req, res) => {
-    const { username, password } = req.params;
+app.post('/login', async (req, res) => {
+    const { username, password } = req.body;
     try {
         const user = await Login(username, password);
-        req.session.user_id = user.User_id;
-        console.log("Session saved user_id=", req.session.user_id)
-        res.json({ user });
+
+        if (!user) {
+            return res.status(401).json({ error: "Invalid credentials !" });
+        }
+        const token = jwt.sign(
+            { user_id: user.User_id },
+            JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        res.json({
+            message: "Login Successful",
+            token
+        });
     } catch (err) {
         console.error(err);
-        res.status(500).json({ user: null });
+        res.status(500).json({ error: "Login error" });
     }
 });
+
 //Get all products from Table Products 
-app.get('/products/', async (req, res) => {
-    const user = req.session.user_id;
-    if (!user) {
-        return res.status(401).json({ error: 'Nothing authenticated' });
-    }
+app.get('/products/', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     try {
         const products = await getAll_Products(user);
         res.json(products);
@@ -60,22 +84,19 @@ app.get('/products/', async (req, res) => {
     }
 });
 
-app.get('/sold_products', async (req, res) => {
-    const user = req.session.user_id;
-    if (!user) {
-        return res.status(401).json({ error: 'Nothing authenticated' });
-    }
+app.get('/sold_products', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     try {
         const sold_products = await getAll_Sold_products(user);
-        res.send(sold_products);
+        res.json(sold_products);
     }
     catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Database Error feching sold products !' });
     }
 });
-app.get('/sold_products_date_based/:from_date/:to_date', async (req, res) => {
-    const user = req.session.user_id;
+app.get('/sold_products_date_based/:from_date/:to_date', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     const { from_date, to_date } = req.params;
     try {
         const sold_products_date_based = await get_Sold_products_Date_based(from_date, to_date, user);
@@ -86,14 +107,19 @@ app.get('/sold_products_date_based/:from_date/:to_date', async (req, res) => {
     }
 });
 
-app.get('/most_sold_categories', async (req, res) => {
-    const user = req.session.user_id;
-    const most_sold_categories = await getMost_Sold_Categories(user);
-    res.send(most_sold_categories);
+app.get('/most_sold_categories', verifyToken, async (req, res) => {
+    try {
+        const user = req.user.user_id;
+        const most_sold_categories = await getMost_Sold_Categories(user);
+        res.json(most_sold_categories);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching most sold categories');
+    }
 });
 
-app.get('/supplied_products', async (req, res) => {
-    const user = req.session.user_id;
+app.get('/supplied_products', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     try {
         const supplied_products = await getSupplied_products(user);
         res.json(supplied_products);
@@ -103,8 +129,8 @@ app.get('/supplied_products', async (req, res) => {
     }
 });
 
-app.get('/supplied_products_date_based/:from_date/:to_date', async (req, res) => {
-    const user = req.session.user_id;
+app.get('/supplied_products_date_based/:from_date/:to_date', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     const { from_date, to_date } = req.params;
     try {
         const supplied_products_date_based = await get_Supplied_products_Date_based(from_date, to_date, user);
@@ -126,12 +152,9 @@ app.get('/supplied_products_date_based/:from_date/:to_date', async (req, res) =>
     }
 });*/
 
-app.get(['/profile', '/profile/'], async (req, res) => {
-    const user = req.session.user_id;
-    console.log("Session in /profile:", req.session)
-    if (!user) {
-        return res.status(401).json({ error: 'Nothing authenticated' });
-    }
+app.get(['/profile', '/profile/'], verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+
     try {
         const name = await get_Name(user);
         res.json({ name });
@@ -141,8 +164,8 @@ app.get(['/profile', '/profile/'], async (req, res) => {
     }
 });
 
-app.get('/low_stock_products', async (req, res) => {
-    const user = req.session.user_id;
+app.get('/low_stock_products', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     try {
         const low_stock_products = await get_Low_Stock_Products(user);
         res.json(low_stock_products);
@@ -152,8 +175,8 @@ app.get('/low_stock_products', async (req, res) => {
     }
 })
 
-app.get('/sold_products_statistics', async (req, res) => {
-    const user = req.session.user_id;
+app.get('/sold_products_statistics', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
     try {
         const sold_products_statistics = await get_Sold_Products_Statistics(user);
         res.json(sold_products_statistics);

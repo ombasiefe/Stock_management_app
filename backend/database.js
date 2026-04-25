@@ -43,8 +43,8 @@ export async function get_Sold_products_Date_based(from_date, to_date, user_id) 
     return sold_products_date_based;
 }
 
-export async function get_Sold_products_Date_Category_based(from_date, to_date, category) {
-    const [sold_products_date_category_based] = await pool.query('SELECT * FROM Sold_products_View WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=?', [from_date, to_date, category]);
+export async function get_Sold_products_Date_Category_based(from_date, to_date, category, user_id) {
+    const [sold_products_date_category_based] = await pool.query('SELECT * FROM Sold_products_View WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=? AND User_id=?', [from_date, to_date, category, user_id]);
     return sold_products_date_category_based;
 }
 
@@ -53,8 +53,8 @@ export async function getSupplied_products(user_id) {
     return supplied_products;
 }
 
-export async function get_Supplied_products_Date_based(from_date, to_date) {
-    const [supplied_products_date_based] = await pool.query('SELECT * FROM Supplied_products_View WHERE Sup_date BETWEEN  ? AND  ?', [from_date, to_date]);
+export async function get_Supplied_products_Date_based(from_date, to_date, user_id) {
+    const [supplied_products_date_based] = await pool.query('SELECT * FROM Supplied_products_View WHERE Sup_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
     return supplied_products_date_based;
 }
 //Home page get APIs

@@ -8,7 +8,7 @@ function Supplied_Products() {
     const Supplied_products_date_based = () => {
         const from_date = document.getElementById('Supplied_date_from').value;
         const to_date = document.getElementById('Supplied_date_to').value;
-        axios.get(`${API_URL}/supplied_products_date_based/${from_date}/${to_date}`, { withCredentials: true })
+        axios.get(`${API_URL}/supplied_products_date_based/${from_date}/${to_date}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
             .then(res => {
                 Set_Supplied_Products(res.data);
             })

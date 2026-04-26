@@ -1,10 +1,11 @@
 import axios, { Axios } from 'axios'
 import React, { useEffect, useState } from 'react'
+import API_URL from '../api';
 function Profile() {
     const [name, SetName] = useState("");
     useEffect(() => {
-        axios.get("http://localhost:8080/profile", {
-            withCredentials: true
+        axios.get(`${API_URL}/profile`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
         })
             .then(res => {
                 const u_name = res.data.name;

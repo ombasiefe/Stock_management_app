@@ -9,7 +9,7 @@ function Sold_Products() {
         const from_date = document.getElementById('Sold_date_from').value;
         const to_date = document.getElementById('Sold_date_to').value;
         console.log(from_date, to_date)
-        axios.get(`${API_URL}/sold_products_date_based/${from_date}/${to_date}`, { withCredentials: true })
+        axios.get(`${API_URL}/sold_products_date_based/${from_date}/${to_date}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);

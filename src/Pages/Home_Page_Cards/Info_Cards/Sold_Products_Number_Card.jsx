@@ -10,7 +10,7 @@ function Sold_Products_Number_Card() {
     const nav = useNavigate();
     const [sold_product_Number, Set_SoldProduct_number] = useState(null);
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products`, { withCredentials: true })
+        axios.get(`${API_URL}/sold_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
             .then(res => {
                 const sold_product_num = res.data.length;
                 Set_SoldProduct_number(sold_product_num)

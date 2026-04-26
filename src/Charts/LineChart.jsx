@@ -2,6 +2,7 @@ import * as React from 'react';
 import { LineChart as Sales_Statistics } from '@mui/x-charts/LineChart';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import API_URL from '../api';
 
 const margin = { right: 24 };
 // const FoodsData = [4000, 3000, 2000, 2780, 1890, 2390, 3490];
@@ -16,7 +17,7 @@ export default function SimpleLineChart() {
     const [SpecialProducts, Set_SpecialProducts] = useState([]);
     const [SaleDates, Set_SaleDates] = useState([])
     useEffect(() => {
-        axios.get('http://localhost:8080/sold_products_statistics', { withCredentials: true })
+        axios.get(`${API_URL}/sold_products_statistics`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
             .then(res => {
                 const all_products = res.data;
                 const categories = all_products

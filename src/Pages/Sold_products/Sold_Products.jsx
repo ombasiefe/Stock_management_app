@@ -18,7 +18,7 @@ function Sold_Products() {
     }
 
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products`, { withCredentials: true })
+        axios.get(`${API_URL}/sold_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);

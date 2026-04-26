@@ -18,7 +18,7 @@ function Low_Stock_Page() {
     })
     return (
         <div className='text-white p-2 rounded-md w-full items-center'>
-            <h1 className='text-center text-2xl'>Supplied Products</h1><br />
+            <h1 className='text-center text-2xl'>Low Stock Products</h1><br />
             <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
                 <table className='table '>
                     <thead>

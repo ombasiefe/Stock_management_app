@@ -24,6 +24,7 @@ function LoginPage() {
                 toast((t) => {
                     <span>Welcome Back <b>{username}</b></span>
                 });
+                navigate("/my-dashboard");
             }
             else {
                 toast.error("Invalid Username or Password !");

@@ -16,7 +16,7 @@ function Sidebar({ children }) {
     const Log_out = () => {
         if (window.confirm("Are you sure to Log-out?")) {
             localStorage.clear();
-            navigate("/", { replace: true });
+            window.location.replace('/');
             toast("See you Soon !", { icon: '👋' });
         }
     }

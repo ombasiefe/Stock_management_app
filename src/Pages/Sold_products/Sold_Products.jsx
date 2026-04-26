@@ -33,9 +33,9 @@ function Sold_Products() {
                 <div className='w-fit items-center justify-center '>
 
                     <label className='my-3'>From </label>
-                    <input type="date" id='Sold_date_from' className='input bg-gray-500' />
+                    <input type="date" id='Sold_date_from' className='input bg-gray-500 text-black' />
                     <label className='my-3'> To </label>
-                    <input type="date" id='Sold_date_to' className='input bg-gray-500' />
+                    <input type="date" id='Sold_date_to' className='input bg-gray-500 text-black' />
                     <button type="submit" className='ml-2 text-orange-400 bg-[#2C3B59] p-2 rounded-md self-center' onClick={getSold_products_Date_based}>Search</button>
 
                 </div>

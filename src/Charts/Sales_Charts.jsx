@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { LineChart as Sales_statistics_Chart } from '@mui/x-charts'
 import axios from 'axios';
+import API_URL from '../api';
 export default function Sales_Charts({ fromDate, toDate }) {
     const [Chart_data, Set_Chart_data] = useState([]);
     useEffect(() => {
 
-        axios.get(`http://localhost:8080/sold_products_date_based/${fromDate}/${toDate}`)
+        axios.get(`${API_URL}/sold_products_date_based/${fromDate}/${toDate}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 Set_Chart_data(res.data);
             })

@@ -6,7 +6,7 @@ import API_URL from '../../api';
 function Low_Stock_Page() {
     const [low_stock_prods, Set_low_stock_prods] = useState([])
     useEffect(() => {
-        axios.get(`${API_URL}/low_stock_products`, { withCredentials: true })
+        axios.get(`${API_URL}/low_stock_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 console.log(res.data);
                 Set_low_stock_prods(res.data);

@@ -10,7 +10,7 @@ function Low_Stock_Products_Card() {
     const nav = useNavigate();
     const [Low_Stock_Num, Set_Low_Stock_Num] = useState(null)
     useEffect(() => {
-        axios.get(`${API_URL}/low_stock_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
+        axios.get(`${API_URL}/low_stock_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 const low_stock_product_num = res.data.length;
                 Set_Low_Stock_Num(low_stock_product_num)

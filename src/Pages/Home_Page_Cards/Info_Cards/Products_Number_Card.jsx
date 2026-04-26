@@ -9,7 +9,7 @@ function Products_Number_Card() {
     const [product_Number, SetProduct_number] = useState(null);
     const nav = useNavigate();
     useEffect(() => {
-        axios.get(`${API_URL}/products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` })
+        axios.get(`${API_URL}/products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 const product_num = res.data.length;
                 SetProduct_number(product_num)

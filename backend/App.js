@@ -8,7 +8,12 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
-app.use(cors({ origin: "https://stock-management-app-five.vercel.app" }));
+app.use(cors({
+    origin: ["https://stock-management-app-five.vercel.app",
+        "http://localhost:3000"
+    ],
+    credentials: true
+}));
 
 
 const JWT_SECRET = process.env.JWT_SECRET;

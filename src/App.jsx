@@ -10,6 +10,7 @@ import Sales_Statistics from './Pages/Statistics/Sales_Statistics';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';
+import Add_products from './Pages/Add_products/Add_products';
 
 function App() {
 
@@ -31,6 +32,7 @@ function App() {
           <Route path='supplied_products' element={<Supplied_Products />} />
           <Route path='statistics' element={<Sales_Statistics />} />
           <Route path='low_stock_products' element={<Low_Stock_Page />} />
+          <Route path='add_products' element={<Add_products />} />
         </Route>
       </Routes>
     </BrowserRouter>

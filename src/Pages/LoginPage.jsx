@@ -21,9 +21,11 @@ function LoginPage() {
             if (res.data.token) {
                 localStorage.setItem("token", res.data.token);
                 toast.success("Logged in Successfully !");
-                toast((t) => {
-                    <span>Welcome Back <b>{username}</b></span>
-                });
+                toast.custom((t) => (
+                    <div>
+                        <span>Welcome Back <b>{username}</b></span>
+                    </div>
+                ));
                 navigate("/my-dashboard");
             }
             else {

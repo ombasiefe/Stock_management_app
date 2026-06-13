@@ -1,10 +1,21 @@
-import express from "express";
+import express, { text } from "express";
 import cors from 'cors';
 import { Login, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+// Google cloud vision API Setup
+import multer from "multer";
+import vision from "@google-cloud/vision";
 
 dotenv.config();
+
+const upload = multer();
+const credentials = JSON.parse(
+    process.env.GOOGLE_APPLICATION_CREDENTIALS
+);
+const client = new vision.ImageAnnotatorClient({
+    credentials,
+});
 
 const app = express();
 app.use(express.json());
@@ -190,5 +201,33 @@ app.get('/sold_products_statistics', verifyToken, async (req, res) => {
         res.status(500).json({ error: "Database Error fetching Sold_products Statistics !" });
     }
 })
+
+app.post("/api/google-ocr",
+    verifyToken, upload.single("image"),
+    async (req, res) => {
+        try {
+            const [result] = await client.documentTextDetection({
+                image: {
+                    content: req.file.buffer,
+                },
+            });
+            const extractedText = result.fullTextAnnotation?.text || "";
+            res.json({ success: true, text: extractedText });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                success: false,
+                error: "OCR failed"
+            });
+        }
+    }
+)
+
+app.get("/vision-test", async (req, res) => {
+    res.json({
+        googleCredentialsIsLoaded:
+            !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
+    });
+});
 
 export default app;

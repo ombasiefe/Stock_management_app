@@ -5,6 +5,7 @@ import { BsGraphUpArrow } from "react-icons/bs";
 import { FaRegEdit, FaBrain, FaShoppingBasket, FaTruck } from "react-icons/fa";
 import { TbLogout2 } from "react-icons/tb";
 import { IoIosWarning } from "react-icons/io";
+import { MdOutlineAddBusiness } from "react-icons/md";
 
 import Logo from "../images/Smartventory_Logo._Horizontalpng-removebg-preview(1).png"
 import Profile from './Profile';
@@ -20,8 +21,6 @@ function Sidebar({ children }) {
             toast("See you Soon !", { icon: '👋' });
         }
     }
-
-
     return (
         <div className="drawer lg:drawer-open">
             <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
@@ -88,6 +87,12 @@ function Sidebar({ children }) {
                             <button onClick={() => navigate("/my-dashboard/low_stock_products")}>
                                 <IoIosWarning />
                                 <span>Low Stock Products</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onClick={() => navigate("/my-dashboard/add_products")}>
+                                <MdOutlineAddBusiness />
+                                <span>Add Products</span>
                             </button>
                         </li>
                         <li>

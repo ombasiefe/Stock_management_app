@@ -24,9 +24,9 @@ function Add_products() {
                 formData,
                 {
                     headers: {
-                        "Content-Type": "multipart/form-data"
-                    },
-                    withCredentials: true
+                        "Content-Type": "multipart/form-data",
+                        "Authorization": `Bearer ${token}`
+                    }
                 }
             );
             console.log(res.data)

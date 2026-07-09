@@ -17,12 +17,16 @@ function Add_products() {
         try {
             const formData = new FormData();
             formData.append("image", image)
+
+            const token = localStorage.getItem("token")
+
             const res = axios.post(`${API_URL}/api/google-ocr`,
                 formData,
                 {
                     headers: {
                         "Content-Type": "multipart/form-data"
-                    }
+                    },
+                    withCredentials: true
                 }
             );
             console.log(res.data)

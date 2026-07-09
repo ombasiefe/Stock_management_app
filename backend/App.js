@@ -217,7 +217,7 @@ app.post("/api/google-ocr",
             console.error(error);
             res.status(500).json({
                 success: false,
-                error: "OCR failed"
+                error: error.message
             });
         }
     }

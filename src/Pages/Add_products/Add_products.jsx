@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
 import API_URL from "../../api"
+import { AiOutlineBarcode } from "react-icons/ai";
+import { AiOutlineProduct } from "react-icons/ai";
+import { MdNumbers } from "react-icons/md";
+
 
 function Add_products() {
     const [image, setImage] = useState(null);
@@ -52,9 +56,9 @@ function Add_products() {
     }, [])
 
     return (
-        <div>
-            <h1>Add products </h1>
-            <div className='flex gap-4'>
+        <div className='flex flex-col gap-4'>
+            <h1 className='text-2xl'>Add products </h1>
+            <div className='flex gap-4 '>
                 <input type="file" className="file-input bg-[#C46838]"
                     id="selected_file" onChange={handleOCR} />
                 <button
@@ -62,15 +66,36 @@ function Add_products() {
                     onClick={apiCall}>Send</button>
                 <img src={preview} />
             </div>
-            <div>
-                <form action="">
-                    <select name="" id="">
-                        {categories.map((cat) => (
-                            <option >{cat}</option>
-                        ))}
-                    </select>
+            <div className='flex-col justify-center gap-2 flex-wrap'>
+                <h2 className='text-lg'>Add Product MAnually</h2>
+                <div className='border p-1  '>
+                    <form action="">
+                        <div className='flex flex-col gap-2 flex-wrap '>
+                            <label className="input flex items-center gap-2" >
+                                <span><AiOutlineBarcode className='text-xl ' /></span>
+                                <input type="text" required placeholder="Product ID" />
+                            </label>
 
-                </form>
+                            <label className="input flex items-center gap-2" >
+                                <span><AiOutlineProduct className='text-xl ' /></span>
+                                <input type="text" required placeholder="Product Name" />
+                            </label>
+                            <label className="input flex items-center gap-2" >
+                                <span><MdNumbers className='text-xl ' /></span>
+                                <input type="number" required placeholder="Quantity" />
+                            </label>
+                            <label className="select">
+                                <span className="label">Category:</span>
+                                <select>
+                                    {categories.map((cat) => (
+                                        <option value={cat.Cat_ID}>{cat.Cat_name}</option>
+                                    ))}
+                                </select>
+                            </label>
+                        </div>
+
+                    </form>
+                </div>
             </div>
         </div>
     )

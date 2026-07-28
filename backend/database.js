@@ -95,7 +95,7 @@ export async function getMost_Sold_Categories(user_id) {
 
 export async function getAllCategories() {
     const [categories] = await pool.query(
-        "SELECT Cat_name FROM Category"
+        "SELECT * FROM Category"
     )
     console.log("All Categories are here !", categories)
     return categories;

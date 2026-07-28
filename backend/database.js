@@ -6,7 +6,7 @@ const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     port: process.env.DB_PORT,
-    password: process.env.DB_PASSWORD,
+    password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME,
     charset: process.env.DB_CHARSET,
     waitForConnections: true,
@@ -15,15 +15,16 @@ const pool = mysql.createPool({
 export default pool;
 
 // await pool.query("SET NAMES utf8mb4;");
-/*(async () => {
+(async () => {
     try {
-        const conn = await connection.getConnection();
+        const conn = await pool.getConnection();
         console.log("✅ MySQL connected successfully");
         conn.release();
     } catch (err) {
         console.error("❌ MySQL connection failed!", err.message);
     }
-})();*/
+})();
+
 //GET METHODS 
 export async function Login(Username, Password) {
     const [user] = await pool.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
@@ -90,4 +91,12 @@ export async function getMost_Sold_Categories(user_id) {
         "SELECT Cat_name, SUM(Quantity) AS Tot_Count FROM Sold_products_View WHERE User_id=? GROUP BY Cat_name", [user_id]);
     console.log("Most sold_categories", most_sold_categories)
     return most_sold_categories;
+}
+
+export async function getAllCategories() {
+    const [categories] = await pool.query(
+        "SELECT Cat_name FROM Category"
+    )
+    console.log("All Categories are here !", categories)
+    return categories;
 }

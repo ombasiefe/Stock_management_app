@@ -1,9 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios';
 import API_URL from "../../api"
+
 function Add_products() {
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState("")
+    const [categories, setCategpries] = useState([])
     const handleOCR = (event) => {
         const selected_file = event.target.files[0];
 
@@ -34,18 +36,43 @@ function Add_products() {
             console.error("An error occured while sending the image to OCR api:", e)
         }
     }
+    useEffect(() => {
+        axios.get(`${API_URL}/categories`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+        })
+            .then(res => {
+                setCategpries(res.data)
+                console.log(res)
+            })
+            .catch(err => {
+                console.error("Erro fetching categories:", err)
+
+            })
+
+    }, [])
+
     return (
         <div>
             <h1>Add products </h1>
+            <div className='flex gap-4'>
+                <input type="file" className="file-input bg-[#C46838]"
+                    id="selected_file" onChange={handleOCR} />
+                <button
+                    className='bg-white p-2 text-lg text-black rounded-md'
+                    onClick={apiCall}>Send</button>
+                <img src={preview} />
+            </div>
+            <div>
+                <form action="">
+                    <select name="" id="">
+                        {categories.map((cat) => (
+                            <option >{cat}</option>
+                        ))}
+                    </select>
 
-            <input type="file" className="file-input bg-[#C46838]"
-                id="selected_file" onChange={handleOCR} />
-            <button onClick={apiCall}>Send</button>
-            <img src={preview} />
-
-
+                </form>
+            </div>
         </div>
     )
 }
-
 export default Add_products

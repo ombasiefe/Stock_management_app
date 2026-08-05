@@ -54,6 +54,23 @@ function Add_products() {
             })
 
     }, [])
+    const handleSubmit = async (e) => {
+        const formData = new formData(e.target);
+        try {
+            const res = await axios.post(`${API_URL}/dashboard/new_prod`, {
+                prod_code: formData.get('prod_code'),
+                prod_name: formData.get('prod_name'),
+                cat_id: formData.get('cat_id')
+            },
+                {
+                    headers: {
+                        Authorization: `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
+        } catch (err) {
+            console.error('An ERROR in Frontend', err);
+        }
+    }
 
     return (
         <div className='flex flex-col gap-4'>
@@ -67,37 +84,37 @@ function Add_products() {
                 <img src={preview} />
             </div>
             <div className='flex-col justify-center gap-2 flex-wrap'>
-                <h2 className='text-lg'>Add Product MAnually</h2>
-                <div className='border p-1  '>
-                    <form action="/dashboard/new_prod" method='post'>
+                <h2 className='text-lg'>Add Product Manually</h2>\
+                <form action="">
+                    <div className='border p-1  '>
                         <div className='flex flex-col gap-2 flex-wrap '>
                             <label className="input flex items-center gap-2" >
                                 <span><AiOutlineBarcode className='text-xl ' /></span>
-                                <input type="text" required placeholder="Product ID" />
+                                <input type="text" required placeholder="Product ID" name='prod_code' />
                             </label>
 
                             <label className="input flex items-center gap-2" >
                                 <span><AiOutlineProduct className='text-xl ' /></span>
-                                <input type="text" required placeholder="Product Name" />
+                                <input type="text" required placeholder="Product Name" name='prod_name' />
                             </label>
                             <label className="input flex items-center gap-2" >
                                 <span><MdNumbers className='text-xl ' /></span>
-                                <input type="number" required placeholder="Quantity" />
+                                <input type="number" required placeholder="Quantity" name='quantity' />
                             </label>
                             <label className="select">
                                 <span className="label">Category:</span>
-                                <select >
+                                <select name='cat_id'>
                                     {categories.map((cat) => (
                                         <option value={cat.Cat_ID}>{cat.Cat_name}</option>
                                     ))}
                                 </select>
                             </label>
                         </div>
-                        <button type="submit">Add Product</button>
-                    </form>
-                </div>
+                        <button type="submit" onSubmit={(e) => handleSubmit}>Add Product</button>
+                    </div>
+                </form>
             </div>
-        </div>
+        </div >
     )
 }
 export default Add_products

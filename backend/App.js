@@ -1,6 +1,6 @@
 import express, { text } from "express";
 import cors from 'cors';
-import { Login, getAllCategories, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
+import { Login, addProductManually, getAllCategories, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 // Google cloud vision API Setup
@@ -211,6 +211,18 @@ app.get('/categories', verifyToken, async (req, res) => {
     catch (err) {
         console.error(err)
         res.status(500).json({ error: "Database Error fetching Categories !" });
+    }
+})
+
+app.post('/dashboard/new_prod', verifyToken, async (req, res) => {
+    const { prod_code, prod_name, cat_id } = req.body;
+    try {
+        const product = await addProductManually(prod_code, prod_name, cat_id)
+        if (!product) {
+            return res.status(401).json({ error: "Product could not be added !" });
+        }
+    } catch (e) {
+        console.error("An error occured while adding new product", err);
     }
 })
 

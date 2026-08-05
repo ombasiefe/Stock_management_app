@@ -69,7 +69,7 @@ function Add_products() {
             <div className='flex-col justify-center gap-2 flex-wrap'>
                 <h2 className='text-lg'>Add Product MAnually</h2>
                 <div className='border p-1  '>
-                    <form action="">
+                    <form action="/dashboard/new_prod" method='post'>
                         <div className='flex flex-col gap-2 flex-wrap '>
                             <label className="input flex items-center gap-2" >
                                 <span><AiOutlineBarcode className='text-xl ' /></span>
@@ -86,14 +86,14 @@ function Add_products() {
                             </label>
                             <label className="select">
                                 <span className="label">Category:</span>
-                                <select>
+                                <select >
                                     {categories.map((cat) => (
                                         <option value={cat.Cat_ID}>{cat.Cat_name}</option>
                                     ))}
                                 </select>
                             </label>
                         </div>
-
+                        <button type="submit">Add Product</button>
                     </form>
                 </div>
             </div>

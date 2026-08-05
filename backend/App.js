@@ -216,6 +216,7 @@ app.get('/categories', verifyToken, async (req, res) => {
 
 app.post('/dashboard/new_prod', async (req, res) => {
     const { prod_code, prod_name, cat_id } = req.body;
+    console.log(prod_code, prod_name, cat_id)
     try {
         const product = await addProductManually(prod_code, prod_name, cat_id)
         if (!product) {

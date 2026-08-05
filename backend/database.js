@@ -103,8 +103,9 @@ export async function getAllCategories() {
 
 export async function addProductManually(prod_code, prod_name, cat_id) {
     const [newProduct] = await pool.query(
-        "INSERT INTO Products VALUES (?,?,?)", [prod_code, prod_name, cat_id]
-    )
+        "INSERT INTO Products (Prod_code, Prod_name, Cat_ID) VALUES (?, ?, ?)",
+        [prod_code, prod_name, cat_id]
+    );
     console.log("New product added  !", newProduct)
     return newProduct;
 }

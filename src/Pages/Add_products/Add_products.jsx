@@ -86,7 +86,7 @@ function Add_products() {
             </div>
             <div className='flex-col justify-center gap-2 flex-wrap'>
                 <h2 className='text-lg'>Add Product Manually</h2>
-                <form method='post' onSubmit={handleSubmit}>
+                <form method='POSt' onSubmit={handleSubmit}>
                     <div className='border p-1  '>
                         <div className='flex flex-col gap-2 flex-wrap '>
                             <label className="input flex items-center gap-2" >
@@ -98,10 +98,10 @@ function Add_products() {
                                 <span><AiOutlineProduct className='text-xl ' /></span>
                                 <input type="text" required placeholder="Product Name" name='prod_name' />
                             </label>
-                            <label className="input flex items-center gap-2" >
+                            {/* <label className="input flex items-center gap-2" >
                                 <span><MdNumbers className='text-xl ' /></span>
                                 <input type="number" required placeholder="Quantity" name='quantity' />
-                            </label>
+                            </label> */}
                             <label className="select">
                                 <span className="label">Category:</span>
                                 <select name='cat_id'>

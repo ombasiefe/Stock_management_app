@@ -218,11 +218,17 @@ app.post('/dashboard/new_prod', async (req, res) => {
     const { prod_code, prod_name, cat_id } = req.body;
     console.log(prod_code, prod_name, cat_id)
     try {
-        const product = await addProductManually(prod_code, prod_name, cat_id)
+
+        const product = await addProductManually(prod_code, prod_name, cat_id);
+
+        return res.status(201).json({
+            message: "Product added successfully",
+            product,
+        });
         if (!product) {
             return res.status(401).json({ error: "Product could not be added !" });
         }
-    } catch (e) {
+    } catch (err) {
         console.error("An error occured while adding new product", err);
     }
 })

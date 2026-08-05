@@ -55,7 +55,8 @@ function Add_products() {
 
     }, [])
     const handleSubmit = async (e) => {
-        const formData = new formData(e.target);
+        e.preventDefault()
+        const formData = new FormData(e.target);
         try {
             const res = await axios.post(`${API_URL}/dashboard/new_prod`, {
                 prod_code: formData.get('prod_code'),
@@ -84,8 +85,8 @@ function Add_products() {
                 <img src={preview} />
             </div>
             <div className='flex-col justify-center gap-2 flex-wrap'>
-                <h2 className='text-lg'>Add Product Manually</h2>\
-                <form action="">
+                <h2 className='text-lg'>Add Product Manually</h2>
+                <form method='post' onSubmit={handleSubmit}>
                     <div className='border p-1  '>
                         <div className='flex flex-col gap-2 flex-wrap '>
                             <label className="input flex items-center gap-2" >
@@ -105,12 +106,12 @@ function Add_products() {
                                 <span className="label">Category:</span>
                                 <select name='cat_id'>
                                     {categories.map((cat) => (
-                                        <option value={cat.Cat_ID}>{cat.Cat_name}</option>
+                                        <option value={cat.Cat_ID} key={cat.Cat_ID}>{cat.Cat_name}</option>
                                     ))}
                                 </select>
                             </label>
                         </div>
-                        <button type="submit" onSubmit={(e) => handleSubmit}>Add Product</button>
+                        <button type="submit" >Add Product</button>
                     </div>
                 </form>
             </div>

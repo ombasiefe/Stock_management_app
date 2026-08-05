@@ -86,7 +86,7 @@ function Add_products() {
             </div>
             <div className='flex-col justify-center gap-2 flex-wrap'>
                 <h2 className='text-lg'>Add Product Manually</h2>
-                <form method='POSt' onSubmit={handleSubmit}>
+                <form method='POST' onSubmit={handleSubmit}>
                     <div className='border p-1  '>
                         <div className='flex flex-col gap-2 flex-wrap '>
                             <label className="input flex items-center gap-2" >

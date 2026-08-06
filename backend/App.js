@@ -215,11 +215,11 @@ app.get('/categories', verifyToken, async (req, res) => {
 })
 
 app.post('/dashboard/new_prod', async (req, res) => {
-    const { prod_code, prod_name, cat_id } = req.body;
-    console.log(prod_code, prod_name, cat_id)
+    const { prod_code, prod_name, cat_id, quantity } = req.body;
+    console.log(prod_code, prod_name, cat_id, quantity)
     try {
 
-        const product = await addProductManually(prod_code, prod_name, cat_id);
+        const product = await addProductManually(prod_code, prod_name, cat_id, quantity);
 
         if (!product) {
             return res.status(401).json({ error: "Product could not be added!" });

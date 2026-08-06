@@ -61,7 +61,8 @@ function Add_products() {
             const res = await axios.post(`${API_URL}/dashboard/new_prod`, {
                 prod_code: formData.get('prod_code'),
                 prod_name: formData.get('prod_name'),
-                cat_id: formData.get('cat_id')
+                cat_id: formData.get('cat_id'),
+                quantity: formData.get('quantity'),
             },
                 {
                     headers: {
@@ -109,8 +110,14 @@ function Add_products() {
                                         <option value={cat.Cat_ID} key={cat.Cat_ID}>{cat.Cat_name}</option>
                                     ))}
                                 </select>
+
                             </label>
                         </div>
+                        <label className='flex input items-center gap-2 '>Quantity
+                            <span><MdNumbers className='text-xl' />
+                            </span>
+                            <input type="number" name="quantity" required />
+                        </label>
                         <button type="submit" >Add Product</button>
                     </div>
                 </form>

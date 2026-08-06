@@ -102,13 +102,24 @@ export async function getAllCategories() {
 }
 
 export async function addProductManually(prod_code, prod_name, cat_id, quantity) {
-    const [newProduct] = await pool.query(
-        "INSERT INTO Products (Prod_code, Prod_name, Cat_ID) VALUES (?, ?, ?)",
-        [prod_code, prod_name, cat_id]
-    );
-    const [newUserProduct] = await pool.query(
-        "INSERT INTO Users_Products (Prod_code, Quantity, Category) VALUES (?,?,?)",
-        [prod_code, quantity, cat_id]);
-    console.log("New product added  !", newProduct)
-    return newProduct;
+    const connection = await pool.getConnection();
+    try {
+        await connection.beginTransaction();
+
+        const [newProduct] = await connection.query(
+            "INSERT INTO Products (Prod_code, Prod_name, Cat_ID) VALUES (?, ?, ?)",
+            [prod_code, prod_name, cat_id]
+        );
+        const [newUserProduct] = await connection.query(
+            "INSERT INTO Users_Products (Prod_code, Quantity, Category) VALUES (?,?,?)",
+            [prod_code, quantity, cat_id]);
+        console.log("New product added  !", newProduct)
+        return newProduct;
+    } catch (err) {
+        await connection.rollback();
+        throw err;
+    } finally {
+        connection.release();
+    }
 }
+

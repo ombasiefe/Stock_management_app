@@ -104,7 +104,7 @@ function Edit_This_Product() {
                             <span><AiOutlineProduct className='text-xl ' /></span>
                             <div className='flex justify-between gap-10' >
                                 <p >{product.prod_name} </p>
-                                <input type='text' placeholder='Custom Name' name='custom_name' defaultValue={product.Custom_name} />
+                                <input type='text' placeholder='Custom Name' name='custom_name' defaultValue={product.custom_name} />
                             </div>
                         </label>
                         <div className='flex items-center mx-4'>

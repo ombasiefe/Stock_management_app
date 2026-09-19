@@ -1,6 +1,15 @@
 import express, { text } from "express";
 import cors from 'cors';
-import { Login, addProductManually, getAllCategories, getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products, get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based, get_Supplied_products_Date_based } from "./database.js";
+import {
+    Login, addProductManually, getAllCategories,
+    getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products,
+    get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based,
+    get_Supplied_products_Date_based, getSpecificProduct,
+    getSpecificCategory,
+    updateStock,
+    getSpecificProductFrom_my_table,
+    updateProductDetails
+} from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 // Google cloud vision API Setup
@@ -20,9 +29,10 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 app.use(cors({
-    origin: ["https://stock-management-app-five.vercel.app",
-        "http://localhost:3000"
-    ],
+    // origin: ["https://stock-management-app-five.vercel.app",
+    //     "http://localhost:3000"
+    // ],
+    origin: "http://localhost:3000",
     credentials: true
 }));
 
@@ -205,7 +215,7 @@ app.get('/sold_products_statistics', verifyToken, async (req, res) => {
 app.get('/categories', verifyToken, async (req, res) => {
     try {
         const categories = await getAllCategories();
-        console.log("try is running")
+        //console.log("try is running")
         res.json(categories);
     }
     catch (err) {
@@ -214,26 +224,80 @@ app.get('/categories', verifyToken, async (req, res) => {
     }
 })
 
-app.post('/dashboard/new_prod', async (req, res) => {
+app.post('/dashboard/new_prod', verifyToken, async (req, res) => {
     const { prod_code, prod_name, cat_id, quantity } = req.body;
+    const user = req.user.user_id;
     console.log(prod_code, prod_name, cat_id, quantity)
     try {
 
-        const product = await addProductManually(prod_code, prod_name, cat_id, quantity);
-
-        if (!product) {
-            return res.status(401).json({ error: "Product could not be added!" });
-        }
+        const product = await addProductManually(prod_code, prod_name, cat_id, quantity, user);
+        console.log(req.headers.authorization);
 
         return res.status(201).json({
             message: "Product added successfully",
             product,
         });
+
     } catch (err) {
         console.error("An error occured while adding new product", err);
     }
 })
 
+app.get('/dashboard/product/:prod_code', verifyToken, async (req, res) => {
+    const { prod_code } = req.params;
+    var product;
+    try {
+        product = await getSpecificProductFrom_my_table(prod_code);
+        if (product) {
+            console.log("my product is:", product)
+            return res.json(product);
+        } else {
+            product = await getSpecificProduct(prod_code);
+            return res.json(product);
+        }
+    } catch (err) {
+        console.log("Error specific product getting", err);
+    }
+})
+
+app.get('/dashboard/category/:cat_id', verifyToken, async (req, res) => {
+    const { cat_id } = req.params;
+    try {
+        const category = await getSpecificCategory(cat_id);
+        return res.json(category);
+    } catch (err) {
+        console.error("Error specific category getting", err);
+        return res.status(500).json({ error: "Database error fetching specific category" });
+    }
+})
+
+app.patch('/dashboard/product/:prod_code', verifyToken, async (req, res) => {
+    const { prod_code } = req.params;
+    const user = req.user.user_id;
+    const { quantity } = req.body;
+    try {
+        const newStock = await updateStock(quantity, prod_code, user)
+        return res.status(201).json({
+            message: "Product quantity updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating product quantity !", err);
+    }
+})
+
+app.put('/dashboard/product/edit-product/:prod_code', verifyToken, async (req, res) => {
+    const { prod_code } = req.params;
+    const user = req.user.user_id;
+    const { custom_name, quantity } = req.body;
+    try {
+        const newProd_details = await updateProductDetails(custom_name, quantity, prod_code)
+        return res.status(201).json({
+            message: "Product details updated successfully !",
+        })
+    } catch (err) {
+        console.error("An error while editing the product.", err)
+    }
+})
 // app.post("/api/google-ocr",
 //     verifyToken, upload.single("image"),
 //     async (req, res) => {

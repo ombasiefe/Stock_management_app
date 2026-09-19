@@ -33,7 +33,7 @@ function Sidebar({ children }) {
                     </label>
                     {/*Navigation Container*/}
                     <div className='flex justify-between w-full  ' >
-                        <img src={Logo} className='h-16 px-4' />
+                        <img src={Logo} className='h-16 px-4 bg-white rounded-md' />
                         <div className=' flex bg-base-300 '>
                             <Notification />
                             <Profile />

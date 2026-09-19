@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import API_URL from '../../api';
+import { FaRegEdit } from "react-icons/fa";
+import { MdOutlineDeleteOutline } from "react-icons/md";
+import { useNavigate } from 'react-router-dom';
+
+
 function All_Products() {
+    const navigate = useNavigate();
     const [products, Setproducts] = useState([]);
     useEffect(() => {
         axios.get(`${API_URL}/products`, {
@@ -26,6 +32,7 @@ function All_Products() {
                         <tr>
                             <th>Product Code</th>
                             <th>Product name</th>
+                            <th>Custom name</th>
                             <th>Quantity</th>
                             <th>Category</th>
                         </tr>
@@ -35,8 +42,20 @@ function All_Products() {
                             <tr key={product.prod_code}>
                                 <td >{product.prod_code}</td>
                                 <td >{product.prod_name}</td>
+                                <td>{product.custom_name}</td>
                                 <td >{product.quantity}</td>
                                 <td >{product.category}</td>
+                                <td>
+                                    <div className='flex'>
+                                        <div>
+                                            <FaRegEdit className='text-xl cursor-pointer ' onClick={() => navigate(`/my-dashboard/edit_product/${product.prod_code}`)} />
+                                        </div>
+                                        <div>
+                                            <MdOutlineDeleteOutline className='text-xl text-red-600 cursor-pointer' />
+                                        </div>
+                                    </div>
+                                </td>
+
                             </tr>
                         ))}
                     </tbody>

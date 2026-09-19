@@ -8,7 +8,7 @@ const pool = mysql.createPool({
     port: process.env.DB_PORT,
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME,
-    charset: process.env.DB_CHARSET,
+    charset: process.env.MYSQL_CHARSET,
     waitForConnections: true,
     connectionLimit: 10
 });
@@ -92,7 +92,7 @@ export async function getMost_Sold_Categories(user_id) {
     console.log("Most sold_categories", most_sold_categories)
     return most_sold_categories;
 }
-
+// Add Product page 
 export async function getAllCategories() {
     const [categories] = await pool.query(
         "SELECT * FROM Category"
@@ -101,20 +101,22 @@ export async function getAllCategories() {
     return categories;
 }
 
-export async function addProductManually(prod_code, prod_name, cat_id, quantity) {
+export async function addProductManually(prod_code, prod_name, cat_id, quantity, user) {
     const connection = await pool.getConnection();
     try {
         await connection.beginTransaction();
 
-        const [newProduct] = await connection.query(
-            "INSERT INTO Products (Prod_code, Prod_name, Cat_ID) VALUES (?, ?, ?)",
+        await connection.query(
+            "INSERT INTO Products (Prod_code, Prod_name, Category) VALUES (?, ?, ?)",
             [prod_code, prod_name, cat_id]
         );
-        const [newUserProduct] = await connection.query(
-            "INSERT INTO Users_Products (Prod_code, Quantity, Category) VALUES (?,?,?)",
-            [prod_code, quantity, cat_id]);
-        console.log("New product added  !", newProduct)
-        return newProduct;
+        await connection.query(
+            "INSERT INTO Users_Products (User_id,Prod_code, Quantity, Category) VALUES (?,?,?,?)",
+            [user, prod_code, quantity, cat_id]);
+        console.log("New product added  !")
+
+        await connection.commit();
+        return true;
     } catch (err) {
         await connection.rollback();
         throw err;
@@ -123,3 +125,38 @@ export async function addProductManually(prod_code, prod_name, cat_id, quantity)
     }
 }
 
+export async function getSpecificProductFrom_my_table(prod_code) {
+    const [product] = await pool.query(
+        'SELECT * FROM all_products_view WHERE Prod_code=?', [prod_code]
+    )
+    console.log("Product is:", product)
+    return product[0];
+}
+
+export async function getSpecificProduct(prod_code) {
+    const [product] = await pool.query(
+        'SELECT * FROM Products WHERE Prod_code=?', [prod_code]
+    )
+    console.log("Product is:", product)
+    return product[0];
+}
+
+export async function getSpecificCategory(cat_id) {
+    const [category] = await pool.query(
+        'SELECT * FROM Category WHERE cat_id=?', [cat_id]
+    )
+    return category[0];
+}
+
+export async function updateStock(quantity, prod_code, user) {
+    const [updatedProduct] = await pool.query(
+        'UPDATE Users_Products SET Quantity=? WHERE prod_code=? AND user_id=?', [quantity, prod_code, user]
+    )
+    return true;
+}
+export async function updateProductDetails(custom_name, quantity, prod_code) {
+    const [updatedProduct] = await pool.query(
+        `UPDATE Users_Products SET  Custom_name=?, quantity=? WHERE Prod_code=?`, [custom_name, quantity, prod_code]
+    )
+    return true;
+}

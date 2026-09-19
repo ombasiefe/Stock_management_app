@@ -202,6 +202,7 @@ SELECT
     CAST(products.prod_name AS CHAR CHARACTER SET utf8mb4) AS prod_name,
     products.category,
     users_products.quantity,
+    users_products.custom_name,
     users_products.user_id
 FROM users_products, products, category 
 WHERE users_products.prod_code = products.prod_code 

@@ -74,30 +74,62 @@ app.get('/test-db', async (req, res) => {
 
 })
 
+// app.post('/login', async (req, res) => {
+//     const { username, password } = req.body;
+//     try {
+//         const user = await Login(username, password);
+
+//         if (!user) {
+//             return res.status(401).json({ error: "Invalid credentials !" });
+//         }
+//         const token = jwt.sign(
+//             { user_id: user.User_id },
+//             JWT_SECRET,
+//             { expiresIn: "1d" }
+//         );
+
+//         res.json({
+//             message: "Login Successful",
+//             token
+//         });
+//     } catch (err) {
+//         console.error(err);
+//         res.status(500).json({ error: "Login error" });
+//     }
+// });
+
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
+
+    console.log("LOGIN REQUEST:", { username, password });
+
     try {
         const user = await Login(username, password);
 
+        console.log("USER FROM DATABASE:", user);
+
         if (!user) {
+            console.log("LOGIN FAILED: User not found / password incorrect");
             return res.status(401).json({ error: "Invalid credentials !" });
         }
+
+        console.log("JWT SECRET EXISTS:", !!process.env.JWT_SECRET);
+
         const token = jwt.sign(
-            { user_id: user.User_id },
-            JWT_SECRET,
-            { expiresIn: "1d" }
+            { user_id: user.user_id },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
         );
 
-        res.json({
-            message: "Login Successful",
-            token
-        });
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: "Login error" });
+        console.log("LOGIN SUCCESS");
+
+        res.json({ token });
+
+    } catch (error) {
+        console.error("LOGIN ERROR:", error);
+        res.status(500).json({ error: "Server error" });
     }
 });
-
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {
     const user = req.user.user_id;

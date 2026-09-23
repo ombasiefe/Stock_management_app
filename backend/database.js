@@ -27,7 +27,7 @@ export default pool;
 
 //GET METHODS 
 export async function Login(Username, Password) {
-    const [user] = await pool.query('SELECT User_id ,Username, Password FROM Users WHERE Username= ? AND Password= ?', [Username, Password]);
+    const [user] = await pool.query('SELECT User_id ,Username, Password FROM users WHERE Username= ? AND Password= ?', [Username, Password]);
     return user.length > 0 ? user[0] : null;
 }
 

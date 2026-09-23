@@ -31,9 +31,13 @@ function LoginPage() {
             else {
                 toast.error("Invalid Username or Password !");
             }
-        } catch (err) {
+        }
+        catch (err) {
             toast.error('Login failed !');
-            console.error("Login error !", err);
+
+            console.error("Login error:", err);
+            console.error("Status:", err.response?.status);
+            console.error("Server response:", err.response?.data);
         }
     }
     return (

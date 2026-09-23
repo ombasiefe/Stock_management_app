@@ -30,7 +30,7 @@ const app = express();
 app.use(express.json());
 app.use(cors({
     origin: ["https://stock-management-app-five.vercel.app",
-        "http://localhost:3000"
+        //"http://localhost:3000"
     ],
     // origin: "http://localhost:3000",
     credentials: true

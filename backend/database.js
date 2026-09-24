@@ -32,7 +32,7 @@ export async function Login(Username, Password) {
 }
 
 export async function getAll_Products(user_id) {
-    const [products] = await pool.query('SELECT * FROM all_products_view WHERE User_id=?', [user_id]);
+    const [products] = await pool.query('SELECT * FROM all_products_view WHERE user_id=?', [user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {

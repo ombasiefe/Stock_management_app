@@ -36,26 +36,26 @@ export async function getAll_Products(user_id) {
     return products;
 }
 export async function getAll_Sold_products(user_id) {
-    const [sold_products] = await pool.query('SELECT * FROM sold_products_View WHERE User_id=?', [user_id]);
+    const [sold_products] = await pool.query('SELECT * FROM sold_products_view WHERE User_id=?', [user_id]);
     return sold_products;
 }
 export async function get_Sold_products_Date_based(from_date, to_date, user_id) {
-    const [sold_products_date_based] = await pool.query('SELECT * FROM sold_products_View WHERE Sal_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
+    const [sold_products_date_based] = await pool.query('SELECT * FROM sold_products_view WHERE Sal_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
     return sold_products_date_based;
 }
 
 export async function get_Sold_products_Date_Category_based(from_date, to_date, category, user_id) {
-    const [sold_products_date_category_based] = await pool.query('SELECT * FROM sold_products_View WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=? AND User_id=?', [from_date, to_date, category, user_id]);
+    const [sold_products_date_category_based] = await pool.query('SELECT * FROM sold_products_view WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=? AND User_id=?', [from_date, to_date, category, user_id]);
     return sold_products_date_category_based;
 }
 
 export async function getSupplied_products(user_id) {
-    const [supplied_products] = await pool.query('SELECT * FROM supplied_products_View  WHERE User_id=?', [user_id]);
+    const [supplied_products] = await pool.query('SELECT * FROM supplied_products_view  WHERE User_id=?', [user_id]);
     return supplied_products;
 }
 
 export async function get_Supplied_products_Date_based(from_date, to_date, user_id) {
-    const [supplied_products_date_based] = await pool.query('SELECT * FROM supplied_products_View WHERE Sup_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
+    const [supplied_products_date_based] = await pool.query('SELECT * FROM supplied_products_view WHERE Sup_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
     return supplied_products_date_based;
 }
 //Home page get APIs
@@ -72,7 +72,7 @@ export async function get_Name(user_id) {
 }
 export async function get_Low_Stock_Products(user_id) {
     const [Low_Stock_products] = await pool.query(
-        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, users_products.Category FROM products, users_products WHERE User_id=? AND Products.Prod_code=Users_Products.Prod_code AND Quantity<=10", [user_id]
+        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, users_products.Category FROM products, users_products WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10", [user_id]
     );
     console.log(Low_Stock_products)
     return Low_Stock_products;
@@ -80,7 +80,7 @@ export async function get_Low_Stock_Products(user_id) {
 //Home page Charts APIs 
 export async function get_Sold_Products_Statistics(user_id) {
     const [Sold_Products_Statistics] = await pool.query(
-        "SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, Sales.User_id FROM sold_products, products,sales,users WHERE sold_products.Sal_ID=sales.Sal_ID AND sold_products.Prod_code=products.Prod_code AND sales.User_id=users.User_id AND sales.User_id=?", [user_id]
+        "SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, sales.User_id FROM sold_products, products,sales,users WHERE sold_products.Sal_ID=sales.Sal_ID AND sold_products.Prod_code=products.Prod_code AND sales.User_id=users.User_id AND sales.User_id=?", [user_id]
     );
     console.log(Sold_Products_Statistics);
     return Sold_Products_Statistics;
@@ -111,7 +111,7 @@ export async function addProductManually(prod_code, prod_name, cat_id, quantity,
             [prod_code, prod_name, cat_id]
         );
         await connection.query(
-            "INSERT INTO users_Products (User_id,Prod_code, Quantity, Category) VALUES (?,?,?,?)",
+            "INSERT INTO users_products (User_id,Prod_code, Quantity, Category) VALUES (?,?,?,?)",
             [user, prod_code, quantity, cat_id]);
         console.log("New product added  !")
 

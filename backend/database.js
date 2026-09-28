@@ -178,5 +178,5 @@ export async function getLastSup_id() {
     const [last_sup_id] = await pool.query(
         `SELECT MAX(Sup_id) FROM supplies`
     )
-    return last_sup_id[0]
+    return last_sup_id[0].sup_id;
 }

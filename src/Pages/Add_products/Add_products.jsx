@@ -138,7 +138,7 @@ function Add_products() {
                 toast.success("Product added successfully!");
 
             }
-            const supply = await axios.post(`${API_URL}/supplied_products/new-supply`,
+            await axios.post(`${API_URL}/supplied_products/new-supply`,
                 {
                     sup_date
                 },

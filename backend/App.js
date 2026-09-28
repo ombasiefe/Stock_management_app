@@ -332,7 +332,7 @@ app.put('/dashboard/product/edit-product/:prod_code', verifyToken, async (req, r
 app.post('/supplied_products/new-supply', verifyToken, async (req, res) => {
     const { sup_date } = req.body;
     const user = req.user.user_id;
-    console.log(prod_code, prod_name, cat_id, quantity)
+    console.log(prod_code, quantity, sup_date)
     try {
 
         const supply = await addSupply(user, sup_date);
@@ -353,8 +353,12 @@ app.post('/supplied_products/new-supplied-product', verifyToken, async (req, res
     try {
         if (sup_id > 0) {
             const supplied_product = await addSuppliedProduct(user, prod_code, sup_id, quantity)
+
+            return res.status(201).json({
+                message: "New Supplied product added successfully",
+                supplied_product,
+            });
         }
-        return true;
     } catch (err) {
         console.error('An error occured while adding supplied product', err);
     }

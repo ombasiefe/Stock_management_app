@@ -86,7 +86,7 @@ function Add_products() {
         const form = e.target;
         const barcode = e.target.prod_code.value;
         const newQuantity = Number(e.target.quantity.value);
-        const sup_date = new Date();
+        const sup_date = new Date().toISOString().split('T')[0].replace(/-/g, '/');
         const token = localStorage.getItem("token");
 
         if (!token || token === "undefined" || token === "null") {

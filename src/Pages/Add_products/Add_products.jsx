@@ -144,21 +144,23 @@ function Add_products() {
                 },
                 {
                     headers: {
-                        Authorization: `Bearer${token}`
+                        Authorization: `Bearer ${token}`
                     }
                 },
-                await axios.post('/supplied_products/new-supplied-product',
-                    {
-                        prod_code: barcode,
-                        quantity: newQuantity
-                    },
-                    {
-                        headers: {
-                            Authorization: `Bearer${token}`
-                        }
-                    }
-                )
             )
+
+            await axios.post('/supplied_products/new-supplied-product',
+                {
+                    prod_code: barcode,
+                    quantity: newQuantity
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                },
+            )
+
             resetForm(form);
         } catch (err) {
             console.error("An ERROR in Frontend:", err);

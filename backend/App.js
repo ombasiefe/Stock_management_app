@@ -332,7 +332,7 @@ app.put('/dashboard/product/edit-product/:prod_code', verifyToken, async (req, r
 app.post('/supplied_products/new-supply', verifyToken, async (req, res) => {
     const { sup_date } = req.body;
     const user = req.user.user_id;
-    console.log(prod_code, quantity, sup_date)
+    console.log(sup_date)
     try {
 
         const supply = await addSupply(user, sup_date);

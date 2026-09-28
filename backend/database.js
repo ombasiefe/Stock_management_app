@@ -176,7 +176,7 @@ export async function addSuppliedProduct(user, prod_code, Sup_id, quantity) {
 }
 export async function getLastSup_id() {
     const [last_sup_id] = await pool.query(
-        `SELECT MAX(Sup_id) FROM supplies`
+        `SELECT MAX(Sup_id) AS sup_id FROM supplies`
     )
     return last_sup_id[0].sup_id;
 }

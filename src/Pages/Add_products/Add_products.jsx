@@ -138,7 +138,7 @@ function Add_products() {
                 toast.success("Product added successfully!");
 
             }
-            const supply = await axios.post('/supplied_products/new-supply',
+            const supply = await axios.post(`${API_URL}/supplied_products/new-supply`,
                 {
                     sup_date
                 },
@@ -146,10 +146,10 @@ function Add_products() {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
-                },
-            )
+                }
+            );
 
-            await axios.post('/supplied_products/new-supplied-product',
+            await axios.post(`${API_URL}/supplied_products/new-supplied-product`,
                 {
                     prod_code: barcode,
                     quantity: newQuantity

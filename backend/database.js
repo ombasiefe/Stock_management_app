@@ -160,3 +160,23 @@ export async function updateProductDetails(custom_name, quantity, prod_code) {
     )
     return true;
 }
+//Supplies & Supplied products
+export async function addSupply(user, sup_date) {
+    await pool.query(
+        `INSERT INTO supplies (User_id, Sup_date) VALUES (?,?)`, [user, sup_date]
+    )
+    return true;
+}
+export async function addSuppliedProduct(user, prod_code, Sup_id, quantity) {
+    await pool.query(
+        `INSERT INTO supplied_products VALUES (?,?,?,?)`, [user, prod_code, Sup_id, quantity]
+    )
+    return true;
+
+}
+export async function getLastSup_id() {
+    const [last_sup_id] = await pool.query(
+        `SELECT MAX(Sup_id) FROM supplies`
+    )
+    return last_sup_id[0]
+}

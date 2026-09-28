@@ -86,7 +86,7 @@ function Add_products() {
         const form = e.target;
         const barcode = e.target.prod_code.value;
         const newQuantity = Number(e.target.quantity.value);
-
+        const sup_date = new Date();
         const token = localStorage.getItem("token");
 
         if (!token || token === "undefined" || token === "null") {
@@ -117,7 +117,6 @@ function Add_products() {
 
                 toast.success("Product quantity updated successfully!");
 
-
             } else {
 
                 // Product doesn't exist
@@ -139,6 +138,27 @@ function Add_products() {
                 toast.success("Product added successfully!");
 
             }
+            const supply = await axios.post('/supplied_products/new-supply',
+                {
+                    sup_date
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer${token}`
+                    }
+                },
+                await axios.post('/supplied_products/new-supplied-product',
+                    {
+                        prod_code: barcode,
+                        quantity: newQuantity
+                    },
+                    {
+                        headers: {
+                            Authorization: `Bearer${token}`
+                        }
+                    }
+                )
+            )
             resetForm(form);
         } catch (err) {
             console.error("An ERROR in Frontend:", err);

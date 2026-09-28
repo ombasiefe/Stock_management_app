@@ -8,7 +8,10 @@ import {
     getSpecificCategory,
     updateStock,
     getSpecificProductFrom_my_table,
-    updateProductDetails
+    updateProductDetails,
+    addSupply,
+    getLastSup_id,
+    addSuppliedProduct
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -109,7 +112,7 @@ app.get('/products', verifyToken, async (req, res) => {
         res.status(500).json({ error: 'Database Error fetching all products !' });
     }
 });
-
+//sold products
 app.get('/sold_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
@@ -143,7 +146,7 @@ app.get('/most_sold_categories', verifyToken, async (req, res) => {
         res.status(500).send('Error fetching most sold categories');
     }
 });
-
+//supplied products
 app.get('/supplied_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
@@ -325,5 +328,36 @@ app.put('/dashboard/product/edit-product/:prod_code', verifyToken, async (req, r
 //             !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
 //     });
 // });
+
+app.post('/supplied_products/new-supply', verifyToken, async (req, res) => {
+    const { sup_date } = req.body;
+    const user = req.user.user_id;
+    console.log(prod_code, prod_name, cat_id, quantity)
+    try {
+
+        const supply = await addSupply(user, sup_date);
+
+        return res.status(201).json({
+            message: "New Supply added successfully",
+            supply,
+        });
+
+    } catch (err) {
+        console.error("An error occured while adding new supply", err);
+    }
+})
+app.post('/supplied_products/new-supplied-product', verifyToken, async (req, res) => {
+    const { prod_code, quantity } = req.body;
+    const user = req.user.user_id;
+    const sup_id = await getLastSup_id();
+    try {
+        if (sup_id > 0) {
+            const supplied_product = await addSuppliedProduct(user, prod_code, sup_id, quantity)
+        }
+        return true;
+    } catch (err) {
+        console.error('An error occured while adding supplied product', err);
+    }
+})
 
 export default app;

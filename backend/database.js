@@ -180,3 +180,10 @@ export async function getLastSup_id() {
     )
     return last_sup_id[0].sup_id;
 }
+//Delete product
+export async function deleteSpecificProduct(user, prod_code) {
+    await pool.query(
+        `DELETE FROM users_products WHERE user_id=? AND prod_code=?`, [user, prod_code]
+    )
+    return true;
+}

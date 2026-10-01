@@ -21,8 +21,11 @@ function Add_products() {
     const [categoryName, setCategoryName] = useState("");
     const [quantity, setQuantity] = useState("");
 
+    const [visibleBox, setVisibleBox] = useState(true)
     // const [tot_quantity, setTot_quantity] = useState(0);
     // const [isActive, setIsActive] = useState(null);
+
+    const [products, setProducts] = useState([])
 
     const resetForm = (formElement) => {
         // 1. Reset DOM form inputs
@@ -88,7 +91,6 @@ function Add_products() {
         const newQuantity = Number(e.target.quantity.value);
         const sup_date = new Date().toISOString().split('T')[0].replace(/-/g, '/');
         const token = localStorage.getItem("token");
-
         if (!token || token === "undefined" || token === "null") {
             console.error("No valid token found. Please log in again.");
             return;
@@ -223,77 +225,499 @@ function Add_products() {
         }
 
     }
+    const handleMultipleSubmit = (e) => {
+        e.preventDefault();
 
+        const form = e.target;
+
+        const product = {
+            prod_code: form.prod_code.value,
+            prod_name: form.prod_name.value,
+            cat_id: Number(form.cat_id.value),
+            quantity: Number(form.quantity.value)
+        };
+
+        setProducts(prev => [...prev, product]);
+
+        resetForm(form);
+    };
+    const AddMultipleSuppliedProducts = async () => {
+        const token = localStorage.getItem("token");
+
+        if (!token || token === "undefined" || token === "null") {
+            toast.error("Please log in again.");
+            return;
+        }
+
+        if (products.length === 0) {
+            toast.error("No products added.");
+            return;
+        }
+
+        try {
+            const sup_date = new Date()
+                .toISOString()
+                .split("T")[0]
+                .replace(/-/g, "/");
+
+            // --------------------------------
+            // 1. Create ONE supply
+            // --------------------------------
+
+            const supplyResponse = await axios.post(
+                `${API_URL}/supplied_products/new-supply`,
+                { sup_date },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const sup_id = supplyResponse.data.supply.sup_id;
+
+
+            // --------------------------------
+            // 2. Process every product
+            // --------------------------------
+
+            await Promise.all(
+                products.map(async (prod) => {
+
+                    // Check whether product already exists
+                    const response = await axios.get(
+                        `${API_URL}/dashboard/product/${prod.prod_code}`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    const existingProduct = response.data;
+
+
+                    // -----------------------------
+                    // Product already exists
+                    // -----------------------------
+
+                    if (existingProduct) {
+
+                        const currentQuantity =
+                            Number(existingProduct.quantity);
+
+                        const totalQuantity =
+                            currentQuantity + Number(prod.quantity);
+
+                        await axios.patch(
+                            `${API_URL}/dashboard/product/${prod.prod_code}`,
+                            {
+                                quantity: totalQuantity
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        );
+
+                    }
+
+                    // -----------------------------
+                    // Product doesn't exist
+                    // -----------------------------
+
+                    else {
+
+                        await axios.post(
+                            `${API_URL}/dashboard/new_prod`,
+                            {
+                                prod_code: prod.prod_code,
+                                prod_name: prod.prod_name,
+                                cat_id: prod.cat_id,
+                                quantity: prod.quantity
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        );
+                    }
+
+
+                    // --------------------------------
+                    // 3. Add product to the supply
+                    // --------------------------------
+
+                    await axios.post(
+                        `${API_URL}/supplied_products/new-supplied-product`,
+                        {
+                            sup_id,
+                            prod_code: prod.prod_code,
+                            quantity: prod.quantity
+                        },
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+                })
+            );
+
+            toast.success("Supply added successfully!");
+
+            // Empty the list after everything succeeded
+            setProducts([]);
+
+        } catch (err) {
+
+            console.error(
+                "Error while inserting multiple supplied products:",
+                err
+            );
+
+            toast.error("Supply could not be added!");
+        }
+    };
     return (
-        <div className='flex flex-col gap-4'>
-            <h1 className='text-2xl'>Add products </h1>
-            <div className='flex gap-4 '>
-                <input type="file" className="file-input bg-[#C46838]"
-                    id="selected_file" onChange={handleOCR} />
-                <button
-                    className='bg-white p-2 text-lg text-black rounded-md'
-                    onClick={apiCall}>Send</button>
-                <img src={preview} />
+        <div className="flex flex-col gap-6">
+
+            {/* Header */}
+            <div>
+                <h1 className="text-2xl font-bold">Add Products</h1>
+                <p className="text-sm opacity-70">
+                    Add products using OCR or enter them manually.
+                </p>
             </div>
-            <div className='flex-col justify-center gap-2 flex-wrap'>
-                <h2 className='text-lg'>Add Product Manually</h2>
-                <form method='POST' onSubmit={handleSubmit}>
-                    <div className='border p-1  '>
-                        <div className='flex flex-col gap-2 flex-wrap '>
-                            <div className='flex gap-4 items-center'>
-                                <label className="input flex items-center gap-2" >
-                                    <span><AiOutlineBarcode className='text-xl ' /></span>
-                                    <input type="text" required placeholder="Barcode" name='prod_code' id='barcode' />
+
+            {/* OCR Section */}
+            <div className="rounded-xl border border-white/10 bg-base-200 p-4">
+                <h2 className="mb-4 text-lg font-semibold">
+                    Scan Products with OCR
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-4">
+                    <input
+                        type="file"
+                        className="file-input bg-[#C46838]"
+                        id="selected_file"
+                        onChange={handleOCR}
+                    />
+
+                    <button
+                        type="button"
+                        className="rounded-lg bg-[#C46838] px-5 py-2 text-white hover:opacity-90"
+                        onClick={apiCall}
+                    >
+                        Send
+                    </button>
+
+                    {preview && (
+                        <img
+                            src={preview}
+                            alt="Product preview"
+                            className="h-24 w-24 rounded-lg border object-contain"
+                        />
+                    )}
+                </div>
+            </div>
+
+            {/* Manual Product Insertion */}
+            <div className="rounded-xl border border-white/10 bg-base-200 p-4">
+
+                <h2 className="mb-4 text-lg font-semibold">
+                    Manual Product Insertion
+                </h2>
+
+                {/* Toggle Buttons */}
+                <div className="mb-6 flex rounded-lg bg-base-300 p-1">
+                    <button
+                        type="button"
+                        onClick={() => setVisibleBox(true)}
+                        className={`flex-1 rounded-md px-4 py-2 transition ${visibleBox
+                            ? "bg-[#C46838] text-white shadow"
+                            : "hover:bg-base-100"
+                            }`}
+                    >
+                        Single Product
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setVisibleBox(false)}
+                        className={`flex-1 rounded-md px-4 py-2 transition ${!visibleBox
+                            ? "bg-[#C46838] text-white shadow"
+                            : "hover:bg-base-100"
+                            }`}
+                    >
+                        Multiple Products
+                    </button>
+                </div>
+
+                {/* Only the selected form is rendered */}
+                {visibleBox ? (
+                    <form
+                        key="single"
+                        method="POST"
+                        onSubmit={handleSubmit}
+                        className="flex flex-col gap-4"
+                    >
+                        {/* Single Product Form */}
+                        <input type="hidden" name='formType' value='single' />
+                        <div className="flex flex-col gap-4">
+
+                            <div className="flex flex-wrap items-center gap-3">
+                                <label className="input flex flex-1 items-center gap-2">
+                                    <AiOutlineBarcode className="text-xl" />
+                                    <input
+                                        type="text"
+                                        required
+                                        placeholder="Barcode"
+                                        name="prod_code"
+                                        id='barcode'
+                                    />
                                 </label>
-                                <button className='flex items-center p-2 border border-white rounded-md'
-                                    type='button'
-                                    onClick={barcodeScan}>
-                                    <IoMdSearch className='text-2xl' /> Search
+
+                                <button
+                                    type="button"
+                                    onClick={barcodeScan}
+                                    className="flex items-center gap-2 rounded-lg border px-4 py-2"
+                                >
+                                    <IoMdSearch className="text-xl" />
+                                    Search
                                 </button>
-                                <button type='reset'>Reset</button>
                             </div>
-                            <label className="input flex items-center gap-2" >
-                                <span><AiOutlineProduct className='text-xl ' /></span>
 
-                                <input type="text" required placeholder="Product Name" name='prod_name' defaultValue={prodName} />
+                            <label className="input flex items-center gap-2">
+                                <AiOutlineProduct className="text-xl" />
+                                <input
+                                    type="text"
+                                    required
+                                    placeholder="Product Name"
+                                    name="prod_name"
+                                    defaultValue={prodName}
+                                />
                             </label>
-                            <label className="select">
-                                <span className="label">Category:</span>
 
-                                <select name='cat_id'>
-                                    {category && (
-                                        <option >{categoryName}</option>
-                                    )}
+                            <label className="flex flex-col gap-2">
+                                <span className="text-sm font-medium">Category</span>
+
+                                <select
+                                    name="cat_id"
+                                    className="select w-full"
+                                    required
+                                    defaultValue=""
+                                >
+                                    <option value="" disabled>
+                                        Select a category
+                                    </option>
+
                                     {categories.map((cat) => (
-                                        <option value={cat.Cat_ID} key={cat.Cat_ID}>{cat.Cat_name}</option>
+                                        <option
+                                            value={cat.Cat_ID}
+                                            key={cat.Cat_ID}
+                                        >
+                                            {cat.Cat_name}
+                                        </option>
                                     ))}
                                 </select>
-
-
                             </label>
+
+                            <div className="rounded-lg bg-base-300 p-3">
+                                <p className="text-sm opacity-70">Current stock</p>
+                                <p className="text-xl font-semibold">{quantity}</p>
+                            </div>
+
+                            <label className="flex flex-col gap-2">
+                                <span className="flex items-center gap-2 text-sm font-medium">
+                                    <MdNumbers className="text-xl" />
+                                    New Quantity
+                                </span>
+
+                                <input
+                                    type="number"
+                                    name="quantity"
+                                    defaultValue="0"
+                                    min="0"
+                                    step="1"
+                                    required
+                                    className="input w-full"
+                                />
+                            </label>
+
                         </div>
-                        <p>Current stock:{quantity}</p>
 
-                        <label className='flex input items-center gap-2 '>New Quantity
-                            <span><MdNumbers className='text-xl' />
-                            </span>
-                            <input type="number" name="quantity" defaultValue='0' min='0' step='1' required />
-                        </label>
-                        {quantity > 0 ? (
-                            <button type="submit" >Update</button>
+                        <button
+                            type="submit"
+                            className="w-full rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                        >
+                            {quantity > 0 ? "Update Product" : "Add Product"}
+                        </button>
+                    </form>
+                ) : (
+                    <div className="flex flex-col gap-4">
+                        {/* Multiple Product Form */}
+                        <h3 className="text-lg font-medium">
+                            Add Multiple Products
+                        </h3>
 
-                        ) : (<button type="submit" >Add Product</button>
-                        )}
+                        {/* Put your multiple-product form here */}
+                        {/* Use a separate form and submit handler if needed. */}
+                        <form
+                            key="multiple"
+                            method="POST"
+                            onSubmit={handleMultipleSubmit}
+                            className="flex flex-col gap-4"
+                        >
+                            <input type="hidden" name='formType' value='multiple' />
 
+                            {/* Multiple Product Form */}
+                            <div className="flex flex-col gap-4">
+
+                                <div className="flex flex-wrap items-center gap-3">
+                                    <label className="input flex flex-1 items-center gap-2">
+                                        <AiOutlineBarcode className="text-xl" />
+                                        <input
+                                            type="text"
+                                            required
+                                            placeholder="Barcode"
+                                            name="prod_code"
+                                            id='barcode'
+                                        />
+                                    </label>
+
+                                    <button
+                                        type="button"
+                                        onClick={barcodeScan}
+                                        className="flex items-center gap-2 rounded-lg border px-4 py-2"
+                                    >
+                                        <IoMdSearch className="text-xl" />
+                                        Search
+                                    </button>
+                                </div>
+
+                                <label className="input flex items-center gap-2">
+                                    <AiOutlineProduct className="text-xl" />
+                                    <input
+                                        type="text"
+                                        required
+                                        placeholder="Product Name"
+                                        name="prod_name"
+                                        defaultValue={prodName}
+                                    />
+                                </label>
+
+                                <label className="flex flex-col gap-2">
+                                    <span className="text-sm font-medium">Category</span>
+
+                                    <select name='cat_id'>
+                                        {category && (
+                                            <option >{categoryName}</option>
+                                        )}
+                                        {categories.map((cat) => (
+                                            <option value={cat.Cat_ID}
+                                                key={cat.Cat_ID}>
+                                                {cat.Cat_name}
+                                            </option>))}
+                                    </select>
+                                </label>
+
+                                <div className="rounded-lg bg-base-300 p-3">
+                                    <p className="text-sm opacity-70">Current stock</p>
+                                    <p className="text-xl font-semibold">{quantity}</p>
+                                </div>
+
+                                <label className="flex flex-col gap-2">
+                                    <span className="flex items-center gap-2 text-sm font-medium">
+                                        <MdNumbers className="text-xl" />
+                                        New Quantity
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        name="quantity"
+                                        defaultValue="0"
+                                        min="0"
+                                        step="1"
+                                        required
+                                        className="input w-full"
+                                    />
+                                </label>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                className="w-full rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                            >
+                                {quantity > 0 ? "Update Product" : "Add Product"}
+                            </button>
+                        </form>
                     </div>
-                </form>
+                )}
 
-                {/* <input type="text" placeholder='search with barcode' id='barcode' />
-                <button onClick={barcodeScan}>Search</button>
-
-                <p>The productName: {prodName} and category:{categoryName}</p> */}
             </div>
-        </div >
+            {products.length > 0 && (
+                <div className="mt-6 overflow-x-auto rounded-lg border border-white/10">
+                    <table className="w-full text-left">
+                        <thead className="bg-base-300">
+                            <tr>
+                                <th className="px-4 py-3">Product Code</th>
+                                <th className="px-4 py-3">Product Name</th>
+                                <th className="px-4 py-3">Category</th>
+                                <th className="px-4 py-3">Quantity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {products.map((product, index) => (
+                                <tr
+                                    key={index}
+                                    className="border-t border-white/10 hover:bg-base-200"
+                                >
+                                    <td className="px-4 py-3">
+                                        {product.prod_code}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        {product.prod_name}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        {product.cat_id}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        {product.quantity}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setProducts(prev =>
+                                                    prev.filter((_, i) => i !== index)
+                                                );
+                                            }}
+                                            className="rounded-md bg-red-500 px-3 py-1 text-white hover:bg-red-600"
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    <button
+                        type="button"
+                        onClick={AddMultipleSuppliedProducts}
+                        className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                    > Save
+                    </button>
+                </div>
+            )}
+        </div>
     )
 }
 export default Add_products

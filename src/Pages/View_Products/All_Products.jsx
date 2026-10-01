@@ -4,6 +4,7 @@ import API_URL from '../../api';
 import { FaRegEdit } from "react-icons/fa";
 import { MdOutlineDeleteOutline } from "react-icons/md";
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 
 function All_Products() {
@@ -22,7 +23,36 @@ function All_Products() {
                 alert("Error fetching products !");
             });
     }, []);
+    const handleProductDelete = (e) => {
+        e.preventDefault();
 
+        if (window.confirm("Are you sure to delete this Product ?") == false) {
+            return;
+        }
+        const form = e.target;
+        const prod_code = form.prod_code.value;
+        const token = localStorage.getItem("token");
+        if (!token || token === "undefined" || token === "null") {
+            console.error("No valid token found. Please log in again.");
+            return;
+        }
+        try {
+            axios.delete(`${API_URL}/dashboard/product/delete-product/${prod_code}`,
+                {
+                    prod_code
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            )
+            toast.success("Product Deleted Successfully !")
+        } catch (er) {
+            console.error('Frontend Error, product could not be deleted !', er);
+            toast.error("Product could not be deleted !");
+        }
+    }
     return (
         <div className="overflow-x-auto rounded-box  bg-base-100" >
             <h1 className='text-center text-2xl text-white'>Products</h1><br />
@@ -51,7 +81,12 @@ function All_Products() {
                                             <FaRegEdit className='text-xl cursor-pointer ' onClick={() => navigate(`/my-dashboard/edit_product/${product.prod_code}`)} />
                                         </div>
                                         <div>
-                                            <MdOutlineDeleteOutline className='text-xl text-red-600 cursor-pointer' />
+                                            <form action="" method="post" onSubmit={handleProductDelete}>
+                                                <input type="hidden" value={product.prod_code} name='prod_code' />
+                                                <button type='submit'>
+                                                    <MdOutlineDeleteOutline className='text-xl text-red-600 cursor-pointer' />
+                                                </button>
+                                            </form>
                                         </div>
                                     </div>
                                 </td>

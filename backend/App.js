@@ -11,7 +11,8 @@ import {
     updateProductDetails,
     addSupply,
     getLastSup_id,
-    addSuppliedProduct
+    addSuppliedProduct,
+    deleteSpecificProduct
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -299,6 +300,19 @@ app.put('/dashboard/product/edit-product/:prod_code', verifyToken, async (req, r
         })
     } catch (err) {
         console.error("An error while editing the product.", err)
+    }
+})
+
+app.delete('/dashboard/product/delete-product/:prod_code', verifyToken, async (req, res) => {
+    const { prod_code } = req.params;
+    const user = req.user.user_id;
+    try {
+        await deleteSpecificProduct(user, prod_code);
+        return res.status(201).json({
+            message: "Product deleted successfully !"
+        })
+    } catch (err) {
+        console.error('An error occured while deleting the product.', err);
     }
 })
 // app.post("/api/google-ocr",

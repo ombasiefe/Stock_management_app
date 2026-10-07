@@ -14,6 +14,7 @@ import {
     addSuppliedProduct,
     deleteSpecificProduct,
     getLastSal_id,
+    addPurchase,
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -385,7 +386,7 @@ app.post('/sold_products/new-purchase', verifyToken, async (req, res) => {
     console.log(sal_date)
     try {
 
-        const purchase = await addSupply(user, sal_date);
+        const purchase = await addPurchase(user, sal_date);
 
         return res.status(201).json({
             message: "New Supply added successfully",
@@ -402,7 +403,7 @@ app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
     const sal_id = await getLastSal_id();
     try {
         if (sal_id > 0) {
-            const sold_product = await addSuppliedProduct(user, prod_code, sal_id, quantity)
+            const sold_product = await addSoldProduct(user, prod_code, sal_id, quantity)
 
             return res.status(201).json({
                 message: "New Supplied product added successfully",

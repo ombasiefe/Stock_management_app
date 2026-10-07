@@ -15,6 +15,7 @@ import {
     deleteSpecificProduct,
     getLastSal_id,
     addPurchase,
+    addSoldProduct
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -394,7 +395,7 @@ app.post('/sold_products/new-purchase', verifyToken, async (req, res) => {
         });
 
     } catch (err) {
-        console.error("An error occured while adding new supply", err);
+        console.error("An error occured while adding new purchase", err);
     }
 })
 app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
@@ -406,12 +407,12 @@ app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
             const sold_product = await addSoldProduct(user, prod_code, sal_id, quantity)
 
             return res.status(201).json({
-                message: "New Supplied product added successfully",
+                message: "New Sold product added successfully",
                 sold_product,
             });
         }
     } catch (err) {
-        console.error('An error occured while adding supplied product', err);
+        console.error('An error occured while adding Sold product', err);
     }
 })
 

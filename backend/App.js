@@ -12,7 +12,8 @@ import {
     addSupply,
     getLastSup_id,
     addSuppliedProduct,
-    deleteSpecificProduct
+    deleteSpecificProduct,
+    getLastSal_id,
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -371,6 +372,41 @@ app.post('/supplied_products/new-supplied-product', verifyToken, async (req, res
             return res.status(201).json({
                 message: "New Supplied product added successfully",
                 supplied_product,
+            });
+        }
+    } catch (err) {
+        console.error('An error occured while adding supplied product', err);
+    }
+})
+//Add sales and sold products
+app.post('/sold_products/new-purchase', verifyToken, async (req, res) => {
+    const { sal_date } = req.body;
+    const user = req.user.user_id;
+    console.log(sal_date)
+    try {
+
+        const purchase = await addSupply(user, sal_date);
+
+        return res.status(201).json({
+            message: "New Supply added successfully",
+            purchase,
+        });
+
+    } catch (err) {
+        console.error("An error occured while adding new supply", err);
+    }
+})
+app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
+    const { prod_code, quantity } = req.body;
+    const user = req.user.user_id;
+    const sal_id = await getLastSal_id();
+    try {
+        if (sal_id > 0) {
+            const sold_product = await addSuppliedProduct(user, prod_code, sal_id, quantity)
+
+            return res.status(201).json({
+                message: "New Supplied product added successfully",
+                sold_product,
             });
         }
     } catch (err) {

@@ -23,7 +23,7 @@ function All_Products() {
                 alert("Error fetching products !");
             });
     }, []);
-    const handleProductDelete = (e) => {
+    const handleProductDelete = async (e) => {
         e.preventDefault();
 
         if (window.confirm("Are you sure to delete this Product ?") == false) {
@@ -37,20 +37,20 @@ function All_Products() {
             return;
         }
         try {
-            axios.delete(`${API_URL}/dashboard/product/delete-product/${prod_code}`,
-                {
-                    prod_code
-                },
+            await axios.delete(
+                `${API_URL}/dashboard/product/delete-product/${prod_code}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }
-            )
+            );
             toast.success("Product Deleted Successfully !")
+            window.location.reload()
         } catch (er) {
             console.error('Frontend Error, product could not be deleted !', er);
-            toast.error("Product could not be deleted !");
+            toast.error("Product could not be deleted !",
+                { duration: 2000, });
         }
     }
     return (

@@ -12,6 +12,7 @@ import { Toaster } from 'react-hot-toast';
 import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';
 import Add_products from './Pages/Add_products/Add_products';
 import Edit_This_Product from './Pages/Edit_This_Product';
+import Add_purchase from './Pages/Add_purchase';
 
 function App() {
 
@@ -34,6 +35,7 @@ function App() {
           <Route path='statistics' element={<Sales_Statistics />} />
           <Route path='low_stock_products' element={<Low_Stock_Page />} />
           <Route path='add_products' element={<Add_products />} />
+          <Route path='add_purchase' element={<Add_purchase />} />
           <Route path='edit_product/:prod_code' element={<Edit_This_Product />} />
         </Route>
       </Routes>

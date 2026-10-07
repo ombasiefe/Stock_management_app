@@ -187,3 +187,23 @@ export async function deleteSpecificProduct(user, prod_code) {
     )
     return true;
 }
+//Sale & Sold products
+export async function addPurchase(user, sal_date) {
+    await pool.query(
+        `INSERT INTO sales (User_id, Sal_date) VALUES (?,?)`, [user, sal_date]
+    )
+    return true;
+}
+export async function addSoldProduct(user, prod_code, Sal_id, quantity) {
+    await pool.query(
+        `INSERT INTO supplied_products VALUES (?,?,?,?)`, [user, prod_code, Sal_id, quantity]
+    )
+    return true;
+
+}
+export async function getLastSal_id() {
+    const [last_sal_id] = await pool.query(
+        `SELECT MAX(Sal_id) AS sal_id FROM sales`
+    )
+    return last_sal_id[0].sal_id;
+}

@@ -5,7 +5,7 @@ import { BsGraphUpArrow } from "react-icons/bs";
 import { FaRegEdit, FaBrain, FaShoppingBasket, FaTruck } from "react-icons/fa";
 import { TbLogout2 } from "react-icons/tb";
 import { IoIosWarning } from "react-icons/io";
-import { MdOutlineAddBusiness } from "react-icons/md";
+import { MdOutlineAddBusiness, MdAddCard } from "react-icons/md";
 
 import Logo from "../images/Smartventory_Logo._Horizontalpng-removebg-preview(1).png"
 import Profile from './Profile';
@@ -75,6 +75,12 @@ function Sidebar({ children }) {
                             <button onClick={() => navigate("/my-dashboard/sold_products")} >
                                 <FaShoppingBasket />
                                 <span>Sold Products</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button onClick={() => navigate("/my-dashboard/add_purchase")} >
+                                <MdAddCard />
+                                <span>Add Purchase</span>
                             </button>
                         </li>
                         <li>

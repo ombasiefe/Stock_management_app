@@ -40,6 +40,7 @@ const Add_purchase = () => {
             toast.error('Product could not be found, please try again');
             console.error('Purchased product`s barcode could not found', err)
         }
+
     };
 
     const handleSave = () => {
@@ -51,6 +52,9 @@ const Add_purchase = () => {
         };
         setPurchasedProduct((prev) => [...prev, purchaseData]);
         console.log("Purchase:", purchasedProduct);
+        setBarcode('');
+        setProductName('');
+        setQuantity('');
     };
     const AddSoldProduct = async () => {
         if (!token || token === "undefined" || token === "null") {

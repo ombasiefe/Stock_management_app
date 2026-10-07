@@ -196,7 +196,7 @@ export async function addPurchase(user, sal_date) {
 }
 export async function addSoldProduct(user, prod_code, Sal_id, quantity) {
     await pool.query(
-        `INSERT INTO supplied_products VALUES (?,?,?,?)`, [user, prod_code, Sal_id, quantity]
+        `INSERT INTO sold_products VALUES (?,?,?,?)`, [user, prod_code, Sal_id, quantity]
     )
     return true;
 

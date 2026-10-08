@@ -262,11 +262,29 @@ const Add_purchase = () => {
                                 </div>
                             </div>
                             {showScanner && (
-                                <BarcodeScanner onCapture={(code) => {
-                                    console.log("The Barcode is:", code);
-                                    setBarcode(code)
-                                    setShowScanner(false)
-                                }}
+                                <BarcodeScanner
+                                    onCapture={(barcodes) => {
+                                        console.log("Detected barcodes:", barcodes);
+
+                                        if (!barcodes || barcodes.length === 0) {
+                                            return;
+                                        }
+
+                                        const code = barcodes[0].rawValue;
+
+                                        console.log("The Barcode is:", code);
+
+                                        setBarcode(code);
+                                        setShowScanner(false);
+
+                                        handleSearch(code);
+                                    }}
+                                    onCameraError={(error) => {
+                                        console.error("Camera error:", error);
+                                    }}
+                                    onScanError={(error) => {
+                                        console.error("Scan error:", error);
+                                    }}
                                 />
                             )}
 

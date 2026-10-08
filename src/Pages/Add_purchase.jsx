@@ -1,15 +1,22 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import API_URL from "../api";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { MdAddShoppingCart } from "react-icons/md";
+import { CiBarcode } from "react-icons/ci";
+//Barcode Scanner
+import 'react-barcode-scanner/polyfill'
+import {
+    BarcodeScanner,
+} from 'react-barcode-scanner'
 
 const Add_purchase = () => {
     const [barcode, setBarcode] = useState("");
     const [productName, setProductName] = useState("");
     const [quantity, setQuantity] = useState("");
     const [purchasedProduct, setPurchasedProduct] = useState([])
-
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
+    const [showScanner, setShowScanner] = useState(false)
     const handleNumber = (number) => {
         setQuantity((prev) => `${prev}${number}`);
     };
@@ -142,6 +149,16 @@ const Add_purchase = () => {
             toast.error("Purchase could not be added!");
         }
     }
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => window.removeEventListener("resize", handleResize);
+    }, [])
+
     return (
         <div className="min-h-screen bg-[#1b2026] px-6 py-7 text-[#b7c5d8]">
 
@@ -183,43 +200,75 @@ const Add_purchase = () => {
 
                         <div className="flex gap-3">
 
-                            {/* Barcode Input */}
-                            <div className="relative flex-1">
+                            <div className="flex w-full items-center gap-3">
 
-                                {/* Barcode Icon */}
-                                <svg
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8795a8]"
-                                    width="21"
-                                    height="21"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                >
-                                    <path d="M3 5v14" />
-                                    <path d="M7 5v14" />
-                                    <path d="M11 5v14" />
-                                    <path d="M15 5v14" />
-                                    <path d="M19 5v14" />
-                                    <path d="M21 5v14" />
-                                </svg>
+                                {/* Barcode input container */}
+                                <div className="relative flex-1">
 
-                                <input
-                                    type="text"
-                                    id='barcode'
-                                    onChange={(e) => setBarcode(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === "Enter") {
-                                            handleSearch();
-                                        }
-                                    }}
-                                    placeholder="Scan or enter barcode..."
-                                    className="h-14 w-full rounded-lg border border-[#2c333b] bg-[#20262d] pl-12 pr-4 text-base text-[#c5d2e3] outline-none transition placeholder:text-[#788494] focus:border-[#c96b38]"
-                                />
+                                    {/* Desktop barcode icon */}
+                                    {!isMobile && (
+                                        <svg
+                                            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8795a8]"
+                                            width="21"
+                                            height="21"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <path d="M3 5v14" />
+                                            <path d="M7 5v14" />
+                                            <path d="M11 5v14" />
+                                            <path d="M15 5v14" />
+                                            <path d="M19 5v14" />
+                                            <path d="M21 5v14" />
+                                        </svg>
+                                    )}
 
+                                    <input
+                                        type="text"
+                                        id="barcode"
+                                        value={barcode}
+                                        onChange={(e) => setBarcode(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Enter") {
+                                                handleSearch();
+                                            }
+                                        }}
+                                        placeholder="Scan or enter barcode..."
+                                        className={`h-14 w-full rounded-lg border border-[#2c333b] bg-[#20262d]
+                ${isMobile ? "pl-14 pr-4" : "pl-12 pr-4"}
+                text-base text-[#c5d2e3] outline-none transition
+                placeholder:text-[#788494] focus:border-[#c96b38]`}
+                                    />
+
+                                    {/* Mobile scan button */}
+                                    {isMobile && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowScanner(true)}
+                                            className="absolute left-2 top-1/2 flex h-10 w-10
+                           -translate-y-1/2 items-center justify-center
+                           rounded-md bg-[#c96b38] text-white
+                           transition hover:bg-[#b85e30]
+                           active:scale-95"
+                                            aria-label="Scan barcode"
+                                        >
+                                            <CiBarcode className="text-2xl" />
+                                        </button>
+                                    )}
+                                </div>
                             </div>
+                            {showScanner && (
+                                <BarcodeScanner onCapture={(code) => {
+                                    console.log("The Barcode is:", code);
+                                    setBarcode(code)
+                                    setShowScanner(false)
+                                }}
+                                />
+                            )}
 
 
                             {/* Search Button */}
@@ -315,7 +364,7 @@ const Add_purchase = () => {
 
 
                             {/* Large Quantity */}
-                            <div className="flex min-h-[250px] items-center justify-center">
+                            <div className="flex md:min-h-[250px] sm:min-h-[150px] items-center justify-center">
 
                                 <div className="text-center">
 
@@ -452,61 +501,63 @@ const Add_purchase = () => {
 
             </div>
             <br />
-            {purchasedProduct.length > 0 && (
-                <div className="w-fill ">
-                    <table className="w-full text-left">
-                        <thead className="bg-base-300">
-                            <tr>
-                                <th className="px-4 py-3">Product Code</th>
-                                <th className="px-4 py-3">Product Name</th>
-                                <th className="px-4 py-3">Category</th>
-                                <th className="px-4 py-3">Quantity</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            {purchasedProduct.map((product, index) => (
-                                <tr
-                                    key={index}
-                                    className="border-t border-white/10 hover:bg-base-200"
-                                >
-                                    <td className="px-4 py-3">
-                                        {product.barcode}
-                                    </td>
-
-                                    <td className="px-4 py-3">
-                                        {product.productName}
-                                    </td>
-                                    <td className="px-4 py-3">
-                                        {product.quantity}
-                                    </td>
-                                    <td className="px-4 py-3">
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setPurchasedProduct(prev =>
-                                                    prev.filter((_, i) => i !== index)
-                                                );
-                                            }}
-                                            className="rounded-md bg-red-500 px-3 py-1 text-white hover:bg-red-600"
-                                        >
-                                            Delete
-                                        </button>
-                                    </td>
+            {
+                purchasedProduct.length > 0 && (
+                    <div className="w-fill ">
+                        <table className="w-full text-left">
+                            <thead className="bg-base-300">
+                                <tr>
+                                    <th className="px-4 py-3">Product Code</th>
+                                    <th className="px-4 py-3">Product Name</th>
+                                    <th className="px-4 py-3">Category</th>
+                                    <th className="px-4 py-3">Quantity</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    <button
-                        type="button"
-                        onClick={AddSoldProduct}
-                        className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
-                    > Save
-                    </button>
-                </div>
-            )}
+                            </thead>
 
-        </div>
+                            <tbody>
+                                {purchasedProduct.map((product, index) => (
+                                    <tr
+                                        key={index}
+                                        className="border-t border-white/10 hover:bg-base-200"
+                                    >
+                                        <td className="px-4 py-3">
+                                            {product.barcode}
+                                        </td>
+
+                                        <td className="px-4 py-3">
+                                            {product.productName}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {product.quantity}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setPurchasedProduct(prev =>
+                                                        prev.filter((_, i) => i !== index)
+                                                    );
+                                                }}
+                                                className="rounded-md bg-red-500 px-3 py-1 text-white hover:bg-red-600"
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        <button
+                            type="button"
+                            onClick={AddSoldProduct}
+                            className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                        > Save
+                        </button>
+                    </div>
+                )
+            }
+
+        </div >
     );
 };
 

@@ -262,40 +262,45 @@ const Add_purchase = () => {
                                 </div>
                             </div>
                             {showScanner && (
-                                <BarcodeScanner
-                                    options={{
-                                        delay: 500,
-                                        formats: [
-                                            "ean_13",
-                                            "ean_8",
-                                            "upc_a",
-                                            "upc_e",
-                                            "code_128",
-                                            "code_39",
-                                            "itf",
-                                            "qr_code",
-                                        ],
-                                    }}
-                                    onCapture={(barcodes) => {
-                                        console.log("Detected barcodes:", barcodes);
+                                <div>
+                                    <BarcodeScanner
+                                        options={{
+                                            delay: 500,
+                                            formats: [
+                                                "ean_13",
+                                                "ean_8",
+                                                "upc_a",
+                                                "upc_e",
+                                                "code_128",
+                                                "code_39",
+                                                "itf",
+                                                "qr_code",
+                                            ],
+                                        }}
+                                        onCapture={(barcodes) => {
+                                            console.log("Detected barcodes:", barcodes);
 
-                                        const code = barcodes?.[0]?.rawValue;
+                                            const code = barcodes?.[0]?.rawValue;
 
-                                        if (!code) return;
+                                            if (!code) return;
 
-                                        console.log("The Barcode is:", code);
+                                            console.log("The Barcode is:", code);
 
-                                        setBarcode(code);
-                                        setShowScanner(false);
+                                            setBarcode(code);
+                                            setShowScanner(false);
 
-                                    }}
-                                    onCameraError={(error) => {
-                                        console.error("Camera error:", error);
-                                    }}
-                                    onScanError={(error) => {
-                                        console.error("Scan error:", error);
-                                    }}
-                                />
+                                        }}
+                                        onCameraError={(error) => {
+                                            console.error("Camera error:", error);
+                                        }}
+                                        onScanError={(error) => {
+                                            console.error("Scan error:", error);
+                                        }}
+                                    />
+                                    <button
+                                        onClick={() => setShowScanner(false)}>
+                                        X Close</button>
+                                </div>
                             )}
 
 

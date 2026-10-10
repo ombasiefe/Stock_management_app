@@ -287,7 +287,7 @@ const Add_purchase = () => {
 
                                         setBarcode(code);
                                         setShowScanner(false);
-                                        handleSearch(code);
+
                                     }}
                                     onCameraError={(error) => {
                                         console.error("Camera error:", error);

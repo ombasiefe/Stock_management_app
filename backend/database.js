@@ -85,7 +85,7 @@ export async function update_Profile_data(user_name, email, user) {
 }
 
 export async function update_BusinessName(business_name, user) {
-    const [business_name] = await pool.query(
+    const [businessName] = await pool.query(
         'UPDATE users SET Business_name=?  WHERE  user_id=?', [business_name, user]
     )
     return true;

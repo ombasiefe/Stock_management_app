@@ -15,7 +15,8 @@ import {
     deleteSpecificProduct,
     getLastSal_id,
     addPurchase,
-    addSoldProduct
+    addSoldProduct,
+    get_Profile_data
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -196,6 +197,17 @@ app.get(['/profile', '/profile/'], verifyToken, async (req, res) => {
         res.status(500).json({ error: 'Database Error fetching user name !' });
     }
 });
+
+app.get('/profile_data', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    try {
+        const profile_data = await get_Profile_data(user);
+        res.json(profile_data);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Database Error fetching profile data !' });
+    }
+})
 
 app.get('/low_stock_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;

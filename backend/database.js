@@ -70,6 +70,13 @@ export async function get_Name(user_id) {
     }
     return rows[0].Username;
 }
+export async function get_Profile_data(user_id) {
+    const [profile] = await pool.query(
+        `SELECT * FROM users WHERE user_id=?`, [user_id]
+    )
+    return profile
+}
+
 export async function get_Low_Stock_Products(user_id) {
     const [Low_Stock_products] = await pool.query(
         "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, users_products.Category FROM products, users_products WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10", [user_id]

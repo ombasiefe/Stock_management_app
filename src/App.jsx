@@ -13,6 +13,7 @@ import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';
 import Add_products from './Pages/Add_products/Add_products';
 import Edit_This_Product from './Pages/Edit_This_Product';
 import Add_purchase from './Pages/Add_purchase';
+import Settings from './Components/Settings';
 
 function App() {
 
@@ -37,6 +38,7 @@ function App() {
           <Route path='add_products' element={<Add_products />} />
           <Route path='add_purchase' element={<Add_purchase />} />
           <Route path='edit_product/:prod_code' element={<Edit_This_Product />} />
+          <Route path='settings' element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>

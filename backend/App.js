@@ -16,7 +16,9 @@ import {
     getLastSal_id,
     addPurchase,
     addSoldProduct,
-    get_Profile_data
+    get_Profile_data,
+    update_Profile_data,
+    update_BusinessName
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -206,6 +208,31 @@ app.get('/profile_data', verifyToken, async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Database Error fetching profile data !' });
+    }
+})
+
+app.patch('/profile/update-data', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { username, email } = req.body;
+    try {
+        const newProfileData = await update_Profile_data(username, email, user)
+        return res.status(201).json({
+            message: "User account details updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating user account data !", err);
+    }
+})
+app.patch('/update-business_name', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { business_name } = req.body;
+    try {
+        const newBusiness_name = await update_BusinessName(business_name, user)
+        return res.status(201).json({
+            message: "Business name updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating Business name !", err);
     }
 })
 

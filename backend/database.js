@@ -58,7 +58,7 @@ export async function get_Supplied_products_Date_based(from_date, to_date, user_
     const [supplied_products_date_based] = await pool.query('SELECT * FROM supplied_products_view WHERE Sup_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
     return supplied_products_date_based;
 }
-//Home page get APIs
+//Profile Queries
 export async function get_Name(user_id) {
     const [rows] = await pool.query(
         "SELECT LEFT(UPPER(Username),1) AS Username FROM users WHERE User_id = ?",
@@ -77,6 +77,22 @@ export async function get_Profile_data(user_id) {
     return profile
 }
 
+export async function update_Profile_data(user_name, email, user) {
+    const [profile_data] = await pool.query(
+        'UPDATE users SET Username=? email=?  WHERE  user_id=?', [user_name, email, user]
+    )
+    return true;
+}
+
+export async function update_BusinessName(business_name, user) {
+    const [business_name] = await pool.query(
+        'UPDATE users SET Business_name=?  WHERE  user_id=?', [business_name, user]
+    )
+    return true;
+}
+
+
+//Home page Queries
 export async function get_Low_Stock_Products(user_id) {
     const [Low_Stock_products] = await pool.query(
         "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, users_products.Category FROM products, users_products WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10", [user_id]

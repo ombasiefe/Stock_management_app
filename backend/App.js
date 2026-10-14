@@ -22,6 +22,9 @@ import {
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+
+import transporter from './EmailService.js';
+
 // Google cloud vision API Setup
 import multer from "multer";
 import vision from "@google-cloud/vision";
@@ -52,6 +55,15 @@ if (!JWT_SECRET) {
     console.error("JWT_SECRET is missing in .env");
     process.exit(1);
 }
+
+(async () => {
+    try {
+        await transporter.verify();
+        console.log("Gmail SMTP connection successful!");
+    } catch (error) {
+        console.error("Gmail SMTP connection failed:", error.message);
+    }
+})()
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;

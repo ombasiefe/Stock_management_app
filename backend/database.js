@@ -1,6 +1,5 @@
 import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
-import transporter from './EmailService.js';
 dotenv.config();
 
 const pool = mysql.createPool({
@@ -26,14 +25,7 @@ export default pool;
     }
 })();
 
-(async () => {
-    try {
-        await transporter.verify();
-        console.log("Gmail SMTP connection successful!");
-    } catch (error) {
-        console.error("Gmail SMTP connection failed:", error.message);
-    }
-})()
+
 
 //GET METHODS 
 export async function Login(Username, Password) {

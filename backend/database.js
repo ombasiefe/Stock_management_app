@@ -25,6 +25,15 @@ export default pool;
     }
 })();
 
+(async () => {
+    try {
+        await transporter.verify();
+        console.log("Gmail SMTP connection successful!");
+    } catch (error) {
+        console.error("Gmail SMTP connection failed:", error.message);
+    }
+})()
+
 //GET METHODS 
 export async function Login(Username, Password) {
     const [user] = await pool.query('SELECT User_id ,Username, Password FROM users WHERE Username= ? AND Password= ?', [Username, Password]);

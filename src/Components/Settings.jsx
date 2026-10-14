@@ -11,7 +11,7 @@ function Settings() {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(res => {
-                console.log(res.data)
+                // console.log(res.data)
                 setProfileData(res.data[0]);
             })
             .catch(err => {
@@ -27,7 +27,7 @@ function Settings() {
         const token = localStorage.getItem('token')
         console.log("Business:", business_name)
         if (business_name === profileData.Business_name) {
-            console.log('true')
+            //console.log('true')
             return;
         } else {
             await axios.patch(`${API_URL}/update-business_name`,
@@ -49,7 +49,7 @@ function Settings() {
         const email = e.target.email.value
 
         if ((username === profileData.Username) && (email === profileData.email)) {
-            console.log('true')
+            //console.log('true')
             return;
         } else {
             await axios.patch(`${API_URL}/profile/update-data`,

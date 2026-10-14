@@ -23,6 +23,7 @@ import {
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
+import "dotenv/config";
 import transporter from './EmailService.js';
 
 // Google cloud vision API Setup

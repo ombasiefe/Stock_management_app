@@ -79,7 +79,7 @@ export async function get_Profile_data(user_id) {
 
 export async function update_Profile_data(user_name, email, user) {
     const [profile_data] = await pool.query(
-        'UPDATE users SET Username=? email=?  WHERE  user_id=?', [user_name, email, user]
+        'UPDATE users SET Username=?, email=?  WHERE  user_id=?', [user_name, email, user]
     )
     return true;
 }

@@ -20,18 +20,49 @@ function Settings() {
 
     }, [])
 
-    const updateBusinessName = async () => {
-        const business_name = document.getElementById(business_name).value;
+    const updateBusinessName = async (e) => {
+        e.preventDefault();
+
+        const business_name = e.target.business_name.value
+        const token = localStorage.getItem('token')
+        console.log("Business:", business_name)
         if (business_name === profileData.Business_name) {
+            console.log('true')
             return;
         } else {
             await axios.patch(`${API_URL}/update-business_name`,
                 {
-                    Business_name: business_name
+                    business_name: business_name
                 },
-                { headers: { Authorization: `Bearer ${token}` } }
+                {
+                    headers:
+                        { Authorization: `Bearer ${token}` }
+                }
             )
             toast.success("Business name updated successfully !");
+        }
+    }
+    const updateProfileData = async (e) => {
+        e.preventDefault();
+
+        const username = e.target.username.value
+        const email = e.target.email.value
+
+        if ((username === profileData.Username) && (email === profileData.email)) {
+            console.log('true')
+            return;
+        } else {
+            await axios.patch(`${API_URL}/profile/update-data`,
+                {
+                    username: username,
+                    email: email
+                },
+                {
+                    headers:
+                        { Authorization: `Bearer ${token}` }
+                }
+            )
+            toast.success("Profile data updated successfully !");
         }
     }
     return (
@@ -52,36 +83,38 @@ function Settings() {
                     <h2 className="mb-4 text-base font-bold text-gray-800">
                         General
                     </h2>
+                    <form method='PUT' onSubmit={updateBusinessName}>
 
-                    <div className="mb-4">
-                        <label className="mb-2 block text-sm font-medium text-gray-700">
-                            Business name
-                        </label>
-                        <input
-                            type="text"
-                            id='business_name'
-                            defaultValue={profileData.Business_name}
-                            placeholder="My Food Business"
-                            className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-black py-3 text-sm outline-none focus:border-orange-500"
-                        />
-                    </div>
+                        <div className="mb-4">
 
-                    <div>
-                        <label className="mb-2 block text-sm font-medium text-gray-700">
-                            Language
-                        </label>
-                        <select className="w-full rounded-xl border text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500">
-                            <option>English</option>
-                            <option>Greek</option>
-                        </select>
-                    </div><br />
-                    <button
-                        type="button"
-                        className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
-                        onClick={() => updateBusinessName}
-                    >
-                        Save changes
-                    </button>
+                            <label className="mb-2 block text-sm font-medium text-gray-700">
+                                Business name
+                            </label>
+                            <input
+                                type="text"
+                                name='business_name'
+                                defaultValue={profileData.Business_name}
+                                placeholder="My Food Business"
+                                className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-black py-3 text-sm outline-none focus:border-orange-500"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium text-gray-700">
+                                Language
+                            </label>
+                            <select className="w-full rounded-xl border text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500">
+                                <option>English</option>
+                                <option>Greek</option>
+                            </select>
+                        </div><br />
+                        <button
+                            type="submit"
+                            className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
+                        >
+                            Save changes
+                        </button>
+                    </form>
                 </div>
 
                 {/* Inventory Settings */}
@@ -118,44 +151,46 @@ function Settings() {
                     <h2 className="mb-4 text-base font-bold text-gray-800">
                         Account
                     </h2>
+                    <form method='PUT' onSubmit={updateProfileData}>
+                        <div>
+                            <label className="mb-2 block text-sm font-medium text-gray-700">
+                                Username
+                            </label>
+                            <input
+                                type="text"
+                                name='username'
+                                defaultValue={profileData.Username}
+                                placeholder="your username.. "
+                                className="w-full rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
+                            />
+                        </div>
+                        <div>
+                            <label className="mb-2 block text-sm font-medium text-gray-700">
+                                Email address
+                            </label>
+                            <input
+                                type="email"
+                                name='email'
+                                defaultValue={profileData.email}
+                                placeholder="your@email.com"
+                                className="w-full rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
+                            />
 
-                    <div>
-                        <label className="mb-2 block text-sm font-medium text-gray-700">
-                            Username
-                        </label>
-                        <input
-                            type="text"
-                            defaultValue={profileData.Username}
-                            placeholder="your username.. "
-                            className="w-full rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="mb-2 block text-sm font-medium text-gray-700">
-                            Email address
-                        </label>
-                        <input
-                            type="email"
-                            defaultValue={profileData.email}
-                            placeholder="your@email.com"
-                            className="w-full rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
-                        />
 
-
-                    </div> {/* Save Button */}
-                    <br />
-                    <button
-                        type="button"
-                        className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
-                    >
-                        Save changes
-                    </button>
+                        </div> {/* Save Button */}
+                        <br />
+                        <button
+                            type="submit"
+                            className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
+                        >
+                            Save changes
+                        </button>
+                    </form>
                 </div>
 
-
-
             </div>
-        </div>
+
+        </div >
 
     )
 }

@@ -1,6 +1,6 @@
 import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
-import transporter from './EmailService';
+import transporter from './EmailService.js';
 dotenv.config();
 
 const pool = mysql.createPool({

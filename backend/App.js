@@ -23,7 +23,6 @@ import {
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
-import "dotenv/config";
 import transporter from './EmailService.js';
 
 // Google cloud vision API Setup
@@ -57,14 +56,14 @@ if (!JWT_SECRET) {
     process.exit(1);
 }
 
-(async () => {
+async () => {
     try {
         await transporter.verify();
         console.log("Gmail SMTP connection successful!");
     } catch (error) {
         console.error("Gmail SMTP connection failed:", error.message);
     }
-})()
+}
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;

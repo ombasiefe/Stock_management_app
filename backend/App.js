@@ -161,7 +161,10 @@ const sendWeeklyEmails = async () => {
                 `).join("");
 
                 await transporter.sendMail({
-                    from: process.env.SMTP_USER,
+                    from: {
+                        name: "Smartventory",
+                        address: process.env.SMTP_USER
+                    },
                     to: user.email,
                     subject: "Your Weekly Stock Management Report",
 

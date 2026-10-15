@@ -246,17 +246,17 @@ const sendWeeklyEmails = async () => {
     }
 };
 //Automatic weekly report sending every Monday at 09:00 
-// cron.schedule(
-//     "0 9 * * 1",
-//     async () => {
-//         await sendWeeklyEmails();
-//     },
-//     {
-//         timezone: "Europe/Athens"
-//     }
-// );
+cron.schedule(
+    "0 9 * * 1",
+    async () => {
+        await sendWeeklyEmails();
+    },
+    {
+        timezone: "Europe/Athens"
+    }
+);
 
-sendWeeklyEmails();
+// sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {

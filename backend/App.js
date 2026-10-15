@@ -18,12 +18,14 @@ import {
     addSoldProduct,
     get_Profile_data,
     update_Profile_data,
-    update_BusinessName
+    update_BusinessName,
+    getUSersForWeeklyEmail
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
 import transporter from "./EmailService.js";
+import cron from 'node-cron';
 
 // Google cloud vision API Setup
 import multer from "multer";
@@ -96,6 +98,7 @@ app.get('/test-db', async (req, res) => {
 
 })
 
+
 app.post('/login', async (req, res) => {
     const { username, password } = req.body;
     try {
@@ -119,6 +122,138 @@ app.post('/login', async (req, res) => {
     }
 });
 
+//Send email via gmail smtp
+
+const sendWeeklyEmails = async () => {
+    console.log("Starting weekly email task...");
+
+    try {
+        const users = await getUSersForWeeklyEmail();
+
+        for (const user of users) {
+            try {
+                // Use the actual user ID property returned by MySQL.
+                const low_stock = await get_Low_Stock_Products(
+                    user.User_id
+                );
+
+                // Send an email only when low-stock products exist.
+                if (!low_stock || low_stock.length === 0) {
+                    continue;
+                }
+
+                // Generate one HTML row per product.
+                const low_stock_products_rows = low_stock.map((prod) => `
+                    <tr>
+                        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+                            ${prod.Prod_code ?? ""}
+                        </td>
+                        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+                            ${prod.Prod_name ?? ""}
+                        </td>
+                        <td style="padding: 12px; text-align: center; color: #dc2626; font-weight: bold; border-bottom: 1px solid #e5e7eb;">
+                            ${prod.Quantity ?? 0}
+                        </td>
+                        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+                            ${prod.Category ?? ""}
+                        </td>
+                    </tr>
+                `).join("");
+
+                await transporter.sendMail({
+                    from: process.env.SMTP_USER,
+                    to: user.email,
+                    subject: "Your Weekly Stock Management Report",
+
+                    html: `
+                        <div style="font-family: Arial, sans-serif;
+                                    max-width: 650px; margin: auto;
+                                    color: #1f2937;">
+
+                            <h2 style="color: #f97316;">
+                                Weekly Stock Report
+                            </h2>
+
+                            <p>Good morning ${user.Username ?? "there"},</p>
+
+                            <p>
+                                The following products are running low
+                                on stock and may need replenishment.
+                            </p>
+
+                            <table style="width: 100%;
+                                          border-collapse: collapse;
+                                          font-size: 14px;">
+
+                                <thead>
+                                    <tr style="background-color: #fff7ed;">
+                                        <th style="padding: 12px; text-align: left;">
+                                            Product Code
+                                        </th>
+                                        <th style="padding: 12px; text-align: left;">
+                                            Product Name
+                                        </th>
+                                        <th style="padding: 12px; text-align: center;">
+                                            Current Stock
+                                        </th>
+                                        <th style="padding: 12px; text-align: left;">
+                                            Category
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${low_stock_products_rows}
+                                </tbody>
+
+                            </table>
+
+                            <p style="margin-top: 24px;">
+                                Please review your stock and prepare
+                                your supply list.
+                            </p>
+
+                            <p>
+                                Best regards,<br />
+                                Stock Management App
+                            </p>
+                        </div>
+                    `
+                });
+
+                console.log(
+                    `Weekly report sent to ${user.email}`
+                );
+
+            } catch (err) {
+                console.error(
+                    `Error processing weekly email for ${user.email}:`,
+                    err.message
+                );
+            }
+        }
+
+        console.log("Weekly email task completed.");
+
+    } catch (err) {
+        console.error(
+            "Error retrieving users for weekly reports:",
+            err.message
+        );
+    }
+};
+//Automatic weekly report sending every Monday at 09:00 
+// cron.schedule(
+//     "0 9 * * 1",
+//     async () => {
+//         await sendWeeklyEmails();
+//     },
+//     {
+//         timezone: "Europe/Athens"
+//     }
+// );
+
+sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {

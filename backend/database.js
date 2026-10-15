@@ -34,6 +34,13 @@ export async function Login(Username, Password) {
     return user.length > 0 ? user[0] : null;
 }
 
+export async function getUSersForWeeklyEmail() {
+    const [users] = await pool.query(
+        'SELECT User_id,Username, email, Business_name FROM users WHERE email IS NOT NULL'
+    )
+    return users;
+}
+
 export async function getAll_Products(user_id) {
     const [products] = await pool.query('SELECT * FROM all_products_view WHERE user_id=?', [user_id]);
     return products;

@@ -442,7 +442,7 @@ app.post('/dashboard/new_prod', verifyToken, async (req, res) => {
 })
 
 app.post('/dashboard/new_existing_prod', verifyToken, async (req, res) => {
-    const { prod_code, prod_name, quantity, category } = req.body;
+    const { prod_code, quantity, category } = req.body;
     const user = req.user.user_id;
     try {
         const new_existing_prod = await add_existing_product(user, prod_code, quantity, category);

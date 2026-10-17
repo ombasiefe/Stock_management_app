@@ -158,6 +158,14 @@ export async function addProductManually(prod_code, prod_name, cat_id, quantity,
     }
 }
 
+export async function add_existing_product(prod_code, prod_name, quantity, category, user_id) {
+    const [new_existing_product] = await pool.query(
+        'INSERT INTO users_products (User_id, Prod_code, Quantity, Category) VALUES (?,?,?,?)',
+        [user_id, prod_code, prod_name, quantity, category]
+    )
+    return true;
+}
+
 export async function getSpecificProductFrom_my_table(prod_code) {
     const [product] = await pool.query(
         'SELECT * FROM all_products_view WHERE Prod_code=?', [prod_code]

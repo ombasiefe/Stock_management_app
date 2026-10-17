@@ -19,7 +19,8 @@ import {
     get_Profile_data,
     update_Profile_data,
     update_BusinessName,
-    getUSersForWeeklyEmail
+    getUSersForWeeklyEmail,
+    add_existing_product
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -420,6 +421,7 @@ app.get('/categories', verifyToken, async (req, res) => {
     }
 })
 
+
 app.post('/dashboard/new_prod', verifyToken, async (req, res) => {
     const { prod_code, prod_name, cat_id, quantity } = req.body;
     const user = req.user.user_id;
@@ -436,6 +438,20 @@ app.post('/dashboard/new_prod', verifyToken, async (req, res) => {
 
     } catch (err) {
         console.error("An error occured while adding new product", err);
+    }
+})
+
+app.post('/dashboard/new_existing_prod', verifyToken, async (req, res) => {
+    const { prod_code, prod_name, quantity, category } = req.body;
+    const user = req.user.user_id;
+    try {
+        const new_existing_prod = await add_existing_product(prod_code, prod_name, quantity, category, user);
+        return res.status(201).json({
+            message: "Existing product added successfully",
+            new_existing_prod
+        })
+    } catch (err) {
+        console.error('An error occured while adding new_existing product into user product table !', err)
     }
 })
 

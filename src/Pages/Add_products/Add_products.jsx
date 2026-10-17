@@ -26,6 +26,8 @@ function Add_products() {
     // const [isActive, setIsActive] = useState(null);
 
     const [products, setProducts] = useState([])
+    const [Db_product, setDb_product] = useState(false);
+    const [prodCategory, setProdCAtegory] = useState("")
 
     const resetForm = (formElement) => {
         // 1. Reset DOM form inputs
@@ -119,7 +121,26 @@ function Add_products() {
 
                 toast.success("Product quantity updated successfully!");
 
-            } else {
+            }//product exist in general products table 
+            else if (quantity === 0 && Db_product === true) {
+                await axios.post(
+                    `${API_URL}/dashboard/new_existing_prod`,
+                    {
+                        prod_code: barcode,
+                        prod_name: e.target.prod_name.value,
+                        quantity: newQuantity,
+                        category: e.target.cat_id.value,
+                    },
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                )
+                setDb_product(false);
+            }
+
+            else {
 
                 // Product doesn't exist
                 await axios.post(
@@ -135,6 +156,7 @@ function Add_products() {
                             Authorization: `Bearer ${token}`
                         }
                     }
+
                 );
 
                 toast.success("Product added successfully!");
@@ -183,21 +205,23 @@ function Add_products() {
             if (res.data) {
                 console.log("product found in db:", res.data);
                 console.log(res.data.quantity)
-
+                setDb_product(true);
                 setProdName(res.data.Prod_name || res.data.prod_name)
                 console.log("product Name :", res.data.Prod_name)
+                console.log("product Category:", res.data.Category || res.data.category)
                 setQuantity(res.data.quantity)
 
-                const categoryRes = await axios.get(`${API_URL}/dashboard/category/${res.data.Category}`,
+                const categoryRes = await axios.get(`${API_URL}/dashboard/category/${res.data.Category || res.data.category}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
                         }
                     }
                 )
-                console.log(categoryRes.data)
-                setCategory(categoryRes.data)
-                setCategoryName(categoryRes.Cat_name)
+                console.log("CATEGORY:", categoryRes.data.Cat_name)
+                setCategory(categoryRes.data);
+                setCategoryName(categoryRes.data.Cat_name);
+                setProdCAtegory(String(categoryRes.data.Cat_ID));
 
                 return;
             }
@@ -207,6 +231,7 @@ function Add_products() {
                     setProductData(APIres.data);
                     console.log(APIres)
                     setProdName(productData.product.product_name);
+
                     setCategoryName(productData.product.categories_tags[0]);
                     console.log(APIres.data)
                     console.log("Category:", categoryName)
@@ -276,7 +301,6 @@ function Add_products() {
 
             const sup_id = supplyResponse.data.supply.sup_id;
 
-
             // --------------------------------
             // 2. Process every product
             // --------------------------------
@@ -322,7 +346,27 @@ function Add_products() {
                         );
 
                     }
+                    //------------------------------
+                    //Product already exists in products table
+                    //------------------------------
+                    else if (Db_product) {
+                        await axios.post(
+                            `${API_URL}/dashboard/new_existing_prod`,
+                            {
+                                prod_code: prod.prod_code,
+                                prod_name: prod.prod_name.value,
+                                quantity: prod.quantity,
+                                category: prod.cat_id,
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        )
+                        setDb_product(false);
 
+                    }
                     // -----------------------------
                     // Product doesn't exist
                     // -----------------------------
@@ -508,8 +552,11 @@ function Add_products() {
                                     name="cat_id"
                                     className="select w-full"
                                     required
-                                    defaultValue=""
+                                    value={prodCategory}
+                                    onChange={(e) => setProdCAtegory(e.target.value)}
                                 >
+
+
                                     <option value="" disabled>
                                         Select a category
                                     </option>

@@ -261,47 +261,88 @@ const Add_purchase = () => {
                                     )}
                                 </div>
                             </div>
+
                             {showScanner && (
-                                <div>
-                                    <BarcodeScanner
-                                        options={{
-                                            delay: 500,
-                                            formats: [
-                                                "ean_13",
-                                                "ean_8",
-                                                "upc_a",
-                                                "upc_e",
-                                                "code_128",
-                                                "code_39",
-                                                "itf",
-                                                "qr_code",
-                                            ],
-                                        }}
-                                        onCapture={(barcodes) => {
-                                            console.log("Detected barcodes:", barcodes);
+                                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
 
-                                            const code = barcodes?.[0]?.rawValue;
+                                    {/* Scanner Popup */}
+                                    <div className="relative flex h-[85dvh] w-[80vw] max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
 
-                                            if (!code) return;
+                                        {/* Header */}
+                                        <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
+                                            <div>
+                                                <h2 className="text-lg font-semibold text-gray-900">
+                                                    Scan Barcode
+                                                </h2>
+                                                <p className="text-sm text-gray-500">
+                                                    Position the barcode inside the camera
+                                                </p>
+                                            </div>
 
-                                            console.log("The Barcode is:", code);
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowScanner(false)}
+                                                className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-600 transition hover:bg-gray-200"
+                                                aria-label="Close scanner"
+                                            >
+                                                &times;
+                                            </button>
+                                        </div>
 
-                                            setBarcode(code);
-                                            setShowScanner(false);
+                                        {/* Scanner Area */}
+                                        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black">
+                                            <div className="h-full w-full">
+                                                <BarcodeScanner
+                                                    options={{
+                                                        delay: 500,
+                                                        formats: [
+                                                            "ean_13",
+                                                            "ean_8",
+                                                            "upc_a",
+                                                            "upc_e",
+                                                            "code_128",
+                                                            "code_39",
+                                                            "itf",
+                                                            "qr_code",
+                                                        ],
+                                                    }}
+                                                    onCapture={(barcodes) => {
+                                                        console.log("Detected barcodes:", barcodes);
 
-                                        }}
-                                        onCameraError={(error) => {
-                                            console.error("Camera error:", error);
-                                        }}
-                                        onScanError={(error) => {
-                                            console.error("Scan error:", error);
-                                        }}
-                                    />
-                                    <button
-                                        onClick={() => setShowScanner(false)}>
-                                        X Close</button>
+                                                        const code = barcodes?.[0]?.rawValue;
+
+                                                        if (!code) return;
+
+                                                        console.log("The Barcode is:", code);
+
+                                                        setBarcode(code);
+                                                        setShowScanner(false);
+                                                    }}
+                                                    onCameraError={(error) => {
+                                                        console.error("Camera error:", error);
+                                                    }}
+                                                    onScanError={(error) => {
+                                                        console.error("Scan error:", error);
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {/* Footer */}
+                                        <div className="border-t border-gray-200 bg-white px-4 py-3">
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowScanner(false)}
+                                                className="w-full rounded-xl bg-gray-100 px-4 py-3 font-medium text-gray-700 transition hover:bg-gray-200"
+                                            >
+                                                Close Scanner
+                                            </button>
+                                        </div>
+
+                                    </div>
                                 </div>
                             )}
+
 
 
                             {/* Search Button */}

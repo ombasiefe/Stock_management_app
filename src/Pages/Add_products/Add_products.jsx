@@ -101,7 +101,7 @@ function Add_products() {
         try {
             // Product already exists
             if (quantity > 0) {
-
+                console.log("first")
                 const currentQuantity = Number(quantity);
                 const totalQuantity = currentQuantity + newQuantity;
 
@@ -122,7 +122,8 @@ function Add_products() {
                 toast.success("Product quantity updated successfully!");
 
             }//product exist in general products table 
-            else if (quantity === 0 && Db_product === true) {
+            else if (Db_product) {
+                console.log("second")
                 await axios.post(
                     `${API_URL}/dashboard/new_existing_prod`,
                     {
@@ -141,7 +142,7 @@ function Add_products() {
             }
 
             else {
-
+                console.log("last")
                 // Product doesn't exist
                 await axios.post(
                     `${API_URL}/dashboard/new_prod`,
@@ -206,6 +207,7 @@ function Add_products() {
                 console.log("product found in db:", res.data);
                 console.log(res.data.quantity)
                 setDb_product(true);
+                console.log("is DB product:", Db_product)
                 setProdName(res.data.Prod_name || res.data.prod_name)
                 console.log("product Name :", res.data.Prod_name)
                 console.log("product Category:", res.data.Category || res.data.category)

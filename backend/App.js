@@ -445,7 +445,7 @@ app.post('/dashboard/new_existing_prod', verifyToken, async (req, res) => {
     const { prod_code, quantity, category } = req.body;
     const user = req.user.user_id;
     try {
-        const new_existing_prod = await add_existing_product(user, prod_code, quantity, category);
+        const new_existing_prod = await add_existing_product(prod_code, quantity, category, user);
         return res.status(201).json({
             message: "Existing product added successfully",
             new_existing_prod

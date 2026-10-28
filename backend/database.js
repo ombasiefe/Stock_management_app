@@ -113,8 +113,7 @@ export async function get_Low_Stock_Products(user_id) {
 //Home page Charts APIs 
 export async function get_Sold_Products_Statistics(user_id) {
     const [Sold_Products_Statistics] = await pool.query(
-        "SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,Quantity,Category, sales.User_id FROM sold_products, products,sales,users WHERE sold_products.Sal_ID=sales.Sal_ID AND sold_products.Prod_code=products.Prod_code AND sales.User_id=users.User_id AND sales.User_id=?", [user_id]
-    );
+        "SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,SUM(sold_products.Quantity) AS Total_quantity,products.Category, sales.User_id FROM sold_products JOIN products ON sold_products.Prod_code = products.Prod_code JOIN sales ON sold_products.Sal_ID = sales.Sal_ID JOIN users ON sales.User_id = users.User_id WHERE sales.User_id = ? AND sales.Sal_date >= CURRENT_DATE() - INTERVAL 6 DAY AND sales.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY GROUP BY DATE_FORMAT(sales.Sal_date, '%d-%m-%Y'),products.Category,sales.User_id ORDER BY MIN(sales.Sal_date)", [user_id]);
     console.log(Sold_Products_Statistics);
     return Sold_Products_Statistics;
 }

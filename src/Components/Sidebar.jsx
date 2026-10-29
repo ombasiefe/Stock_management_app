@@ -60,9 +60,9 @@ function Sidebar({ children }) {
                             </button>
                         </li>
                         <li>
-                            <button onClick={() => navigate("/my-dashboard/statistics")}>
+                            <button onClick={() => navigate("/my-dashboard/analytics")}>
                                 <BsGraphUpArrow />
-                                <span>Statistics</span>
+                                <span>Analytics</span>
                             </button>
                         </li>
                         <li>

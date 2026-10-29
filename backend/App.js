@@ -20,7 +20,8 @@ import {
     update_Profile_data,
     update_BusinessName,
     getUSersForWeeklyEmail,
-    add_existing_product
+    add_existing_product,
+    getTodaySalesData
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -618,6 +619,17 @@ app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
         }
     } catch (err) {
         console.error('An error occured while adding Sold product', err);
+    }
+})
+//Analytics page Statistics 
+app.get('/analytics/statistics/today-sales-data', verifyToken, async (req, res) => {
+    const { today_date } = req.body;
+    const user = req.user.user_id
+    try {
+        const today_data = await getTodaySalesData(user, today_date)
+        return today_data
+    } catch (err) {
+        console.error('An error occured while getting Today Sales data', err);
     }
 })
 

@@ -1,10 +1,18 @@
 import React from 'react'
 import Sales_Statistics from './Statistics/Sales_Statistics'
+import Today_Sales_Number from './Statistics/Info_Cards/Today_Sales_Number'
+import Today_Total_Transactions from './Statistics/Info_Cards/Today_Total_Transactions'
+import Inventory_efficiency from './Statistics/Info_Cards/Inventory_efficiency'
+
 
 function Statistics() {
     return (
-        <div>
-            <h1>Analytics</h1>
+        <div className='flex flex-col gap-4'>
+            <div className='flex justify-between gap-4'>
+                <Today_Sales_Number />
+                <Today_Total_Transactions />
+                <Inventory_efficiency />
+            </div>
             <Sales_Statistics />
         </div>
     )

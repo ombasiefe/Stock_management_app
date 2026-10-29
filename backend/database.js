@@ -247,3 +247,12 @@ export async function getLastSal_id() {
     )
     return last_sal_id[0].sal_id;
 }
+//Analytics Page- Info Cards
+export async function getTodaySalesData(user, today_date) {
+    const [today_sales_data] = await pool.query(
+        `SELECT COUNT(sales.Sal_date)AS Transactions, SUM(sold_products.Quantity)AS Total_Sales 
+        FROM sales,sold_products WHERE sales.Sal_id=sold_products.Sal_id AND sold_products.User_id=?
+         AND sales.Sal_date=DATE(?)`, [user, today_date]
+    )
+    return today_date[0];
+}

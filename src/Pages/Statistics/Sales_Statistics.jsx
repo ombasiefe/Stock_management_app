@@ -7,7 +7,7 @@ const Search_prods = () => {
 function Sales_Statistics() {
     return (
         <div className='text-white'>
-            <h1 className='text-center text-2xl'>Statistics</h1><br />
+            {/* <h1 className='text-center text-2xl'>Statistics</h1><br /> */}
             <div className=' p-1 bg-white text-black rounded gap-2 flex flex-wrap justify-center items-center shadow-md '>
                 <div className='w-fit items-center justify-center '>
                     <label className='my-3'>From </label>

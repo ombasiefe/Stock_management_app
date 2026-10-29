@@ -6,7 +6,7 @@ import All_Products from './Pages/View_Products/All_Products';
 import Home from './Pages/Home';
 import Sold_Products from './Pages/Sold_products/Sold_Products';
 import Supplied_Products from './Pages/Supplied_Products/Supplied_Products';
-import Sales_Statistics from './Pages/Statistics/Sales_Statistics';
+import AnalyticsPage from './Pages/AnalyticsPage';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';
@@ -33,7 +33,7 @@ function App() {
           <Route path='products' element={<All_Products />} />
           <Route path='sold_products' element={<Sold_Products />} />
           <Route path='supplied_products' element={<Supplied_Products />} />
-          <Route path='statistics' element={<Sales_Statistics />} />
+          <Route path='analytics' element={<AnalyticsPage />} />
           <Route path='low_stock_products' element={<Low_Stock_Page />} />
           <Route path='add_products' element={<Add_products />} />
           <Route path='add_purchase' element={<Add_purchase />} />

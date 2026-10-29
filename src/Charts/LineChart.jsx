@@ -20,11 +20,12 @@ export default function SimpleLineChart() {
             .then(res => {
                 const all_products = res.data;
                 console.log("All_products:", all_products)
-                const categories = all_products
-                    .map(p => p.Category);
+                // const categories = all_products
+                //     .map(p => p.Category);
 
                 const sale_dates = [... new Set(all_products.map(p => p.Sal_date))];
 
+                const all_quantities = all_products.map(p => Number(p.Total_quantity))
 
                 // const food_products = Filter_Products(all_products, 24);
                 // const drink_products = Filter_Products(all_products, 13);
@@ -33,7 +34,7 @@ export default function SimpleLineChart() {
                 // Set_DrinksProducts(drink_products);
                 // Set_SpecialProducts(special_products);
                 Set_SaleDates(sale_dates);
-                SetProducts(all_products);
+                SetProducts(all_quantities);
             })
             .catch(err => {
                 console.error("error fetching sold products Statistics for the Line Chart ! ", err);
@@ -43,10 +44,10 @@ export default function SimpleLineChart() {
 
 
 
-    function Filter_Products(products, idToFilter) {
-        return products.filter(products => products.Category === idToFilter)
-            .map(products => products.Quantity);
-    }
+    // function Filter_Products(products, idToFilter) {
+    //     return products.filter(products => products.Category === idToFilter)
+    //         .map(products => products.Quantity);
+    // }
 
 
 
@@ -57,8 +58,10 @@ export default function SimpleLineChart() {
                 // { data: FoodProducts, label: 'General Products' },
                 // { data: DrinksProducts, label: 'Foods' },
                 // { data: SpecialProducts, label: 'Special Products' },
-                { data: Products, label: 'All_products' }
-            ]}
+                { data: Products, label: 'All_products' },
+
+            ]
+            }
             xAxis={[{ scaleType: 'point', data: SaleDates }]}
             yAxis={[{ width: 50 }]}
             margin={margin}

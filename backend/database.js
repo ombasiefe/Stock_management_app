@@ -254,5 +254,5 @@ export async function getTodaySalesData(user, today_date) {
         FROM sales,sold_products WHERE sales.Sal_id=sold_products.Sal_id AND sold_products.User_id=?
          AND sales.Sal_date=DATE(?)`, [user, today_date]
     )
-    return today_date[0];
+    return today_sales_data[0];
 }

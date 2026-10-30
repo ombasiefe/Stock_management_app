@@ -14,10 +14,13 @@ export default function SalesAnalytics_Line_Chart() {
     const [SpecialProducts, Set_SpecialProducts] = useState([]);
     const [SaleDates, Set_SaleDates] = useState([])
 
+    const token = localStorage.getItem("token");
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products_statistics/all_sales`, {
-            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-        })
+        axios.get(`${API_URL}/sold_products_statistics/all_sales`,
+            {
+                headers: { Authorization: `Bearer ${token}` }
+            }
+        )
             .then(res => {
                 const all_products = res.data;
                 console.log("All_products:", all_products)

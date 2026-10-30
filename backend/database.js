@@ -120,8 +120,9 @@ export async function get_Sold_Products_Statistics_last7_days(user_id) {
 
 export async function get_Sold_Products_Statistics(user_id) {
     const [Sold_Products_Statistics] = await pool.query(
-        "SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,SUM(sold_products.Quantity) AS Total_quantity,products.Category, sales.User_id FROM sold_products JOIN products ON sold_products.Prod_code = products.Prod_code JOIN sales ON sold_products.Sal_ID = sales.Sal_ID JOIN users ON sales.User_id = users.User_id WHERE sales.User_id = ? ", [user_id]);
-    console.log(Sold_Products_Statistics);
+
+        `SELECT DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,SUM(sold_products.Quantity) AS Total_quantity, products.Category, sales.User_id FROM sold_products JOIN products ON sold_products.Prod_code = products.Prod_code JOIN sales ON sold_products.Sal_ID = sales.Sal_ID WHERE sales.User_id = ? GROUP BY DATE(sales.Sal_date),products.Category,sales.User_id ORDER BY DATE(sales.Sal_date) ASC`, [user_id]
+    );
     return Sold_Products_Statistics;
 }
 

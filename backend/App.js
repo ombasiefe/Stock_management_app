@@ -622,8 +622,8 @@ app.post('/sold_products/new-sold-product', verifyToken, async (req, res) => {
     }
 })
 //Analytics page Statistics 
-app.get('/analytics/statistics/today-sales-data', verifyToken, async (req, res) => {
-    const { today_date } = req.body;
+app.get('/analytics/statistics/today-sales-data/:today_date', verifyToken, async (req, res) => {
+    const { today_date } = req.params;
     const user = req.user.user_id
     try {
         const today_data = await getTodaySalesData(user, today_date)

@@ -10,10 +10,7 @@ function Today_Total_Transactions() {
     const today = new Date();
     const token = localStorage.getItem("token");
     useEffect(() => {
-        axios.get(`${API_URL}/analytics/statistics/today-sales-data`,
-            {
-                today_date: today
-            },
+        axios.get(`${API_URL}/analytics/statistics/today-sales-data/${today}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`

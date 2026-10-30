@@ -631,6 +631,7 @@ app.get('/analytics/statistics/today-sales-data/:today_date', verifyToken, async
             message: "Today Sales datafetched successfully",
             today_data
         });
+        console.log("Today_data:", today_data)
     } catch (err) {
         console.error('An error occured while getting Today Sales data', err);
     }

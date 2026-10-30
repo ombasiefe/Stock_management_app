@@ -18,7 +18,7 @@ function Today_Total_Transactions() {
             },
         ).then(res => {
             console.log("Today_sales_data", res.data)
-            const today_sales_data = res.data;
+            const today_sales_data = res.data.today_data;
             setTodayData(today_sales_data)
         })
             .catch(err => {

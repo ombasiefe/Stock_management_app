@@ -21,7 +21,7 @@ import {
     update_BusinessName,
     getUSersForWeeklyEmail,
     add_existing_product,
-    getTodaySalesData
+    getTodaySalesData,
     get_Sold_Products_Statistics_last7_days
 } from "./database.js";
 import jwt from "jsonwebtoken";

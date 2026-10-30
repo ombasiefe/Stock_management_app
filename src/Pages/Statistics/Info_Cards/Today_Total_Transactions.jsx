@@ -6,12 +6,19 @@ import API_URL from '../../../api';
 import toast from 'react-hot-toast';
 function Today_Total_Transactions() {
     const [TodayData, setTodayData] = useState([]);
-    useEffect(() => {
-        axios.get(`${API_URL}/analytics/statistics/today-sales-data`,
+
+    const today = new Date();
+    const token = localStorage.getItem("token");
+    useEffect(async () => {
+        await axios.get(`${API_URL}/analytics/statistics/today-sales-data`,
             {
-                headers:
-                    { Authorization: `Bearer ${localStorage.getItem("token")}` }
-            }
+                today_date: today
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            },
         ).then(res => {
             console.log("Today_sales_data", res.data)
             const today_sales_data = res.data;
@@ -21,7 +28,7 @@ function Today_Total_Transactions() {
                 console.error('Error fetching today sales data transaction !', err);
                 toast.error("Error fetching today sales data !");
             })
-    })
+    }, [])
     return (
         <div className="card bg-base-100 w-max md:w-96 shadow-sm border border-white " >
             <div className="card-body ">

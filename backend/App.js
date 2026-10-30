@@ -627,7 +627,10 @@ app.get('/analytics/statistics/today-sales-data', verifyToken, async (req, res) 
     const user = req.user.user_id
     try {
         const today_data = await getTodaySalesData(user, today_date)
-        return today_data
+        return res.status(201).json({
+            message: "Today Sales datafetched successfully",
+            today_data
+        });
     } catch (err) {
         console.error('An error occured while getting Today Sales data', err);
     }

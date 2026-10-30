@@ -22,6 +22,7 @@ import {
     getUSersForWeeklyEmail,
     add_existing_product,
     getTodaySalesData
+    get_Sold_Products_Statistics_last7_days
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -399,7 +400,17 @@ app.get('/low_stock_products', verifyToken, async (req, res) => {
     }
 })
 
-app.get('/sold_products_statistics', verifyToken, async (req, res) => {
+app.get('/sold_products_statistics/last-7days', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    try {
+        const sold_products_statistics = await get_Sold_Products_Statistics_last7_days(user);
+        res.json(sold_products_statistics);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Database Error fetching Sold_products Statistics !" });
+    }
+})
+app.get('/sold_products_statistics/all_sales', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
         const sold_products_statistics = await get_Sold_Products_Statistics(user);
@@ -631,7 +642,6 @@ app.get('/analytics/statistics/today-sales-data/:today_date', verifyToken, async
             message: "Today Sales datafetched successfully",
             today_data
         });
-        console.log("Today_data:", today_data)
     } catch (err) {
         console.error('An error occured while getting Today Sales data', err);
     }

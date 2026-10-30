@@ -12,7 +12,8 @@ function Inventory_efficiency() {
                 <h2 className='text-3xl text-green-500'>80 %</h2>
 
             </div>
-        </div>)
+        </div>
+    )
 }
 
 export default Inventory_efficiency

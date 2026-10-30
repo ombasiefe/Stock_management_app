@@ -1,10 +1,16 @@
 import React from 'react'
-import Sales_Charts from '../../Charts/Sales_Charts'
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import SalesAnalytics_Line_Chart from '../../Charts/SalesAnalytics_Line_Chart';
 const Search_prods = () => {
     //const from_date = document.getElementById('Statistics_from_date').value;
     //const to_date = document.getElementById('Statistics_to_date').value;
 }
 function Sales_Statistics() {
+    const dark = createTheme({
+        palette: {
+            mode: 'dark'
+        }
+    })
     return (
         <div className='text-white'>
             {/* <h1 className='text-center text-2xl'>Statistics</h1><br /> */}
@@ -18,8 +24,19 @@ function Sales_Statistics() {
                 </div>
             </div>
             <br />
-            <div>
-                {/* <Sales_Charts fromDate={from_date} toDate={to_date} /> */}
+            <div style={{
+                width: '100%',
+                border: '1px solid white',
+                backdropFilter: 'blur(10px)',
+                borderRadius: '10px',
+                color: 'white',
+                padding: '5px, 3px, 0 , 3px',
+                minWidth: '400px',
+            }} className='text-center'>
+                <h2>Last 7 days Sales</h2>
+                <ThemeProvider theme={dark}>
+                    <SalesAnalytics_Line_Chart />
+                </ThemeProvider>
             </div>
         </div>
     )

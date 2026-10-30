@@ -6,12 +6,14 @@ import API_URL from '../../../api';
 import toast from 'react-hot-toast';
 function Today_Total_Transactions() {
     const [TodayData, setTodayData] = useState([]);
+
     const date = new Date();
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
     const day = String(date.getDate()).padStart(2, '0'); const today = `${year}-${month}-${day}`;
     console.log("today is :", today)
     const token = localStorage.getItem("token");
+
     useEffect(() => {
         axios.get(`${API_URL}/analytics/statistics/today-sales-data/${today}`,
             {

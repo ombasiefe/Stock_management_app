@@ -6,96 +6,115 @@ import API_URL from '../api';
 
 const margin = { right: 24 };
 
-
 export default function SalesAnalytics_Line_Chart() {
-    const [Products, SetProducts] = useState([])
-    const [FoodProducts, Set_FoodProducts] = useState([]);
-    const [DrinksProducts, Set_DrinksProducts] = useState([]);
-    const [SpecialProducts, Set_SpecialProducts] = useState([]);
-    const [SaleDates, Set_SaleDates] = useState([])
+
+    const [SaleDates, Set_SaleDates] = useState([]);
+    const [ChartSeries, Set_ChartSeries] = useState([]);
 
     const token = localStorage.getItem("token");
+
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products_statistics/all_sales`,
-            {
-                headers: { Authorization: `Bearer ${token}` }
+
+        axios.get(`${API_URL}/sold_products_statistics/all_sales`, {
+            headers: {
+                Authorization: `Bearer ${token}`
             }
-        )
+        })
             .then(res => {
+
                 const all_products = res.data;
-                console.log("All_products:", all_products)
-                const categories = all_products
-                    .map(p => p.Category);
 
-                const sale_dates = [... new Set(all_products.map(p => p.Sal_date))];
+                // 1. Get all unique dates
+                const dates = [
+                    ...new Set(all_products.map(p => p.Sal_date))
+                ].sort((a, b) => {
+                    const [dayA, monthA, yearA] = a.split('-').map(Number);
+                    const [dayB, monthB, yearB] = b.split('-').map(Number);
 
-                const all_quantities = all_products.map(p => Number(p.Total_quantity))
+                    return new Date(yearA, monthA - 1, dayA) -
+                        new Date(yearB, monthB - 1, dayB);
+                });
 
-                const food_products = Filter_Products(all_products, 24);
-                const drink_products = Filter_Products(all_products, 13);
-                const special_products = Filter_Products(all_products, 6);
-                Set_FoodProducts(food_products);
-                Set_DrinksProducts(drink_products);
-                Set_SpecialProducts(special_products);
-                Set_SaleDates(sale_dates);
-                SetProducts(all_quantities);
+                // 2. Get all unique categories
+                const categories = [
+                    ...new Set(all_products.map(p => p.Category))
+                ];
+
+                // 3. Generate a series for each category
+                const categorySeries = categories.map(category => {
+
+                    const data = dates.map(date => {
+
+                        const product = all_products.find(
+                            p => p.Sal_date === date && p.Category === category
+                        );
+
+                        return product ? Number(product.Total_quantity) : 0;
+                    });
+
+                    return {
+                        data,
+                        label: ` ${all_products.Cat_name}`
+                    };
+                });
+
+                // 4. Generate total quantities for all categories
+                const totalSeries = dates.map(date => {
+
+                    return all_products
+                        .filter(p => p.Sal_date === date)
+                        .reduce((total, p) => total + Number(p.Total_quantity), 0);
+
+                });
+
+                categorySeries.push({
+                    data: totalSeries,
+                    label: 'All Products'
+                });
+
+                Set_SaleDates(dates);
+                Set_ChartSeries(categorySeries);
+
             })
             .catch(err => {
-                console.error("error fetching sold products Statistics for the Line Chart ! ", err);
-            })
+                console.error("Error fetching sales statistics!", err);
+            });
 
-    }, [])
-
-
-
-    function Filter_Products(products, idToFilter) {
-        return products.filter(products => products.Category === idToFilter)
-            .map(products => products.Quantity);
-    }
+    }, []);
 
     return (
         <Sales_Statistics
             height={250}
-            series={[
-                { data: FoodProducts, label: 'General Products' },
-                { data: DrinksProducts, label: 'Foods' },
-                { data: SpecialProducts, label: 'Special Products' },
-                { data: Products, label: 'All_products' },
-
-            ]
-            }
-            xAxis={[{ scaleType: 'point', data: SaleDates }]}
+            series={ChartSeries}
+            xAxis={[{
+                scaleType: 'point',
+                data: SaleDates
+            }]}
             yAxis={[{ width: 50 }]}
             margin={margin}
             sx={{
-                // 1. Legend Text (The names of the categories)
                 "& .MuiChartsLegend-label": {
-                    fill: "white !important", // Changes the text color to white
+                    fill: "white !important",
                 },
-                // 2. Legend Items (Ensures no weird backgrounds are applied)
                 "& .MuiChartsLegend-series": {
                     background: "transparent !important",
                 },
-                // Axis Text (Days and Numbers)
                 "& .MuiChartsAxis-tickLabel": {
                     fill: "white !important",
                 },
-                // Axis Lines
                 "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": {
                     stroke: "white !important",
                 }
             }}
-
-            // This ensures the tooltip line is enabled
             slotProps={{
-                tooltip: { trigger: 'axis' }, legend: {
+                tooltip: { trigger: 'axis' },
+                legend: {
                     labelStyle: {
                         fill: 'white',
                         fontSize: 12,
                     },
                 },
             }}
-
         />
     );
 }

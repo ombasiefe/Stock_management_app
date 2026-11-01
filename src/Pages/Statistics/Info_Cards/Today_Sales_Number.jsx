@@ -6,6 +6,8 @@ import API_URL from '../../../api';
 import toast from 'react-hot-toast';
 function Today_Sales_Number() {
     const [TodayData, setTodayData] = useState([]);
+    const [sold_units, setSold_Units] = useState(0);
+
     const date = new Date();
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
@@ -23,6 +25,8 @@ function Today_Sales_Number() {
             console.log("Today_sales_data", res.data)
             const today_sales_data = res.data.today_data;
             setTodayData(today_sales_data)
+            setSold_Units(TodayData.Total_Sales)
+            console.log("Sold Units:", sold_units)
         })
             .catch(err => {
                 console.error('Error fetching today sales data !', err);
@@ -36,7 +40,9 @@ function Today_Sales_Number() {
                     <h1 className="card-title text-2xl hidden md:block">Sales Today </h1>
                     <FaCalendarCheck className='text-4xl mx-4 text-blue-500' />
                 </div>
-                <h2 className='text-3xl text-blue-500'>{TodayData.Total_Sales} Units</h2>
+                <h2 className='text-3xl text-blue-500'>
+                    {sold_units > 0 ? sold_units : 0} Units
+                </h2>
 
             </div>
         </div>

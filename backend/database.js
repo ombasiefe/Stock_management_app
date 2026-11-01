@@ -125,12 +125,15 @@ export async function get_Sold_Products_Statistics(user_id) {
         DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,
         SUM(sold_products.Quantity) AS Total_quantity,
         products.Category,
-        sales.User_id
+        sales.User_id,
+        category.Cat_name
     FROM sold_products
     JOIN products 
         ON sold_products.Prod_code = products.Prod_code
     JOIN sales 
         ON sold_products.Sal_ID = sales.Sal_ID
+    JOIN category
+        ON products.Category = category.Cat_ID 
     WHERE sales.User_id = ?
     GROUP BY 
         DATE_FORMAT(sales.Sal_date, '%d-%m-%Y'),

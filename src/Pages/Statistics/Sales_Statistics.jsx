@@ -33,7 +33,7 @@ function Sales_Statistics() {
                 padding: '5px, 3px, 0 , 3px',
                 minWidth: '400px',
             }} className='text-center'>
-                <h2>Last 7 days Sales</h2>
+                <h2>Sales Overview</h2>
                 <ThemeProvider theme={dark}>
                     <SalesAnalytics_Line_Chart />
                 </ThemeProvider>

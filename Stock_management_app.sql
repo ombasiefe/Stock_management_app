@@ -200,7 +200,8 @@ CREATE VIEW All_products_view AS
 SELECT 
     users_products.prod_code,
     CAST(products.prod_name AS CHAR CHARACTER SET utf8mb4) AS prod_name,
-    products.category,
+    -- products.category,
+    category.Cat_name AS category,
     users_products.quantity,
     users_products.custom_name,
     users_products.user_id

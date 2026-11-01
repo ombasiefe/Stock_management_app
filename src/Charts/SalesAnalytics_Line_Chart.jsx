@@ -43,6 +43,10 @@ export default function SalesAnalytics_Line_Chart() {
                 // 3. Generate a series for each category
                 const categorySeries = categories.map(category => {
 
+                    const categoryName = all_products.find(
+                        p => p.Category === category
+                    ).Cat_name
+
                     const data = dates.map(date => {
 
                         const product = all_products.find(
@@ -54,7 +58,7 @@ export default function SalesAnalytics_Line_Chart() {
 
                     return {
                         data,
-                        label: ` ${all_products.Cat_name}`
+                        label: ` ${categoryName}`
                     };
                 });
 

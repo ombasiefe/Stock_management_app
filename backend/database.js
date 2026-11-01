@@ -42,7 +42,7 @@ export async function getUSersForWeeklyEmail() {
 }
 
 export async function getAll_Products(user_id) {
-    const [products] = await pool.query('SELECT * FROM all_products_view WHERE user_id=?', [user_id]);
+    const [products] = await pool.query('SELECT * FROM All_products_view WHERE user_id=?', [user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {
@@ -194,7 +194,7 @@ export async function add_existing_product(prod_code, quantity, category, user_i
 
 export async function getSpecificProductFrom_my_table(prod_code) {
     const [product] = await pool.query(
-        'SELECT * FROM all_products_view WHERE Prod_code=?', [prod_code]
+        'SELECT * FROM All_products_view WHERE Prod_code=?', [prod_code]
     )
     console.log("Product is:", product)
     return product[0];

@@ -166,10 +166,7 @@ const sendWeeklyEmails = async () => {
 
                 // await transporter.sendMail({
                 await resend.emails.send({
-                    from: {
-                        name: "Smartventory",
-                        address: process.env.SMTP_USER
-                    },
+                    from: "Smartventory",
                     to: user.email,
                     subject: "Your Weekly Stock Management Report",
 
@@ -181,7 +178,14 @@ const sendWeeklyEmails = async () => {
                             <h2 style="color: #f97316;">
                                 Weekly Stock Report
                             </h2>
-
+<div style="text-align: center; padding: 20px 0;">
+    <img
+        src="https://stock-management-app-five.vercel.app/logo.png"
+        alt="Smartventory Logo"
+        width="150"
+        style="display: block; margin: auto; max-width: 150px;"
+    />
+</div>
                             <p>Good morning ${user.Username ?? "there"},</p>
 
                             <p>

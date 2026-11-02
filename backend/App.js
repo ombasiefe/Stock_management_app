@@ -22,7 +22,8 @@ import {
     getUSersForWeeklyEmail,
     add_existing_product,
     getTodaySalesData,
-    get_Sold_Products_Statistics_last7_days
+    get_Sold_Products_Statistics_last7_days,
+    get_Sold_Products_Statistics_Date_based,
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -295,7 +296,7 @@ app.get('/sold_products_date_based/:from_date/:to_date', verifyToken, async (req
     const user = req.user.user_id;
     const { from_date, to_date } = req.params;
     try {
-        const sold_products_date_based = await get_Sold_products_Date_based(from_date, to_date, user);
+        const sold_products_date_based = await get_Sold_Products_Statistics_Date_based(from_date, to_date, user);
         res.json(sold_products_date_based);
     } catch (err) {
         console.error(err);
@@ -432,7 +433,7 @@ app.get('/sold_products_statistics/:from/:to', verifyToken, async (req, res) => 
     const { from } = req.params;
     const { to } = req.params;
     try {
-        const sold_products_statistics = await get_Sold_products_Date_based(user, from, to);
+        const sold_products_statistics = await get_Sold_products_Statistics_Date_based(user, from, to);
         res.json(sold_products_statistics);
     } catch (err) {
         console.error(err);

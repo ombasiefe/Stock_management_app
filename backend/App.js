@@ -27,7 +27,8 @@ import {
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
-import transporter from "./EmailService.js";
+// import transporter from "./EmailService.js";
+import resend from './EmailService.js'
 import cron from 'node-cron';
 
 // Google cloud vision API Setup
@@ -163,7 +164,8 @@ const sendWeeklyEmails = async () => {
                     </tr>
                 `).join("");
 
-                await transporter.sendMail({
+                // await transporter.sendMail({
+                await resend.emails.send({
                     from: {
                         name: "Smartventory",
                         address: process.env.SMTP_USER
@@ -260,7 +262,7 @@ cron.schedule(
 );
 console.log("Weekly email cron job registered.");
 
-// sendWeeklyEmails();
+sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {

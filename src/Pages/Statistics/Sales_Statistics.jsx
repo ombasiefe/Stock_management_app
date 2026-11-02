@@ -1,11 +1,21 @@
 import React from 'react'
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import SalesAnalytics_Line_Chart from '../../Charts/SalesAnalytics_Line_Chart';
-const Search_prods = () => {
-    //const from_date = document.getElementById('Statistics_from_date').value;
-    //const to_date = document.getElementById('Statistics_to_date').value;
-}
-function Sales_Statistics() {
+import SearchedAnalytics_Line_Chart from '../../Charts/SearchedAnalytics_Line_Chart';
+import { useState } from 'react';
+
+export default function Sales_Statistics() {
+    const [fromDate, setFromDate] = useState("");
+    const [toDate, setToDate] = useState("");
+    const [SearchingBy_date, setSearchingBy_date] = useState(false);
+
+    const Search_prods = () => {
+        const from_date = document.getElementById('Statistics_from_date').value;
+        const to_date = document.getElementById('Statistics_to_date').value;
+        setFromDate(from_date);
+        setToDate(to_date);
+        setSearchingBy_date(true)
+    }
     const dark = createTheme({
         palette: {
             mode: 'dark'
@@ -35,11 +45,13 @@ function Sales_Statistics() {
             }} className='text-center'>
                 <h2>Sales Overview</h2>
                 <ThemeProvider theme={dark}>
-                    <SalesAnalytics_Line_Chart />
+                    {
+                        SearchingBy_date ? <SearchedAnalytics_Line_Chart from={fromDate} to={toDate} /> : <SalesAnalytics_Line_Chart />
+                    }
+
                 </ThemeProvider>
             </div>
         </div>
     )
 }
 
-export default Sales_Statistics

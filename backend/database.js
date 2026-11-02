@@ -105,7 +105,7 @@ export async function update_BusinessName(business_name, user) {
 //Home page Queries
 export async function get_Low_Stock_Products(user_id) {
     const [Low_Stock_products] = await pool.query(
-        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, users_products.Category FROM products, users_products WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10", [user_id]
+        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, category.Cat_name AS Category FROM products, users_products,category WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10 AND category.Cat_id=users_products.Category", [user_id]
     );
     console.log(Low_Stock_products)
     return Low_Stock_products;
@@ -141,6 +141,33 @@ export async function get_Sold_Products_Statistics(user_id) {
         sales.User_id
     ORDER BY MIN(sales.Sal_date) ASC`,
         [user_id]
+    );
+    return Sold_Products_Statistics;
+}
+export async function get_Sold_Products_Statistics_Date_based(user_id, from, to) {
+    const [Sold_Products_Statistics] = await pool.query(
+
+        `SELECT 
+        DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,
+        SUM(sold_products.Quantity) AS Total_quantity,
+        products.Category,
+        sales.User_id,
+        category.Cat_name
+    FROM sold_products
+    JOIN products 
+        ON sold_products.Prod_code = products.Prod_code
+    JOIN sales 
+        ON sold_products.Sal_ID = sales.Sal_ID
+    JOIN category
+        ON products.Category = category.Cat_ID 
+    WHERE sales.User_id = ?
+    AND (seles.Sal_date > ? AND sales.Sal_date <= ?)
+    GROUP BY 
+        DATE_FORMAT(sales.Sal_date, '%d-%m-%Y'),
+        products.Category,
+        sales.User_id
+    ORDER BY MIN(sales.Sal_date) ASC`,
+        [user_id, from, to]
     );
     return Sold_Products_Statistics;
 }

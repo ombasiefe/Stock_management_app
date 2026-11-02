@@ -42,7 +42,7 @@ function LoginPage() {
     }
     return (
         <div>
-            <img src={Logo} alt='Logo' className='h-24 transition-transform duration-500 hover:scale-110 hover:rotate-3' />
+            <img src={Logo} alt='Logo' className='h-24 transition-transform bg-white rounded-md duration-500 hover:scale-110 hover:rotate-3' />
             <div className="hero bg-base-200 min-h-screen">
                 <div className="hero-content flex-col lg:flex-row">
                     <div className="text-center lg:text-left ">

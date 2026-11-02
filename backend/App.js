@@ -427,6 +427,18 @@ app.get('/sold_products_statistics/all_sales', verifyToken, async (req, res) => 
         res.status(500).json({ error: "Database Error fetching Sold_products Statistics !" });
     }
 })
+app.get('/sold_products_statistics/:from/:to', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { from } = req.params;
+    const { to } = req.params;
+    try {
+        const sold_products_statistics = await get_Sold_products_Date_based(user, from, to);
+        res.json(sold_products_statistics);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Database Error fetching Sold_products Statistics !" });
+    }
+})
 
 app.get('/categories', verifyToken, async (req, res) => {
     try {

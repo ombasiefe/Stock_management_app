@@ -86,7 +86,7 @@ export default function SearchedAnalytics_Line_Chart({ from, to }) {
                 console.error("Error fetching sales statistics!", err);
             });
 
-    }, []);
+    }, [from, to, token]);
 
     return (
         <Sales_Statistics

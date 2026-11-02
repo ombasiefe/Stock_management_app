@@ -3,7 +3,7 @@ import cors from 'cors';
 import {
     Login, addProductManually, getAllCategories,
     getAll_Products, getAll_Sold_products, getMost_Sold_Categories, getSupplied_products,
-    get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics, get_Sold_products_Date_based,
+    get_Low_Stock_Products, get_Name, get_Sold_Products_Statistics,
     get_Supplied_products_Date_based, getSpecificProduct,
     getSpecificCategory,
     updateStock,
@@ -23,7 +23,7 @@ import {
     add_existing_product,
     getTodaySalesData,
     get_Sold_Products_Statistics_last7_days,
-    get_Sold_Products_Statistics_Date_based,
+    get_Sold_Products_Statistics_Date_based
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -433,7 +433,7 @@ app.get('/sold_products_statistics/:from/:to', verifyToken, async (req, res) => 
     const { from } = req.params;
     const { to } = req.params;
     try {
-        const sold_products_statistics = await get_Sold_products_Statistics_Date_based(user, from, to);
+        const sold_products_statistics = await get_Sold_Products_Statistics_Date_based(user, from, to);
         res.json(sold_products_statistics);
     } catch (err) {
         console.error(err);

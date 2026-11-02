@@ -166,7 +166,7 @@ const sendWeeklyEmails = async () => {
 
                 // await transporter.sendMail({
                 await resend.emails.send({
-                    from: "Smartventory",
+                    from: "Smartventory <onboarding@resend.dev>",
                     to: [user.email],
                     subject: "Your Weekly Stock Management Report",
 

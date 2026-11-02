@@ -13,6 +13,8 @@ import {
 const Add_purchase = () => {
     const [barcode, setBarcode] = useState("");
     const [productName, setProductName] = useState("");
+    const [prodCategory, setProdCategory] = useState(0);
+    const [proCategoryName, setProdCategoryName] = useState("")
     const [quantity, setQuantity] = useState("");
     const [purchasedProduct, setPurchasedProduct] = useState([])
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768)
@@ -41,13 +43,29 @@ const Add_purchase = () => {
                     }
                 }
             )
+            if (product.data.Category) {
+                try {
+                    const category = await axios.get(`${API_URL}/dashboard/category/${product.data.Category}`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    )
+                    setProdCategoryName(category.data.Cat_name)
+                    console.log("Product_Category:", category.data)
+                } catch (err) {
+                    toast.error("Product category could not be found !")
+                    console.error("Product category could not found !", err)
+                }
+            }
             console.log("Product is:", product.data)
             setProductName(product.data.Prod_name || product.data.prod_name)
+            setProdCategoryName(product.data.Category || product.data.category)
         } catch (err) {
             toast.error('Product could not be found, please try again');
             console.error('Purchased product`s barcode could not found', err)
         }
-
     };
 
     const handleSave = () => {
@@ -374,46 +392,74 @@ const Add_purchase = () => {
 
 
                     {/* ================= PRODUCT NAME ================= */}
-                    <div className="mb-7">
+                    <div className="mb-7 flex flex-row gap-6">
 
-                        <label className="mb-2 block text-sm font-medium text-[#aebed2]">
-                            Product Name
-                        </label>
+                        {/* Product Name */}
+                        <div className="flex flex-1 flex-col gap-2">
 
-                        <div className="relative">
+                            <label className="block text-sm font-medium text-[#aebed2]">
+                                Product Name
+                            </label>
 
-                            {/* Product Icon */}
-                            <svg
-                                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8795a8]"
-                                width="20"
-                                height="20"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M4 4h6v6H4z" />
-                                <path d="M14 4h6v6h-6z" />
-                                <path d="M4 14h6v6H4z" />
-                                <path d="M14 14h6v6h-6z" />
-                            </svg>
-                            {productName == '' ? (
-                                <p
-                                    className="h-14 content-center w-full rounded-lg border border-[#2c333b] bg-[#20262d] pl-12 pr-4 text-base text-[#c5d2e3] outline-none transition placeholder:text-[#788494] focus:border-[#c96b38]"
+                            <div className="relative">
+
+                                <svg
+                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8795a8]"
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
                                 >
-                                    Product Name
-                                </p>
-                            ) : (
-                                <p
-                                    className="h-14 content-center w-full rounded-lg border border-[#2c333b] bg-[#20262d] pl-12 pr-4 text-base text-[#c5d2e3] outline-none transition placeholder:text-[#788494] focus:border-[#c96b38]"
-                                >
-                                    {productName}
-                                </p>
-                            )}
+                                    <path d="M4 4h6v6H4z" />
+                                    <path d="M14 4h6v6h-6z" />
+                                    <path d="M4 14h6v6H4z" />
+                                    <path d="M14 14h6v6h-6z" />
+                                </svg>
 
+                                <p className="h-14 content-center w-full rounded-lg border border-[#2c333b] bg-[#20262d] pl-12 pr-4 text-base text-[#c5d2e3] outline-none transition">
+                                    {productName === '' ? 'Product Name' : productName}
+                                </p>
+
+                            </div>
                         </div>
+
+                        {/* Category */}
+                        <div className="flex flex-1 flex-col gap-2">
+
+                            <label className="block text-sm font-medium text-[#aebed2]">
+                                Category
+                            </label>
+
+                            <div className="relative">
+
+                                <svg
+                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8795a8]"
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="M4 4h6v6H4z" />
+                                    <path d="M14 4h6v6h-6z" />
+                                    <path d="M4 14h6v6H4z" />
+                                    <path d="M14 14h6v6h-6z" />
+                                </svg>
+
+                                <p className="h-14 content-center w-full rounded-lg border border-[#2c333b] bg-[#20262d] pl-12 pr-4 text-base text-[#c5d2e3] outline-none transition">
+                                    {proCategoryName === '' ? 'Category' : proCategoryName}
+                                </p>
+
+                            </div>
+                        </div>
+
                     </div>
 
 

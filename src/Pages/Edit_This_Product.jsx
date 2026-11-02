@@ -29,19 +29,20 @@ function Edit_This_Product() {
                 })
                 console.log(categories.data);
                 setCategories(categories.data);
-                if (prod.data.category) {
-                    try {
-                        const prod_category = await axios.get(`${API_URL}/dashboard/category/${prod.data.category}`, {
-                            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-                        })
-                        setProduct_category(prod_category.data)
-                        console.log(prod_category.data)
-                    } catch (e) {
-                        console.error("Product's category name fetching error", e)
-                        alert("Product's Category name could not be found !")
-                    }
-                }
-
+                // if (prod.data.category) {
+                //     try {
+                //         const prod_category = await axios.get(`${API_URL}/dashboard/category/${prod.data.category}`, {
+                //             headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+                //         })
+                //         setProduct_category(prod_category.data.Cat_name)
+                //         console.log("Prod_Category", prod_category.data)
+                //     } catch (e) {
+                //         console.error("Product's category name fetching error", e)
+                //         alert("Product's Category name could not be found !")
+                //     }
+                // }
+                setProduct_category(prod.data.category)
+                console.log(prod.data.category)
 
             } catch (err) {
                 console.error('Error fetching product:', err)
@@ -111,7 +112,7 @@ function Edit_This_Product() {
                             <span><MdOutlineCategory className='text-xl' /></span>
                             <p className="label">Category:</p>
                             {product && (
-                                <p >{product_category.Cat_name}</p>
+                                <p >{product_category}</p>
                             )}
                         </div>
 

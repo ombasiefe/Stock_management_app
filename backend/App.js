@@ -258,6 +258,7 @@ cron.schedule(
         timezone: "Europe/Athens"
     }
 );
+console.log("Weekly email cron job registered.");
 
 // sendWeeklyEmails();
 

@@ -77,6 +77,8 @@ export default function SearchedAnalytics_Line_Chart({ from, to }) {
                 });
 
                 Set_SaleDates(dates);
+                console.log("dates", dates);
+
                 Set_ChartSeries(categorySeries);
 
             })

@@ -10,8 +10,10 @@ export default function Sales_Statistics() {
     const [SearchingBy_date, setSearchingBy_date] = useState(false);
 
     const Search_prods = () => {
-        const from_date = document.getElementById('Statistics_from_date').value;
-        const to_date = document.getElementById('Statistics_to_date').value;
+        const from_date = document.getElementById('Statistics_date_from').value;
+        const to_date = document.getElementById('Statistics_date_to').value;
+        console.log("from-to", from_date, to_date);
+
         setFromDate(from_date);
         setToDate(to_date);
         setSearchingBy_date(true)

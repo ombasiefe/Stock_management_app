@@ -161,7 +161,7 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
     JOIN category
         ON products.Category = category.Cat_ID 
     WHERE sales.User_id = ?
-    AND (seles.Sal_date > ? AND sales.Sal_date <= ?)
+    AND (sales.Sal_date > DATE(?) AND sales.Sal_date <= DATE(?))
     GROUP BY 
         DATE_FORMAT(sales.Sal_date, '%d-%m-%Y'),
         products.Category,

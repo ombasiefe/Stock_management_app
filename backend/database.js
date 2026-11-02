@@ -167,7 +167,7 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
         products.Category,
         sales.User_id
     ORDER BY MIN(sales.Sal_date) ASC`,
-        [user_id, from, to]
+        [user_id, String(from), String(to)]
     );
     return Sold_Products_Statistics;
 }

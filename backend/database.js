@@ -129,7 +129,7 @@ export async function update_BusinessName(business_name, user) {
     return true;
 }
 export async function update_userMetricsDay_numbers(metrics_day, user) {
-    const [metrics_day] = await pool.query(
+    const [user_metrics_day] = await pool.query(
         `UPDATE users SET Metrics_day_number=? WHERE user_id=?`, [metrics_day, user]
     )
     return true;

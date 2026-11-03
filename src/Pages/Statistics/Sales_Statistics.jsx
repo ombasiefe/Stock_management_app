@@ -9,14 +9,18 @@ export default function Sales_Statistics() {
     const [toDate, setToDate] = useState("");
     const [SearchingBy_date, setSearchingBy_date] = useState(false);
 
+    const max_date = new Date().toISOString().split('T')[0];
     const Search_prods = () => {
-        const from_date = document.getElementById('Statistics_date_from').value;
-        const to_date = document.getElementById('Statistics_date_to').value;
-        console.log("from-to", from_date, to_date);
+        if (!fromDate || !toDate) {
+            alert("Please select both dates!");
+            return;
+        }
 
-        setFromDate(from_date);
-        setToDate(to_date);
-        setSearchingBy_date(true)
+        if (fromDate > toDate) {
+            alert("The starting date cannot be after the ending date!");
+            return;
+        }
+        setSearchingBy_date(true);
     }
     const dark = createTheme({
         palette: {
@@ -28,10 +32,11 @@ export default function Sales_Statistics() {
             {/* <h1 className='text-center text-2xl'>Statistics</h1><br /> */}
             <div className=' p-1 bg-white text-black rounded gap-2 flex flex-wrap justify-center items-center shadow-md '>
                 <div className='w-fit items-center justify-center '>
+
                     <label className='my-3'>From </label>
-                    <input type="date" id='Statistics_date_from' className='input bg-gray-500' />
+                    <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} required className='input bg-gray-500' />
                     <label className='my-3'> To </label>
-                    <input type="date" id='Statistics_date_to' className='input bg-gray-500' />
+                    <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} max={max_date} required className='input bg-gray-500' />
                     <button type="submit" className='ml-2 text-orange-400 bg-[#2C3B59] p-2 rounded-md self-center' onClick={Search_prods}>Search</button>
                 </div>
             </div>

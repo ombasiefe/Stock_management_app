@@ -273,7 +273,10 @@ sendWeeklyEmails();
 app.get('/products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
-        const products = await getAll_Products(user);
+        const days = await get_Profile_data(user);
+        res.json(days);
+        console.log("Profile_DATA:", days);
+        const products = await getAll_Products(days, user);
         res.json(products);
     } catch (err) {
         console.error(err);
@@ -396,6 +399,19 @@ app.patch('/update-business_name', verifyToken, async (req, res) => {
         console.error("An error occured while updating Business name !", err);
     }
 })
+app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { metrics_day } = req.body;
+    try {
+        const newMetrics_day_number = await update_userMetricsDay_numbers(metrics_day, user)
+        return res.status(201).json({
+            message: "Business name updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating Business name !", err);
+    }
+})
+
 
 app.get('/low_stock_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;

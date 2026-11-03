@@ -41,8 +41,36 @@ export async function getUSersForWeeklyEmail() {
     return users;
 }
 
-export async function getAll_Products(user_id) {
-    const [products] = await pool.query('SELECT * FROM All_products_view WHERE user_id=?', [user_id]);
+export async function getAll_Products(days_number, user_id) {
+    const [products] = await pool.query(`
+        SELECT
+    *,
+    ROUND(Total_Sold_Quantity / 30, 2) AS Consumption_Rate,
+
+    ROUND(
+        quantity / NULLIF(Total_Sold_Quantity / 30, 0),
+        2
+    ) AS Days_Remaining
+
+FROM (
+    SELECT
+        apv.*,
+
+        COALESCE((
+            SELECT SUM(sp.Quantity)
+            FROM sold_products sp
+            JOIN sales s ON sp.Sal_id = s.Sal_id
+            WHERE sp.Prod_code = apv.prod_code
+              AND s.User_id = apv.user_id
+              AND s.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
+  
+              AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY
+        ), 0) AS Total_Sold_Quantity
+
+    FROM All_products_view apv
+    WHERE apv.user_id = ?
+  
+) AS product_data`, [days_number, user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {
@@ -100,7 +128,12 @@ export async function update_BusinessName(business_name, user) {
     )
     return true;
 }
-
+export async function update_userMetricsDay_numbers(metrics_day, user) {
+    const [metrics_day] = await pool.query(
+        `UPDATE users SET Metrics_day_number=? WHERE user_id=?`, [metrics_day, user]
+    )
+    return true;
+}
 
 //Home page Queries
 export async function get_Low_Stock_Products(user_id) {

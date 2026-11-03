@@ -10,10 +10,12 @@ import toast from 'react-hot-toast';
 function All_Products() {
     const navigate = useNavigate();
     const [products, Setproducts] = useState([]);
-    useEffect(() => {
-        axios.get(`${API_URL}/products`, {
-            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
-        })
+    useEffect(async () => {
+
+        await axios.get(`${API_URL}/products`,
+            {
+                headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+            })
             .then(res => {
                 Setproducts(res.data)
                 console.log(res.data);
@@ -65,6 +67,8 @@ function All_Products() {
                             <th>Custom name</th>
                             <th>Quantity</th>
                             <th>Category</th>
+                            <th>Consumption Rate</th>
+                            <th>Remaining Stock</th>
                         </tr>
                     </thead>
                     <tbody >
@@ -75,6 +79,8 @@ function All_Products() {
                                 <td>{product.custom_name}</td>
                                 <td >{product.quantity}</td>
                                 <td >{product.category}</td>
+                                <td>{product.consumption_rate}</td>
+                                <td>{product.days_remaining}</td>
                                 <td>
                                     <div className='flex'>
                                         <div>

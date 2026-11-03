@@ -276,7 +276,7 @@ app.get('/products', verifyToken, async (req, res) => {
         const days = await get_Profile_data(user);
 
         console.log("Profile_DATA:", days);
-        const products = await getAll_Products(days[0].metrics_day_number, user);
+        const products = await getAll_Products(days[0].Metrics_day_number, user);
         res.json(products);
     } catch (err) {
         console.error(err);

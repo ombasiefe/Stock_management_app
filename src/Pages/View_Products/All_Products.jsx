@@ -79,8 +79,8 @@ function All_Products() {
                                 <td>{product.custom_name}</td>
                                 <td >{product.quantity}</td>
                                 <td >{product.category}</td>
-                                <td>{product.consumption_rate}</td>
-                                <td>{product.days_remaining}</td>
+                                <td>{product.Consumption_Rate}</td>
+                                <td>{product.Days_Remaining}</td>
                                 <td>
                                     <div className='flex'>
                                         <div>

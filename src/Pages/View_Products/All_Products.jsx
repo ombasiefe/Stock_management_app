@@ -10,9 +10,9 @@ import toast from 'react-hot-toast';
 function All_Products() {
     const navigate = useNavigate();
     const [products, Setproducts] = useState([]);
-    useEffect(async () => {
+    useEffect(() => {
 
-        await axios.get(`${API_URL}/products`,
+        axios.get(`${API_URL}/products`,
             {
                 headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
             })

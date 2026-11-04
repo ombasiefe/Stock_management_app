@@ -697,7 +697,7 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         console.log("total_prod_num", total_prod.Total_products_number);
         const consumption_activity =
             total_prod.Total_products_number > 0
-                ? (total_sold_units[0].Total_Sold_Units / total_prod.Total_products_number) * 100
+                ? (total_sold_units.Total_Sold_Units / total_prod.Total_products_number) * 100
                 : 0;
         console.log("Consumption_activity", consumption_activity)
         return res.json(consumption_activity);

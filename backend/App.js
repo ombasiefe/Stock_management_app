@@ -692,12 +692,12 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         const period = profileData[0].Metrics_day_number;
         console.log("period", period)
         const total_sold_units = await getSoldProducts_in_specificPeriod(user, period)
-        console.log("total_sold_units", total_sold_units);
+        console.log("total_sold_units", total_sold_units.Total_Sold_Units);
         const total_prod = await getTotalProducts_number(user);
-        console.log("total_prod_num", total_prod);
-        const consumption_activity = (total_sold_units[0] / total_prod[0]) * 100
+        console.log("total_prod_num", total_prod.Total_products_number);
+        const consumption_activity = (total_sold_units.Total_Sold_Units / total_prod.Total_products_number) * 100
         console.log("Consumption_activity", consumption_activity)
-        return consumption_activity;
+        return Number(consumption_activity);
     } catch (err) {
         console.error('An error occured while calculating the consumption activity', err);
     }

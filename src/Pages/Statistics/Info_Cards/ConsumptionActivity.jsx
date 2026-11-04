@@ -4,12 +4,13 @@ import API_URL from '../../../api'
 import toast from 'react-hot-toast'
 
 function ConsumptionActivity() {
-    const [consumptionActivity, setConsumptionActivity] = useState("")
+    const [consumptionActivity, setConsumptionActivity] = useState(0)
+    const token = localStorage.getItem("token")
     useEffect(() => {
         axios.get(`${API_URL}/analytics/statistics/consumption-activity`,
             {
                 headers:
-                    { Authorization: `Bearer${localStorage.getItem("token")}` }
+                    { Authorization: `Bearer ${token}` }
             }
         ).then(res => {
             console.log("Consumption_activity", res.data)

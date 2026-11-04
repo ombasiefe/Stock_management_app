@@ -13,14 +13,14 @@ function ConsumptionActivity() {
                     { Authorization: `Bearer ${token}` }
             }
         ).then(res => {
-            console.log("Consumption_activity", res.data)
+            console.log("Consumption_activity", res)
             setConsumptionActivity(res.data)
-        }
-        ).catch(err => {
-            toast.error("Consumption Activity could not be calculated !")
-            console.error(err)
-        }
-        )
+        })
+            .catch(err => {
+                toast.error("Consumption Activity could not be calculated !")
+                console.error(err)
+            }
+            )
     }, [])
     return (
         <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800">

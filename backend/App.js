@@ -697,7 +697,7 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         console.log("total_prod_num", total_prod.Total_products_number);
         const consumption_activity = (total_sold_units.Total_Sold_Units / total_prod.Total_products_number) * 100
         console.log("Consumption_activity", consumption_activity)
-        return Number(consumption_activity);
+        return res.json(consumption_activity);
     } catch (err) {
         console.error('An error occured while calculating the consumption activity', err);
     }

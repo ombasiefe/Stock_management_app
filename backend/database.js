@@ -213,7 +213,8 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
             p.Prod_name,
             p.Category,
             c.Cat_name,
-            s.User_id
+            s.User_id,
+            sp.Sal_ID
 
         ORDER BY
             MIN(s.Sal_date) ASC

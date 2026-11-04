@@ -70,7 +70,7 @@ function Sold_Products() {
                     <tbody>
                         {Sold_Products.map((sold_pr) => (
                             <tr key={sold_pr.Prod_code}>
-                                <td>{sold_pr.sale_date}</td>
+                                <td>{sold_pr.sale_date || sold_pr.Sal_date}</td>
                                 <td>{sold_pr.Prod_code}</td>
                                 <td>{sold_pr.Prod_name}</td>
                                 <td>{sold_pr.Quantity}</td>

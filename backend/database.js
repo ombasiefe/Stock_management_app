@@ -181,29 +181,45 @@ export async function get_Sold_Products_Statistics(user_id) {
 }
 export async function get_Sold_Products_Statistics_Date_based(user_id, from, to) {
     const [Sold_Products_Statistics] = await pool.query(
+        `
+        SELECT 
+            DATE_FORMAT(s.Sal_date, '%d-%m-%Y') AS sale_date,
+            sp.Prod_code,
+            p.Prod_name,
+            SUM(sp.Quantity) AS Quantity,
+            p.Category,
+            c.Cat_name,
+            s.User_id
 
-        `SELECT 
-        DATE_FORMAT(sales.Sal_date, '%d-%m-%Y') AS Sal_date,
-        SUM(sold_products.Quantity) AS Total_quantity,
-        products.Category,
-        sales.User_id,
-        category.Cat_name
-    FROM sold_products
-    JOIN products 
-        ON sold_products.Prod_code = products.Prod_code
-    JOIN sales 
-        ON sold_products.Sal_ID = sales.Sal_ID
-    JOIN category
-        ON products.Category = category.Cat_ID 
-    WHERE sales.User_id = ?
-    AND (sales.Sal_date >= DATE(?) AND sales.Sal_date <= DATE(?))
-    GROUP BY 
-        DATE_FORMAT(sales.Sal_date, '%d-%m-%Y'),
-        products.Category,
-        sales.User_id
-    ORDER BY MIN(sales.Sal_date) ASC`,
-        [user_id, String(from), String(to)]
+        FROM sold_products sp
+
+        JOIN sales s
+            ON sp.Sal_ID = s.Sal_ID
+
+        JOIN products p
+            ON sp.Prod_code = p.Prod_code
+
+        JOIN category c
+            ON p.Category = c.Cat_ID
+
+        WHERE s.User_id = ?
+          AND s.Sal_date >= DATE(?)
+          AND s.Sal_date < DATE(?) + INTERVAL 1 DAY
+
+        GROUP BY
+            DATE(s.Sal_date),
+            sp.Prod_code,
+            p.Prod_name,
+            p.Category,
+            c.Cat_name,
+            s.User_id
+
+        ORDER BY
+            MIN(s.Sal_date) ASC
+        `,
+        [user_id, from, to]
     );
+
     return Sold_Products_Statistics;
 }
 

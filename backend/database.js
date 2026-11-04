@@ -45,7 +45,7 @@ export async function getAll_Products(days_number, user_id) {
     const [products] = await pool.query(`
         SELECT
     *,
-    ROUND(Total_Sold_Quantity / ?, 2) AS Consumption_Rate,
+    Total_Sold_Quantity / ?, 2 AS Consumption_Rate,
 
     CASE
         WHEN Total_Sold_Quantity = 0 THEN quantity

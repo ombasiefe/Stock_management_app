@@ -24,7 +24,8 @@ import {
     getTodaySalesData,
     get_Sold_Products_Statistics_last7_days,
     get_Sold_Products_Statistics_Date_based,
-    getSoldProducts_in_specificPeriod
+    getSoldProducts_in_specificPeriod,
+    getTotalProducts_number
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -689,9 +690,13 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
     try {
         const profileData = await get_Profile_data(user);
         const period = profileData[0].Metrics_day_number;
+        console.log("period", period)
         const total_sold_units = await getSoldProducts_in_specificPeriod(user, period)
+        console.log("total_sold_units", total_sold_units);
         const total_prod = await getTotalProducts_number(user);
+        console.log("total_prod_num", total_prod);
         const consumption_activity = (total_sold_units[0] / total_prod[0]) * 100
+        console.log("Consumption_activity", consumption_activity)
         return consumption_activity;
     } catch (err) {
         console.error('An error occured while calculating the consumption activity', err);

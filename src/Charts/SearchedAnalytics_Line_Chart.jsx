@@ -26,7 +26,7 @@ export default function SearchedAnalytics_Line_Chart({ from, to }) {
 
                 // 1. Get all unique dates
                 const dates = [
-                    ...new Set(all_products.map(p => p.Sal_date))
+                    ...new Set(all_products.map(p => p.sale_date))
                 ].sort((a, b) => {
                     const [dayA, monthA, yearA] = a.split('-').map(Number);
                     const [dayB, monthB, yearB] = b.split('-').map(Number);
@@ -41,24 +41,27 @@ export default function SearchedAnalytics_Line_Chart({ from, to }) {
                 ];
 
                 // 3. Generate a series for each category
+                // 3. Generate a series for each category
                 const categorySeries = categories.map(category => {
 
                     const categoryName = all_products.find(
                         p => p.Category === category
-                    ).Cat_name
+                    ).Cat_name;
 
                     const data = dates.map(date => {
 
-                        const product = all_products.find(
-                            p => p.Sal_date === date && p.Category === category
-                        );
+                        return all_products
+                            .filter(p =>
+                                p.sale_date === date &&
+                                p.Category === category
+                            )
+                            .reduce((total, p) => total + Number(p.Quantity), 0);
 
-                        return product ? Number(product.Total_quantity) : 0;
                     });
 
                     return {
                         data,
-                        label: ` ${categoryName}`
+                        label: categoryName
                     };
                 });
 
@@ -66,8 +69,8 @@ export default function SearchedAnalytics_Line_Chart({ from, to }) {
                 const totalSeries = dates.map(date => {
 
                     return all_products
-                        .filter(p => p.Sal_date === date)
-                        .reduce((total, p) => total + Number(p.Total_quantity), 0);
+                        .filter(p => p.sale_date === date)
+                        .reduce((total, p) => total + Number(p.Quantity), 0);
 
                 });
 

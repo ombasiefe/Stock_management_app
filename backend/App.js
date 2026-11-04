@@ -23,7 +23,8 @@ import {
     add_existing_product,
     getTodaySalesData,
     get_Sold_Products_Statistics_last7_days,
-    get_Sold_Products_Statistics_Date_based
+    get_Sold_Products_Statistics_Date_based,
+    getSoldProducts_in_specificPeriod
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -680,6 +681,20 @@ app.get('/analytics/statistics/today-sales-data/:today_date', verifyToken, async
         });
     } catch (err) {
         console.error('An error occured while getting Today Sales data', err);
+    }
+})
+//ANALYTICS PAGE Consumption Activity metric
+app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        const total_sold_units = await getSoldProducts_in_specificPeriod(user, period)
+        const total_prod = await getTotalProducts_number(user);
+        const consumption_activity = (total_sold_units[0] / total_prod[0]) * 100
+        return consumption_activity;
+    } catch (err) {
+        console.error('An error occured while calculating the consumption activity', err);
     }
 })
 

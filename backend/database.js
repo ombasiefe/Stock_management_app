@@ -152,7 +152,7 @@ export async function get_Sold_Products_Statistics_last7_days(user_id) {
     console.log(Sold_Products_Statistics);
     return Sold_Products_Statistics;
 }
-
+//Sales statistics in analytics page and sold products page
 export async function get_Sold_Products_Statistics(user_id) {
     const [Sold_Products_Statistics] = await pool.query(
 
@@ -361,4 +361,31 @@ export async function getTodaySalesData(user, today_date) {
          AND sales.Sal_date=DATE(?)`, [user, today_date]
     )
     return today_sales_data[0];
+}
+// analytics page- Consumption Activity
+export async function getTotalProducts_number(user) {
+    const [total_products] = await pool.query(
+        `SELECT COUNT(All_products_view.Prod_code)AS Total_products_number 
+  
+        FROM All_products_view WHERE All_products_view.user_id=?
+`, [user]
+    )
+    return total_products[0];
+}
+
+export async function getSoldProducts_in_specificPeriod(user, days) {
+    const [Sold_products_number] = await pool.query(
+        `
+      SELECT 
+    COALESCE(SUM(sp.Quantity), 0) AS Total_Sold_Units
+FROM sales s
+JOIN sold_products sp ON s.Sal_ID = sp.Sal_ID
+WHERE s.User_id = ?
+  
+  AND s.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
+  AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY;
+
+        `, [user, days]
+    )
+    return Sold_products_number[0];
 }

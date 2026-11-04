@@ -181,10 +181,9 @@ export async function get_Sold_Products_Statistics(user_id) {
 }
 export async function get_Sold_Products_Statistics_Date_based(user_id, from, to) {
     const [Sold_Products_Statistics] = await pool.query(
-
         `
         SELECT 
-            DATE_FORMAT(s.Sal_date, '%d-%m-%Y') AS sale_date,
+            DATE_FORMAT(DATE(s.Sal_date), '%d-%m-%Y') AS sale_date,
             sp.Prod_code,
             p.Prod_name,
             SUM(sp.Quantity) AS Quantity,
@@ -208,7 +207,7 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
           AND s.Sal_date < DATE(?) + INTERVAL 1 DAY
 
         GROUP BY
-            DATE(s.Sal_date),
+            DATE_FORMAT(DATE(s.Sal_date), '%d-%m-%Y'),
             sp.Prod_code,
             p.Prod_name,
             p.Category,

@@ -267,7 +267,7 @@ cron.schedule(
 );
 console.log("Weekly email cron job registered.");
 
-sendWeeklyEmails();
+// sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {

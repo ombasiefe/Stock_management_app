@@ -14,7 +14,7 @@ export default function SimpleLineChart() {
     // const [SpecialProducts, Set_SpecialProducts] = useState([]);
     const [SaleDates, Set_SaleDates] = useState([])
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products_statistics`, {
+        axios.get(`${API_URL}/sold_products_statistics/last-7days`, {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
         })
             .then(res => {

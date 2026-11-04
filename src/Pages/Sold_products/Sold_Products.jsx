@@ -4,17 +4,29 @@ import API_URL from '../../api';
 
 function Sold_Products() {
     const [Sold_Products, SetSold_Products] = useState([]);
+    const [fromDate, setFromDate] = useState("");
+    const [toDate, setToDate] = useState("");
 
+    const max_date = new Date().toISOString().split('T')[0];
     const getSold_products_Date_based = () => {
-        const from_date = document.getElementById('Sold_date_from').value;
-        const to_date = document.getElementById('Sold_date_to').value;
-        console.log(from_date, to_date)
-        axios.get(`${API_URL}/sold_products_date_based/${from_date}/${to_date}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
+        if (!fromDate || !toDate) {
+            alert("Please select both dates!");
+            return;
+        }
+
+        if (fromDate > toDate) {
+            alert("The starting date cannot be after the ending date!");
+            return;
+        }
+
+
+        axios.get(`${API_URL}/sold_products_date_based/${fromDate}/${toDate}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);
             })
             .catch(err => console.error('Error fetching Sold_products_date_based', err));
+
     }
 
     useEffect(() => {
@@ -33,9 +45,9 @@ function Sold_Products() {
                 <div className='w-fit items-center justify-center '>
 
                     <label className='my-3'>From </label>
-                    <input type="date" id='Sold_date_from' className='input bg-gray-500 text-black' />
+                    <input type="date" onChange={(e) => setFromDate(e.target.value)} className='input bg-gray-500 text-black' />
                     <label className='my-3'> To </label>
-                    <input type="date" id='Sold_date_to' className='input bg-gray-500 text-black' />
+                    <input type="date" onChange={(e) => setToDate(e.target.value)} max={max_date} className='input bg-gray-500 text-black' />
                     <button type="submit" className='ml-2 text-orange-400 bg-[#2C3B59] p-2 rounded-md self-center' onClick={getSold_products_Date_based}>Search</button>
 
                 </div>

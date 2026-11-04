@@ -183,7 +183,7 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
     const [Sold_Products_Statistics] = await pool.query(
         `
         SELECT 
-            sp.Sal_id,
+            sp.Sal_ID,
             DATE_FORMAT(DATE(s.Sal_date), '%d-%m-%Y') AS sale_date,
             sp.Prod_code,
             p.Prod_name,

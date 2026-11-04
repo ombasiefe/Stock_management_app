@@ -72,7 +72,7 @@ FROM (
     FROM All_products_view apv
     WHERE apv.user_id = ?
 
-) AS product_data`, [days_number, user_id]);
+) AS product_data`, [days_number, days_number, days_number - 1, user_id]);
     return products;
 }
 export async function getAll_Sold_products(user_id) {

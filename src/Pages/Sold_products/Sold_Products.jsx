@@ -20,7 +20,8 @@ function Sold_Products() {
         }
 
 
-        axios.get(`${API_URL}/sold_products_date_based/${fromDate}/${toDate}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
+        axios.get(`${API_URL}/sold_products_date_based/${fromDate}/${toDate}`,
+            { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);
@@ -30,7 +31,8 @@ function Sold_Products() {
     }
 
     useEffect(() => {
-        axios.get(`${API_URL}/sold_products`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
+        axios.get(`${API_URL}/sold_products`,
+            { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } })
             .then(res => {
                 SetSold_Products(res.data);
                 console.log(res.data);

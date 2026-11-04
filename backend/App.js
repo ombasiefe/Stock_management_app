@@ -299,7 +299,7 @@ app.get('/sold_products_date_based/:from_date/:to_date', verifyToken, async (req
     const user = req.user.user_id;
     const { from_date, to_date } = req.params;
     try {
-        const sold_products_date_based = await get_Sold_Products_Statistics_Date_based(from_date, to_date, user);
+        const sold_products_date_based = await get_Sold_Products_Statistics_Date_based(user, from_date, to_date);
         res.json(sold_products_date_based);
     } catch (err) {
         console.error(err);

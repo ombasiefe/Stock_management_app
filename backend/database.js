@@ -45,12 +45,15 @@ export async function getAll_Products(days_number, user_id) {
     const [products] = await pool.query(`
         SELECT
     *,
-    ROUND(Total_Sold_Quantity / 30, 2) AS Consumption_Rate,
+    ROUND(Total_Sold_Quantity / ?, 2) AS Consumption_Rate,
 
-    ROUND(
-        quantity / NULLIF(Total_Sold_Quantity / 30, 0),
-        2
-    ) AS Days_Remaining
+    CASE
+        WHEN Total_Sold_Quantity = 0 THEN quantity
+        ELSE ROUND(
+            quantity / (Total_Sold_Quantity / ?),
+            2
+        )
+    END AS Days_Remaining
 
 FROM (
     SELECT
@@ -63,13 +66,12 @@ FROM (
             WHERE sp.Prod_code = apv.prod_code
               AND s.User_id = apv.user_id
               AND s.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
-  
               AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY
         ), 0) AS Total_Sold_Quantity
 
     FROM All_products_view apv
     WHERE apv.user_id = ?
-  
+
 ) AS product_data`, [days_number, user_id]);
     return products;
 }

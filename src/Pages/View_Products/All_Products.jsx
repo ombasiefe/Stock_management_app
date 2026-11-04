@@ -67,6 +67,7 @@ function All_Products() {
                             <th>Custom name</th>
                             <th>Quantity</th>
                             <th>Category</th>
+                            <th>Total Sold Units</th>
                             <th>Consumption Rate</th>
                             <th>Remaining Stock</th>
                         </tr>
@@ -79,8 +80,9 @@ function All_Products() {
                                 <td>{product.custom_name}</td>
                                 <td >{product.quantity}</td>
                                 <td >{product.category}</td>
-                                <td>{product.Consumption_Rate}</td>
-                                <td>{product.Days_Remaining}</td>
+                                <td>{product.Total_Sold_Quantity}</td>
+                                <td>{Math.round(product.Consumption_Rate)} Units/day</td>
+                                <td>{Math.round(product.Days_Remaining)} days</td>
                                 <td>
                                     <div className='flex'>
                                         <div>

@@ -181,6 +181,7 @@ export async function get_Sold_Products_Statistics(user_id) {
 }
 export async function get_Sold_Products_Statistics_Date_based(user_id, from, to) {
     const [Sold_Products_Statistics] = await pool.query(
+
         `
         SELECT 
             DATE_FORMAT(s.Sal_date, '%d-%m-%Y') AS sale_date,
@@ -217,9 +218,8 @@ export async function get_Sold_Products_Statistics_Date_based(user_id, from, to)
         ORDER BY
             MIN(s.Sal_date) ASC
         `,
-        [user_id, from, to]
+        [user_id, String(from), String(to)]
     );
-
     return Sold_Products_Statistics;
 }
 

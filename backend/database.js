@@ -377,21 +377,14 @@ export async function getSoldProducts_in_specificPeriod(user, days) {
     const [Sold_products_number] = await pool.query(
         `
 SELECT
-    p.Prod_name,
-    sp.Prod_code,
-    SUM(sp.Quantity) AS Total_Quantity_Sold,
-    COUNT(sp.Prod_code) AS Number_Of_Sales
+    sp.Prod_code
 FROM sold_products sp
 JOIN sales s ON s.Sal_ID = sp.Sal_ID
-JOIN products p ON sp.Prod_code = p.Prod_code
 WHERE s.User_id = ?
   AND s.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
   AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY
   AND sp.Quantity > 0
-GROUP BY
-    p.Prod_name,
-    sp.Prod_code
-ORDER BY Total_Quantity_Sold DESC
+GROUP BY sp.Prod_code
 
 
 

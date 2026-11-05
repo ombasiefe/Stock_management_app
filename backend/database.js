@@ -390,5 +390,5 @@ GROUP BY sp.Prod_code
 
 `, [user, days - 1]
     )
-    return Sold_products_number[0];
+    return Sold_products_number;
 }

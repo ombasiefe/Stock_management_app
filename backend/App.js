@@ -728,7 +728,7 @@ app.get('/analytics/statistics/inventory-coverage', verifyToken, async (req, res
             prod => prod.Days_Remaining >= period
         );
         const with_safe_stock = products.length;
-
+        console.log('with safe stock', with_safe_stock)
         const InventoryCoverage =
             product_data.length > 0
                 ? Number((
@@ -736,6 +736,7 @@ app.get('/analytics/statistics/inventory-coverage', verifyToken, async (req, res
                         product_data.length) * 100
                 ).toFixed(2))
                 : 0;
+
 
         return res.json({
             InventoryCoverage,

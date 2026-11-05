@@ -691,13 +691,13 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         const profileData = await get_Profile_data(user);
         const period = profileData[0].Metrics_day_number;
         console.log("period", period)
-        const total_sold_units = await getSoldProducts_in_specificPeriod(user, period)
+        const number_of_products_with_sales = await getSoldProducts_in_specificPeriod(user, period)
         console.log("total_sold_units", total_sold_units.Total_Sold_Units);
         const total_prod = await getTotalProducts_number(user);
         console.log("total_prod_num", total_prod.Total_products_number);
         const consumption_activity =
             total_prod.Total_products_number > 0
-                ? (total_sold_units.Total_Sold_Units / total_prod.Total_products_number) * 100
+                ? (number_of_products_with_sales.length / total_prod.Total_products_number) * 100
                 : 0;
         console.log("Consumption_activity", consumption_activity)
         return res.json(consumption_activity);

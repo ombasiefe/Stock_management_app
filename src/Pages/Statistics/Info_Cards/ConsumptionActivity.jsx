@@ -14,7 +14,8 @@ function ConsumptionActivity() {
             }
         ).then(res => {
             console.log("Consumption_activity", res)
-            setConsumptionActivity(res.data)
+            const ca = Number(res.data).toFixed(2)
+            setConsumptionActivity(ca)
         })
             .catch(err => {
                 toast.error("Consumption Activity could not be calculated !")

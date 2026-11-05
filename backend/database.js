@@ -372,20 +372,30 @@ export async function getTotalProducts_number(user) {
     )
     return total_products[0];
 }
-
+//get the products that have at least one sale during this period
 export async function getSoldProducts_in_specificPeriod(user, days) {
     const [Sold_products_number] = await pool.query(
         `
-      SELECT 
-    COALESCE(SUM(sp.Quantity), 0) AS Total_Sold_Units
-FROM sales s
-JOIN sold_products sp ON s.Sal_ID = sp.Sal_ID
+SELECT
+    p.Prod_name,
+    sp.Prod_code,
+    SUM(sp.Quantity) AS Total_Quantity_Sold,
+    COUNT(sp.Prod_code) AS Number_Of_Sales
+FROM sold_products sp
+JOIN sales s ON s.Sal_ID = sp.Sal_ID
+JOIN products p ON sp.Prod_code = p.Prod_code
 WHERE s.User_id = ?
-  
   AND s.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
-  AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY;
+  AND s.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY
+  AND sp.Quantity > 0
+GROUP BY
+    p.Prod_name,
+    sp.Prod_code
+ORDER BY Total_Quantity_Sold DESC
 
-        `, [user, days]
+
+
+`, [user, days - 1]
     )
     return Sold_products_number[0];
 }

@@ -715,5 +715,41 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         });
     }
 })
+//ANALYTICS PAGE Inventory Coverage metric
+app.get('/analytics/statistics/inventory-coverage', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+
+        const product_data = await getAll_Products(period, user);
+        const products = product_data.filter(
+            prod => prod.Days_Remaining >= period
+        );
+        const with_safe_stock = products.length;
+
+        const InventoryCoverage =
+            product_data.length > 0
+                ? Number((
+                    (with_safe_stock /
+                        product_data.length) * 100
+                ).toFixed(2))
+                : 0;
+
+        return res.json({
+            InventoryCoverage,
+            with_safe_stock,
+            total_products: product_data.length,
+            period
+        });
+    } catch (err) {
+        console.error('An error occurred while calculating Inventory Coverage:', err);
+        return res.status(500).json({
+            error: 'Inventory Coverage could not be calculated.'
+        });
+    }
+})
+
 
 export default app;

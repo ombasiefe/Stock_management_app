@@ -725,7 +725,7 @@ app.get('/analytics/statistics/inventory-coverage', verifyToken, async (req, res
 
         const product_data = await getAll_Products(period, user);
         const products = product_data.filter(
-            prod => prod.Days_Remaining >= period
+            prod => Math.round(prod.Days_Remaining) >= period
         );
         const with_safe_stock = products.length;
         console.log('with safe stock', with_safe_stock)

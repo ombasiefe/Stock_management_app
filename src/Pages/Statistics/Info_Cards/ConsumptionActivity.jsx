@@ -4,7 +4,7 @@ import API_URL from '../../../api'
 import toast from 'react-hot-toast'
 
 function ConsumptionActivity() {
-    const [consumptionActivity, setConsumptionActivity] = useState(0)
+    const [consumptionData, setConsumptionData] = useState([])
     const token = localStorage.getItem("token")
     useEffect(() => {
         axios.get(`${API_URL}/analytics/statistics/consumption-activity`,
@@ -14,8 +14,7 @@ function ConsumptionActivity() {
             }
         ).then(res => {
             console.log("Consumption_activity", res)
-            const ca = Number(res.data).toFixed(2)
-            setConsumptionActivity(ca)
+            setConsumptionData(res.data)
         })
             .catch(err => {
                 toast.error("Consumption Activity could not be calculated !")
@@ -30,7 +29,7 @@ function ConsumptionActivity() {
             </span>
             <div className="flex items-baseline space-x-2 mt-1">
                 <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
-                    {consumptionActivity}%
+                    {consumptionData.consumption_activity}%
                 </span>
                 <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 inline-flex items-center">
 

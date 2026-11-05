@@ -702,7 +702,12 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
                         total_prod.Total_products_number) * 100
                 ).toFixed(2))
                 : 0;
-        return res.json(consumption_activity);
+        return res.json({
+            consumption_activity,
+            number_of_products_with_sales: number_of_products_with_sales.length,
+            total_products: total_prod.Total_products_number,
+            period
+        });
     } catch (err) {
         console.error('An error occurred while calculating consumption activity:', err);
         return res.status(500).json({

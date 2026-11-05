@@ -692,7 +692,7 @@ app.get('/analytics/statistics/consumption-activity', verifyToken, async (req, r
         const period = profileData[0].Metrics_day_number;
         console.log("period", period)
         const number_of_products_with_sales = await getSoldProducts_in_specificPeriod(user, period)
-        console.log("total_sold_units", total_sold_units.Total_Sold_Units);
+        console.log("Number of products with at least one sale during this period", number_of_products_with_sales.length);
         const total_prod = await getTotalProducts_number(user);
         console.log("total_prod_num", total_prod.Total_products_number);
         const consumption_activity =

@@ -392,3 +392,33 @@ GROUP BY sp.Prod_code
     )
     return Sold_products_number;
 }
+// ANALYTICS sales Growth metric calculation 
+// get the sold products total number before the period
+export async function getPreviusSoldUnits(period, user_id) {
+    const [prevSold_units] = await pool.query(
+        `SELECT SUM(sold_products.Quantity) AS Prev_Sold_units 
+        FROM sold_products,sales 
+        WHERE sold_products.Sal_id= sales.Sal_id
+         AND (sales.Sal_date < CURRENT_DATE()- INTERVAL ? DAY)
+          AND sold_products.Quantity>0 
+          AND sold_products.USer_id = ?
+`, [period, user_id]
+    )
+    return prevSold_units[0]
+}
+export async function getCurrentSoldUnits(period, user_id) {
+    const [currentSold_units] = await pool.query(
+        `SELECT SUM(sold_products.Quantity) AS Current_Sold_units 
+        FROM sold_products,sales 
+        WHERE sold_products.Sal_id= sales.Sal_id
+         AND (sales.Sal_date>=CURRENT_DATE()-INTERVAL ? DAY 
+         AND sales.Sal_date < CURRENT_DATE()+ INTERVAL 1 DAY)
+          AND sold_products.Quantity>0
+           AND sold_products.USer_id = ?    
+
+`, [period - 1, user_id]
+    )
+    return currentSold_units[0]
+}
+
+

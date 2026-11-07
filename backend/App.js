@@ -25,7 +25,9 @@ import {
     get_Sold_Products_Statistics_last7_days,
     get_Sold_Products_Statistics_Date_based,
     getSoldProducts_in_specificPeriod,
-    getTotalProducts_number
+    getTotalProducts_number,
+    getPreviusSoldUnits,
+    getCurrentSoldUnits
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -751,6 +753,33 @@ app.get('/analytics/statistics/inventory-coverage', verifyToken, async (req, res
         });
     }
 })
+
+//ANALYTICS PAGE Sales_Growth metric
+app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+
+        const previous_product = await getPreviusSoldUnits(period, user);
+
+        const current_products = await getCurrentSoldUnits(period, user_id)
+
+        const sales_growth = ((current_products - previous_product) / previous_product) * 100
+        return res.json({
+            sales_growth,
+            period
+        });
+    } catch (err) {
+        console.error('An error occurred while calculating Sales Growth:', err);
+        return res.status(500).json({
+            error: 'Inventory Coverage could not be calculated.'
+        });
+    }
+})
+
+
 
 
 export default app;

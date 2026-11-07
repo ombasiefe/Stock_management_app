@@ -5,6 +5,7 @@ import Today_Total_Transactions from './Statistics/Info_Cards/Today_Total_Transa
 import Inventory_efficiency from './Statistics/Info_Cards/Inventory_efficiency'
 import ConsumptionActivity from './Statistics/Info_Cards/ConsumptionActivity'
 import InventoryCoverage from './Statistics/Info_Cards/InventoryCoverage'
+import SalesGrowth from './Statistics/Info_Cards/SalesGrowth'
 
 function Statistics() {
     return (
@@ -17,6 +18,7 @@ function Statistics() {
             <div className='flex justify-between gap-1'>
                 <ConsumptionActivity />
                 <InventoryCoverage />
+                <SalesGrowth />
             </div>
             <Sales_Statistics />
 

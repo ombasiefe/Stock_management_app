@@ -763,11 +763,11 @@ app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
         console.log("period", period);
 
         const previous_product = await getPreviusSoldUnits(period, user);
-        console.log("previous product", previous_product)
+        console.log("previous product", previous_product.Prev_Sold_units)
         const current_products = await getCurrentSoldUnits(period, user)
-        console.log("current products", current_products)
+        console.log("current products", current_products.Current_Sold_units)
 
-        const sales_growth = ((Number(current_products) - Number(previous_product)) / Number(previous_product)) * 100
+        const sales_growth = ((Number(current_products.Current_Sold_units) - Number(previous_product.Prev_Sold_units)) / Number(previous_product)) * 100
         console.log("Sales Growth:", Number(sales_growth));
         return res.json({
             sales_growth,
@@ -776,7 +776,7 @@ app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
     } catch (err) {
         console.error('An error occurred while calculating Sales Growth:', err);
         return res.status(500).json({
-            error: 'Inventory Coverage could not be calculated.'
+            error: 'Sales growth could not be calculated.'
         });
     }
 })

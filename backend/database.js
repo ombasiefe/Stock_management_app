@@ -451,4 +451,35 @@ LIMIT 10
     )
     return top10Products
 }
+//get most supplied 10 products within this period
+export async function getTop10SuppliedProducts(period, user) {
+    const [top10SuppliedProducts] = await pool.query(
+        `       SELECT
+    supplied_products.Prod_code,
+    products.Prod_name,
+    SUM(supplied_products.Quantity) AS supplied_units, 
+         
+    ROUND(SUM(supplied_products.Quantity) / ?, 2) AS Supplyment_Rate
+  
+FROM supplied_products
+INNER JOIN supplies
+    ON supplied_products.Sup_id = supplies.Sup_id
+INNER JOIN products
+    ON supplied_products.Prod_code = products.Prod_code
+WHERE
+    supplies.Sup_date >= CURRENT_DATE() - INTERVAL ? DAY
+    AND supplies.Sup_date < CURRENT_DATE() + INTERVAL 1 DAY
+         
+    AND supplied_products.Quantity > 0
+    AND supplied_products.User_id = ?
+GROUP BY
+    supplied_products.Prod_code,
+    products.Prod_name
+ORDER BY
+    supplied_units DESC
+LIMIT 10
 
+`, [period, period - 1, user]
+    )
+    return top10SuppliedProducts
+}

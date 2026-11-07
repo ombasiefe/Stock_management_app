@@ -28,7 +28,8 @@ import {
     getTotalProducts_number,
     getPreviusSoldUnits,
     getCurrentSoldUnits,
-    getTop10Products
+    getTop10Products,
+    getTop10SuppliedProducts
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -791,6 +792,25 @@ app.get('/analytics/statistics/top10-products', verifyToken, async (req, res) =>
         const topProducts = await getTop10Products(period, user)
         return res.json({
             topProducts,
+            period
+        });
+    } catch (err) {
+        console.error('An error occurred while fetching top10 products', err);
+        return res.status(500).json({
+            error: 'Top 10 products could not be fetched.'
+        });
+    }
+})
+//ANALYTICS top10 Supplied products
+app.get('/analytics/statistics/top10-supplied-products', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+        const topSuppliedProducts = await getTop10SuppliedProducts(period, user)
+        return res.json({
+            topSuppliedProducts,
             period
         });
     } catch (err) {

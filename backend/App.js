@@ -764,7 +764,7 @@ app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
 
         const previous_product = await getPreviusSoldUnits(period, user);
 
-        const current_products = await getCurrentSoldUnits(period, user_id)
+        const current_products = await getCurrentSoldUnits(period, user)
 
         const sales_growth = ((current_products - previous_product) / previous_product) * 100
         return res.json({

@@ -1,4 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import API_URL from '../../../api';
+import toast from 'react-hot-toast';
+import axios from 'axios';
 
 function SalesGrowth() {
     const [salesGrowth, setSalesGrowth] = useState([])
@@ -31,7 +34,7 @@ function SalesGrowth() {
             <div className="flex items-center justify-between">
                 <div>
                     <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-                        Inventory Coverage
+                        Sales Growth
                     </p>
                     <p className="text-xs text-slate-400 mt-1">
                         Stock availability overview
@@ -67,7 +70,7 @@ function SalesGrowth() {
                 </div>
 
                 <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400">
-                    Last {setSalesGrowth.period} days
+                    Last {salesGrowth.period} days
                 </span>
             </div>
 
@@ -103,7 +106,7 @@ function SalesGrowth() {
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                         {/* {salesGrowth} of {inventoryCoverage.total_products} */}
                     </span>
-                    {" "}products have enough stock to cover the next {inventoryCoverage.period} days.
+                    {" "}products have enough stock to cover the next {salesGrowth.period} days.
                 </p>
             </div>
 

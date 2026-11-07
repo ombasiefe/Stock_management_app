@@ -50,7 +50,7 @@ export default function Sales_Statistics() {
                 padding: '5px, 3px, 0 , 3px',
                 minWidth: '400px',
             }} className='text-center'>
-                <h2>Sales Overview</h2>
+                <h2 className='text-lg'>Sales Overview</h2>
                 <ThemeProvider theme={dark}>
                     {
                         SearchingBy_date ? <SearchedAnalytics_Line_Chart from={fromDate} to={toDate} /> : <SalesAnalytics_Line_Chart />

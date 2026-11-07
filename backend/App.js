@@ -763,10 +763,12 @@ app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
         console.log("period", period);
 
         const previous_product = await getPreviusSoldUnits(period, user);
-
+        console.log("previous product", previous_product)
         const current_products = await getCurrentSoldUnits(period, user)
+        console.log("current products", current_products)
 
-        const sales_growth = ((current_products - previous_product) / previous_product) * 100
+        const sales_growth = ((Number(current_products) - Number(previous_product)) / Number(previous_product)) * 100
+        console.log("Sales Growth:", Number(sales_growth));
         return res.json({
             sales_growth,
             period

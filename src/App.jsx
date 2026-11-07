@@ -6,7 +6,7 @@ import All_Products from './Pages/View_Products/All_Products';
 import Home from './Pages/Home';
 import Sold_Products from './Pages/Sold_products/Sold_Products';
 import Supplied_Products from './Pages/Supplied_Products/Supplied_Products';
-import AnalyticsPage from './Pages/AnalyticsPage';
+import AnalyticsPage from './Pages/AnalyticsPage/AnalyticsPage';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
 import Low_Stock_Page from './Pages/Low_Stock_Products/Low_Stock_Page';

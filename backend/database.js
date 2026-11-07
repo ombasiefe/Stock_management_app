@@ -406,6 +406,7 @@ export async function getPreviusSoldUnits(period, user_id) {
     )
     return prevSold_units[0]
 }
+//get the sold producst total number in this period
 export async function getCurrentSoldUnits(period, user_id) {
     const [currentSold_units] = await pool.query(
         `SELECT SUM(sold_products.Quantity) AS Current_Sold_units 
@@ -421,4 +422,33 @@ export async function getCurrentSoldUnits(period, user_id) {
     return currentSold_units[0]
 }
 
+//get most sold products in this period top10
+export async function getTop10Products(period, user) {
+    const [top10Products] = await pool.query(
+        `SELECT
+    sold_products.Prod_code,
+    products.Prod_name,
+    SUM(sold_products.Quantity) AS sold_units, 
+    ROUND(SUM(sold_products.Quantity) / ?, 2) AS Consumption_Rate
+  
+FROM sold_products
+INNER JOIN sales
+    ON sold_products.Sal_id = sales.Sal_id
+INNER JOIN products
+    ON sold_products.Prod_code = products.Prod_code
+WHERE
+    sales.Sal_date >= CURRENT_DATE() - INTERVAL ? DAY
+    AND sales.Sal_date < CURRENT_DATE() + INTERVAL 1 DAY
+    AND sold_products.Quantity > 0
+    AND sold_products.User_id = ?
+GROUP BY
+    sold_products.Prod_code,
+    products.Prod_name
+ORDER BY
+    sold_units DESC
+LIMIT 10
+`, [period, period - 1, user]
+    )
+    return top10Products
+}
 

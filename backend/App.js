@@ -27,7 +27,8 @@ import {
     getSoldProducts_in_specificPeriod,
     getTotalProducts_number,
     getPreviusSoldUnits,
-    getCurrentSoldUnits
+    getCurrentSoldUnits,
+    getTop10Products
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -780,6 +781,26 @@ app.get('/analytics/statistics/sales-growth', verifyToken, async (req, res) => {
         });
     }
 })
+//ANALYTICS top10 products
+app.get('/analytics/statistics/top10-products', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+        const topProducts = await getTop10Products(period, user)
+        return res.json({
+            topProducts,
+            period
+        });
+    } catch (err) {
+        console.error('An error occurred while fetching top10 products', err);
+        return res.status(500).json({
+            error: 'Top 10 products could not be fetched.'
+        });
+    }
+})
+
 
 
 

@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react';
 import API_URL from '../../../api';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
 function SalesGrowth() {
-    const [salesGrowth, setSalesGrowth] = useState([])
-    const token = localStorage.getItem("token");
+    const [salesGrowth, setSalesGrowth] = useState(null);
+    const token = localStorage.getItem('token');
 
     useEffect(() => {
         axios.get(`${API_URL}/analytics/statistics/sales-growth`, {
@@ -14,19 +14,22 @@ function SalesGrowth() {
             }
         })
             .then(res => {
-                console.log("Sales_Growth", res.data);
+                console.log('Sales_Growth:', res.data);
                 setSalesGrowth(res.data);
             })
             .catch(err => {
-                toast.error("Sales Growth could not be calculated!");
+                toast.error('Sales Growth could not be calculated!');
                 console.error(err);
             });
-    }, []);
+    }, [token]);
 
-    const percentage = Math.min(
-        Math.max(Number(salesGrowth) || 0, 0),
-        100
-    );
+    const growth = salesGrowth?.sales_growth;
+    const percentage = Number(growth);
+
+    const barWidth = Number.isFinite(percentage)
+        ? Math.min(Math.abs(percentage), 100)
+        : 0;
+
     return (
         <div className="bg-white dark:bg-slate-800/50 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/70 shadow-sm">
 
@@ -43,7 +46,7 @@ function SalesGrowth() {
 
                 <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center">
                     <svg
-                        className="w-5 h-5 text-blue-600 dark:text-blue-400"
+                        className="w-5 h-5 text-green-500"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -62,7 +65,11 @@ function SalesGrowth() {
             <div className="mt-6 flex items-end justify-between">
                 <div>
                     <span className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        {Number(salesGrowth?.growthPercentage ?? salesGrowth?.growth ?? salesGrowth ?? 0).toFixed(2)}%
+                        {salesGrowth === null
+                            ? '...'
+                            : growth === null
+                                ? 'New activity'
+                                : `${Number.isFinite(percentage) ? percentage.toFixed(2) : '0.00'}%`}
                     </span>
 
                     <p className="text-xs text-slate-400 mt-1">
@@ -70,7 +77,7 @@ function SalesGrowth() {
                     </p>
                 </div>
 
-                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400">
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-50 text-green-500 dark:bg-blue-500/10">
                     Last {salesGrowth?.period ?? 30} days
                 </span>
             </div>
@@ -79,9 +86,10 @@ function SalesGrowth() {
             <div className="mt-5">
                 <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
                     <div
-                        className="h-full rounded-full bg-blue-500 transition-all duration-700"
+                        className={`h-full rounded-full transition-all duration-700 ${percentage < 0 ? 'bg-rose-500' : 'bg-emerald-500'
+                            }`}
                         style={{
-                            width: `${Math.min(Math.max(Number(salesGrowth?.growthPercentage ?? salesGrowth?.growth ?? salesGrowth ?? 0), 0), 100)}%`
+                            width: `${barWidth}%`
                         }}
                     />
                 </div>
@@ -106,12 +114,18 @@ function SalesGrowth() {
                 </div>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Change in total units sold compared to the previous period.
+                    {growth === null
+                        ? 'Sales have started in the current period, with no previous sales to compare.'
+                        : percentage > 0
+                            ? 'Your sales increased compared to the previous period.'
+                            : percentage < 0
+                                ? 'Your sales decreased compared to the previous period.'
+                                : 'Your sales remained unchanged compared to the previous period.'}
                 </p>
             </div>
 
         </div>
-    )
+    );
 }
 
-export default SalesGrowth
+export default SalesGrowth;

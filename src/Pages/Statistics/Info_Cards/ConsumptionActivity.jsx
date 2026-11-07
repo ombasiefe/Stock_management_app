@@ -50,7 +50,7 @@ function ConsumptionActivity() {
 
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center">
                     <svg
-                        className="w-5 h-5 text-emerald-600 dark:text-emerald-400"
+                        className="w-5 h-5 text-blue-500"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -76,7 +76,7 @@ function ConsumptionActivity() {
                     </p>
                 </div>
 
-                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+                <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-blue-500 dark:bg-emerald-500/10">
                     Last {consumptionData.period} days
                 </span>
             </div>
@@ -85,7 +85,7 @@ function ConsumptionActivity() {
             <div className="mt-5">
                 <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
                     <div
-                        className="h-full rounded-full bg-emerald-500 transition-all duration-700"
+                        className="h-full rounded-full bg-blue-500 transition-all duration-700"
                         style={{ width: `${percentage}%` }}
                     />
                 </div>

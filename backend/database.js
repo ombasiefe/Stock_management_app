@@ -483,3 +483,46 @@ LIMIT 10
     )
     return top10SuppliedProducts
 }
+//get supplied_units vs sold_units
+export async function getSuppliesVSsales(user) {
+    const [suppliesVSsales] = await pool.query(
+        `      SELECT
+    s.year,
+    s.month,
+    s.month_name,
+    s.supplied_units,
+
+    (
+        SELECT COALESCE(SUM(sp2.Quantity), 0)
+        FROM sales sa
+        JOIN sold_products sp2
+            ON sa.Sal_id = sp2.Sal_id
+        WHERE YEAR(sa.Sal_date) = s.year
+          AND MONTH(sa.Sal_date) = s.month
+          AND sa.User_id = ?
+    ) AS consumed_units
+
+FROM (
+    SELECT
+        YEAR(sup.Sup_date) AS year,
+        MONTH(sup.Sup_date) AS month,
+        MONTHNAME(sup.Sup_date) AS month_name,
+        SUM(sp.Quantity) AS supplied_units
+    FROM supplies sup
+    JOIN supplied_products sp
+        ON sup.Sup_id = sp.Sup_id
+    WHERE sup.User_id = ?
+    GROUP BY
+        YEAR(sup.Sup_date),
+        MONTH(sup.Sup_date),
+        MONTHNAME(sup.Sup_date)
+) s
+
+ORDER BY s.year, s.month
+
+
+`, [user, user]
+    )
+    return suppliesVSsales
+}
+

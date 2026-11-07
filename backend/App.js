@@ -29,7 +29,8 @@ import {
     getPreviusSoldUnits,
     getCurrentSoldUnits,
     getTop10Products,
-    getTop10SuppliedProducts
+    getTop10SuppliedProducts,
+    getSuppliesVSsales
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -817,6 +818,21 @@ app.get('/analytics/statistics/top10-supplied-products', verifyToken, async (req
         console.error('An error occurred while fetching top10 products', err);
         return res.status(500).json({
             error: 'Top 10 products could not be fetched.'
+        });
+    }
+})
+//ANALYTICS Supplies VS Sales monthly
+app.get('/analytics/statistics/supplies-vs-sales', verifyToken, async (req, res) => {
+    const user = req.user.user_id
+    try {
+        const SuppliesVSsales = await getSuppliesVSsales(user, user)
+        return res.json({
+            SuppliesVSsales
+        });
+    } catch (err) {
+        console.error('An error occurred while fetching supplies vs Sales', err);
+        return res.status(500).json({
+            error: 'Supplies vs Sales could not be fetched.'
         });
     }
 })

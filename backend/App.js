@@ -412,10 +412,10 @@ app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
     try {
         const newMetrics_day_number = await update_userMetricsDay_numbers(metrics_day, user)
         return res.status(201).json({
-            message: "Business name updated successfully !",
+            message: "Metrics day updated successfully !",
         });
     } catch (err) {
-        console.error("An error occured while updating Business name !", err);
+        console.error("An error occured while updating Metrics day !", err);
     }
 })
 

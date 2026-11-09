@@ -179,6 +179,7 @@ function Settings() {
                             </label>
                             <input
                                 type="number"
+                                min={0}
                                 name='userMetricsDay'
                                 defaultValue={profileData.Metrics_day_number}
                                 placeholder="Analytics calculation Day.. "

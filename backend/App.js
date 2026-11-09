@@ -410,7 +410,7 @@ app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     const { metrics_day } = req.body;
     try {
-        const newMetrics_day_number = await update_userMetricsDay_numbers(metrics_day, user)
+        await update_userMetricsDay_numbers(metrics_day, user)
         return res.status(201).json({
             message: "Metrics day updated successfully !",
         });

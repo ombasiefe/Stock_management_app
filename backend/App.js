@@ -46,13 +46,13 @@ import vision from "@google-cloud/vision";
 
 dotenv.config();
 
-// const upload = multer();
-// const credentials = JSON.parse(
-//     process.env.GOOGLE_APPLICATION_CREDENTIALS
-// );
-// const client = new vision.ImageAnnotatorClient({
-//     credentials,
-// });
+const upload = multer();
+const credentials = JSON.parse(
+    process.env.GOOGLE_APPLICATION_CREDENTIALS
+);
+const client = new vision.ImageAnnotatorClient({
+    credentials,
+});
 
 const app = express();
 app.use(express.json());
@@ -579,6 +579,7 @@ app.delete('/dashboard/product/delete-product/:prod_code', verifyToken, async (r
         console.error('An error occured while deleting the product.', err);
     }
 })
+//GOOGLE OCR 
 app.post("/api/google-ocr",
     verifyToken, upload.single("image"),
     async (req, res) => {

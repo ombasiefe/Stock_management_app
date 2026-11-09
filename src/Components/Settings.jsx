@@ -66,6 +66,8 @@ function Settings() {
         }
     }
     const updateUserMetricsDay = async (e) => {
+        const token = localStorage.getItem('token')
+
         e.preventDefault();
 
         const metricsDay = e.target.userMetricsDay.value

@@ -30,7 +30,8 @@ import {
     getCurrentSoldUnits,
     getTop10Products,
     getTop10SuppliedProducts,
-    getSuppliesVSsales
+    getSuppliesVSsales,
+    update_userMetricsDay_numbers
 } from "./database.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -410,7 +411,7 @@ app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     const { metrics_day } = req.body;
     try {
-        await update_userMetricsDay_numbers(metrics_day, user)
+        const newMetrics_day_number = await update_userMetricsDay_numbers(metrics_day, user)
         return res.status(201).json({
             message: "Metrics day updated successfully !",
         });

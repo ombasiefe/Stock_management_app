@@ -6,6 +6,8 @@ import { FaRegEdit, FaBrain, FaShoppingBasket, FaTruck } from "react-icons/fa";
 import { TbLogout2 } from "react-icons/tb";
 import { IoIosWarning } from "react-icons/io";
 import { MdOutlineAddBusiness, MdAddCard } from "react-icons/md";
+import { IoMdSettings } from "react-icons/io";
+
 
 import Logo from "../images/Smartventory_Logo._Horizontalpng-removebg-preview(1).png"
 import Profile from './Profile';
@@ -103,23 +105,22 @@ function Sidebar({ children }) {
                         </li>
                         <li>
                             <button >
-                                <FaRegEdit />
-                                <span>Edit Products</span>
-                            </button>
-                        </li>
-
-                        <li>
-                            <button >
                                 <FaBrain />
                                 <span>AI Product list</span>
                             </button>
                         </li>
 
                     </ul>
-                    <button className='flex' onClick={Log_out}>
-                        <TbLogout2 className='mt-1 mx-5 my-4' />
-                        <span>Log-Out</span>
-                    </button>
+                    <div className='flex flex-col'>
+                        <button className='flex' onClick={() => navigate('/my-dashboard/settings')}>
+                            <IoMdSettings className='mt-1 mx-5 my-4' />
+                            <span>Settings</span>
+                        </button>
+                        <button className='flex' onClick={Log_out}>
+                            <TbLogout2 className='mt-1 mx-5 my-4' />
+                            <span>Log-Out</span>
+                        </button>
+                    </div>
                 </div>
 
             </div>

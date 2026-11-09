@@ -65,6 +65,27 @@ function Settings() {
             toast.success("Profile data updated successfully !");
         }
     }
+    const updateUserMetricsDay = async (e) => {
+        e.preventDefault();
+
+        const metricsDay = e.target.userMetricsDay.value
+
+        if ((metricsDay === profileData.Metrics_day_number)) {
+            //console.log('true')
+            return;
+        } else {
+            await axios.patch(`${API_URL}/update-metrics-day-number`,
+                {
+                    metrics_day: metricsDay
+                },
+                {
+                    headers:
+                        { Authorization: `Bearer ${token}` }
+                }
+            )
+            toast.success("User Metrics day updated successfully !");
+        }
+    }
     return (
 
         <div className="min-h-screen  p-6">
@@ -146,6 +167,35 @@ function Settings() {
                     ))}
                 </div>
 
+                {/* Analytics Settings */}
+                <div className="mb-6 rounded-2xl border border-gray-100 bg-gray-300 p-5 shadow-sm flex flex-col">
+                    <h2 className="mb-4 text-base font-bold text-gray-800">
+                        Analytics
+                    </h2>
+                    <form method='PUT' onSubmit={updateUserMetricsDay}>
+                        <div>
+                            <label className="mb-2 block text-sm font-medium text-gray-700">
+                                Analytics calculation Day metrics
+                            </label>
+                            <input
+                                type="number"
+                                name='userMetricsDay'
+                                defaultValue={profileData.Metrics_day_number}
+                                placeholder="Analytics calculation Day.. "
+                                className="w-full rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
+                            />
+                        </div>
+                        {/* Save Button */}
+                        <br />
+                        <button
+                            type="submit"
+                            className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
+                        >
+                            Save changes
+                        </button>
+                    </form>
+                </div>
+
                 {/* Account Settings */}
                 <div className="mb-6 rounded-2xl border border-gray-100 bg-gray-300 p-5 shadow-sm flex flex-col">
                     <h2 className="mb-4 text-base font-bold text-gray-800">
@@ -187,6 +237,7 @@ function Settings() {
                         </button>
                     </form>
                 </div>
+
 
             </div>
 

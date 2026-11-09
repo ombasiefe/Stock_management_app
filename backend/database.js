@@ -98,7 +98,7 @@ export async function get_Supplied_products_Date_based(from_date, to_date, user_
     const [supplied_products_date_based] = await pool.query('SELECT * FROM supplied_products_view WHERE Sup_date BETWEEN  ? AND  ? AND User_id=?', [from_date, to_date, user_id]);
     return supplied_products_date_based;
 }
-//Profile Queries
+//Profile Queries/ Settings PAGE
 export async function get_Name(user_id) {
     const [rows] = await pool.query(
         "SELECT LEFT(UPPER(Username),1) AS Username FROM users WHERE User_id = ?",

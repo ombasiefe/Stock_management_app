@@ -20,7 +20,7 @@ function Profile() {
     return (
         <div className="avatar avatar-placeholder mx-2">
             <div className="bg-neutral text-neutral-content w-14 rounded-full text-center py-2 cursor-pointer">
-                <span className="text-3xl" onClick={() => navigate('settings')}>{name}</span>
+                <span className="text-3xl" >{name}</span>
             </div>
         </div>
     )

@@ -579,33 +579,33 @@ app.delete('/dashboard/product/delete-product/:prod_code', verifyToken, async (r
         console.error('An error occured while deleting the product.', err);
     }
 })
-// app.post("/api/google-ocr",
-//     verifyToken, upload.single("image"),
-//     async (req, res) => {
-//         try {
-//             const [result] = await client.documentTextDetection({
-//                 image: {
-//                     content: req.file.buffer,
-//                 },
-//             });
-//             const extractedText = result.fullTextAnnotation?.text || "";
-//             res.json({ success: true, text: extractedText });
-//         } catch (error) {
-//             console.error(error);
-//             res.status(500).json({
-//                 success: false,
-//                 error: error.message
-//             });
-//         }
-//     }
-// )
+app.post("/api/google-ocr",
+    verifyToken, upload.single("image"),
+    async (req, res) => {
+        try {
+            const [result] = await client.documentTextDetection({
+                image: {
+                    content: req.file.buffer,
+                },
+            });
+            const extractedText = result.fullTextAnnotation?.text || "";
+            res.json({ success: true, text: extractedText });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                success: false,
+                error: error.message
+            });
+        }
+    }
+)
 
-// app.get("/vision-test", async (req, res) => {
-//     res.json({
-//         googleCredentialsIsLoaded:
-//             !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
-//     });
-// });
+app.get("/vision-test", async (req, res) => {
+    res.json({
+        googleCredentialsIsLoaded:
+            !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
+    });
+});
 
 app.post('/supplied_products/new-supply', verifyToken, async (req, res) => {
     const { sup_date } = req.body;

@@ -33,6 +33,8 @@ import {
     getSuppliesVSsales,
     update_userMetricsDay_numbers
 } from "./database.js";
+
+import { ParseInvoice } from "./InvoiceParser.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
@@ -598,7 +600,7 @@ app.post("/api/google-ocr",
             });
             const extractedText = result.fullTextAnnotation?.text || "";
             const response = await ParseInvoice(extractedText)
-            console.log("Parse_result:", JSON(response));
+            console.log("Parse_result:", response);
 
             res.json({ success: true, text: extractedText });
         } catch (error) {

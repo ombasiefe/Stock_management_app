@@ -602,7 +602,7 @@ app.post("/api/google-ocr",
             const extractedText = result.fullTextAnnotation?.text || "";
 
             // Call your function and await its result
-            const parsedData = await ParseInvoice(extractedText);
+            const parsedData = await ParseInvoice({ text: extractedText });
             console.log("Parse_result:", parsedData);
 
             // Send the structured JSON data back to the client instead of just raw text

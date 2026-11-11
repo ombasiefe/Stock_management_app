@@ -7,7 +7,7 @@ export async function ParseInvoice({ text }) {
     const ocr_text = String(text);
 
     const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash', // Fixed model name (no spaces)
+        model: 'gemini-3.8-flash', // Fixed model name (no spaces)
         contents: `You are an expert accounting parser. Parse this raw OCR text from an invoice. Note that discount lines (like 'ΕΚΠΤ.5%...') apply directly to the product listed immediately before or after them. Map them cleanly into the requested schema:\n\n${ocr_text}`,
         config: {
             responseMimeType: "application/json",

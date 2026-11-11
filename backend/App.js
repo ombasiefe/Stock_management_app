@@ -34,7 +34,6 @@ import {
     update_userMetricsDay_numbers
 } from "./database.js";
 
-import { ParseInvoice } from "./InvoiceParser.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
@@ -593,16 +592,26 @@ app.post("/api/google-ocr",
                     error: "No image uploaded"
                 });
             }
+
             const [result] = await client.documentTextDetection({
                 image: {
                     content: req.file.buffer,
                 },
             });
-            const extractedText = result.fullTextAnnotation?.text || "";
-            const response = await ParseInvoice(extractedText)
-            console.log("Parse_result:", response);
 
-            res.json({ success: true, text: extractedText });
+            const extractedText = result.fullTextAnnotation?.text || "";
+
+            // Call your function and await its result
+            const parsedData = await ParseInvoice(extractedText);
+            console.log("Parse_result:", parsedData);
+
+            // Send the structured JSON data back to the client instead of just raw text
+            res.json({
+                success: true,
+                raw_text: extractedText,
+                data: parsedData
+            });
+
         } catch (error) {
             console.error(error);
             res.status(500).json({

@@ -598,6 +598,8 @@ app.post("/api/google-ocr",
             });
             const extractedText = result.fullTextAnnotation?.text || "";
             const response = await ParseInvoice(extractedText)
+            console.log("Parse_result:", response);
+
             res.json({ success: true, text: extractedText });
         } catch (error) {
             console.error(error);

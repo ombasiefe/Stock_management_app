@@ -1,12 +1,13 @@
-import { GoogleGenAI } from "@google/genai";
-import 'dotenv/config'
+import { GoogleGenAI, Type } from "@google/genai";
+import 'dotenv/config';
+
 const ai = new GoogleGenAI();
 
 export async function ParseInvoice({ text }) {
     const ocr_text = String(text);
 
     const response = await ai.models.generateContent({
-        model: `gemini-2.5 flash`,
+        model: 'gemini-2.5-flash', // Fixed model name (no spaces)
         contents: `You are an expert accounting parser. Parse this raw OCR text from an invoice. Note that discount lines (like 'ΕΚΠΤ.5%...') apply directly to the product listed immediately before or after them. Map them cleanly into the requested schema:\n\n${ocr_text}`,
         config: {
             responseMimeType: "application/json",
@@ -38,6 +39,8 @@ export async function ParseInvoice({ text }) {
         }
     });
 
-    console.log(response.text);
+    console.log("Raw Gemini Output:", response.text);
 
+    // Parse string text back into JSON object and return it
+    return JSON.parse(response.text);
 }

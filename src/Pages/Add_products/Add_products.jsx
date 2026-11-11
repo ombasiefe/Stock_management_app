@@ -51,14 +51,14 @@ function Add_products() {
         const url = URL.createObjectURL(selected_file)
         setPreview(url);
     }
-    function apiCall() {
+    async function apiCall() {
         try {
             const formData = new FormData();
             formData.append("image", image)
 
             const token = localStorage.getItem("token")
 
-            const res = axios.post(`${API_URL}/api/google-ocr`,
+            const res = await axios.post(`${API_URL}/api/google-ocr`,
                 formData,
                 {
                     headers: {

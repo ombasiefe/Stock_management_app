@@ -43,6 +43,7 @@ import cron from 'node-cron';
 // Google cloud vision API Setup
 import multer from "multer";
 import vision from "@google-cloud/vision";
+import { ParseInvoice } from "./InvoiceParser.js";
 
 dotenv.config();
 
@@ -584,12 +585,19 @@ app.post("/api/google-ocr",
     verifyToken, upload.single("image"),
     async (req, res) => {
         try {
+            if (!req.file) {
+                return res.status(400).json({
+                    success: false,
+                    error: "No image uploaded"
+                });
+            }
             const [result] = await client.documentTextDetection({
                 image: {
                     content: req.file.buffer,
                 },
             });
             const extractedText = result.fullTextAnnotation?.text || "";
+            const response = await ParseInvoice(extractedText)
             res.json({ success: true, text: extractedText });
         } catch (error) {
             console.error(error);

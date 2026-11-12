@@ -649,7 +649,7 @@ app.post("/api/google-ocr",
             res.json({
                 success: true,
                 raw_text: extractedText,
-                data: parsedData
+                data: finalProducts
             });
 
         } catch (error) {

@@ -10,7 +10,7 @@ export async function ParseInvoice({ text, availableCategories }) {
         model: 'gemini-3.8-flash',
         contents: `You are an expert inventory accountant. Parse this raw OCR invoice text. 
         For each product, you MUST match it to the most appropriate category from this exact allowed list: 
-        ${JSON.stringify(availableCategories)}
+        ${availableCategories}
 
         Raw OCR Text:
         ${ocr_text}`,

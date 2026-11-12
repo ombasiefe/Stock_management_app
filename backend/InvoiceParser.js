@@ -7,7 +7,7 @@ export async function ParseInvoice({ text, availableCategories }) {
     const ocr_text = String(text);
 
     const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         contents: `You are an expert inventory accountant. Parse this raw OCR invoice text. 
         For each product, you MUST match it to the most appropriate category from this exact allowed list: 
         ${JSON.stringify(availableCategories)}

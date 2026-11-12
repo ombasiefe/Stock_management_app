@@ -610,10 +610,13 @@ app.post("/api/google-ocr",
             console.log("Products extracted from OCR:")
             const finalProducts = [];
 
-            products.map(async (prod) => {
+            for (prod of products) {
                 console.log(prod.barcode)
-                const myProductData = await getSpecificProductFrom_my_table(prod.barcode);
-                console.log("myProductData:", myProductData.data)
+                const myDBproducts = await getSpecificProductFrom_my_table(prod.barcode);
+
+                const myProductData = myDBproducts?.data || myDBproducts;
+                console.log("myProductData:", myProductData)
+
                 if (myProductData.quantity > 0) {
                     finalProducts.push({
                         barcode: prod.barcode,
@@ -642,7 +645,7 @@ app.post("/api/google-ocr",
                         })
                     }
                 }
-            })
+            }
 
 
             // Send the structured JSON data back to the client instead of just raw text

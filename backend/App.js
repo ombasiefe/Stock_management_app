@@ -617,7 +617,7 @@ app.post("/api/google-ocr",
                 const myProductData = myDBproducts?.data || myDBproducts;
                 console.log("myProductData:", myProductData)
 
-                if (myProductData.quantity > 0) {
+                if (myProductData.Quantity > 0) {
                     finalProducts.push({
                         barcode: prod.barcode,
                         product_name: myProductData.prod_name,

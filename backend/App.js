@@ -605,6 +605,13 @@ app.post("/api/google-ocr",
             const parsedData = await ParseInvoice({ text: extractedText });
             console.log("Parse_result:", parsedData);
 
+            const products = JSON.parse(parsedData);
+            console.log("Products extracted from OCR:")
+            products.map((prod) => {
+                console.log(prod.barcode)
+            })
+
+
             // Send the structured JSON data back to the client instead of just raw text
             res.json({
                 success: true,

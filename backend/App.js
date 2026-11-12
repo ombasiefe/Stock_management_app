@@ -613,7 +613,7 @@ app.post("/api/google-ocr",
             products.map(async (prod) => {
                 console.log(prod.barcode)
                 const myProductData = await getSpecificProductFrom_my_table(prod.barcode);
-
+                console.log("myProductData:", myProductData)
                 if (myProductData.quantity > 0) {
                     finalProducts.push({
                         barcode: prod.barcode,

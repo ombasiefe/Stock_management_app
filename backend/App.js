@@ -617,14 +617,14 @@ app.post("/api/google-ocr",
                 const myProductData = myDBproducts?.data || myDBproducts;
                 console.log("myProductData:", myProductData)
 
-                if (myProductData.Quantity > 0) {
+                if (myProductData && myProductData.quantity > 0) {
                     finalProducts.push({
                         barcode: prod.barcode,
                         product_name: myProductData.prod_name,
                         category: myProductData.category,
                         current_quantity: myProductData.quantity,
                         new_quantity: prod.quantity
-                    })
+                    });
                 } else {
                     const productData = await getSpecificProduct(prod.barcode);
                     if (productData) {
@@ -634,15 +634,15 @@ app.post("/api/google-ocr",
                             category: productData.category,
                             current_quantity: productData.quantity || 0,
                             new_quantity: prod.quantity
-                        })
+                        });
                     } else {
                         finalProducts.push({
                             barcode: prod.barcode,
-                            product_name: prod.prod_name,
-                            category: prod.category,
-                            current_quantity: prod.quantity || 0,
+                            product_name: prod.description || prod.prod_name, // fallback to Gemini's description field
+                            category: prod.matched_category || prod.category,
+                            current_quantity: 0,
                             new_quantity: prod.quantity
-                        })
+                        });
                     }
                 }
             }

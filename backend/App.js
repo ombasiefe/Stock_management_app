@@ -610,7 +610,7 @@ app.post("/api/google-ocr",
             console.log("Products extracted from OCR:")
             const finalProducts = [];
 
-            for (prod of products) {
+            for (const prod of products) {
                 console.log(prod.barcode)
                 const myDBproducts = await getSpecificProductFrom_my_table(prod.barcode);
 

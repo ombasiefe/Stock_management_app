@@ -601,14 +601,47 @@ app.post("/api/google-ocr",
 
             const extractedText = result.fullTextAnnotation?.text || "";
 
+            const categories = await getAllCategories();
             // Call your function and await its result
-            const parsedData = await ParseInvoice({ text: extractedText });
+            const parsedData = await ParseInvoice({ text: extractedText, availableCategories: categories });
             console.log("Parse_result:", parsedData);
 
             const products = parsedData.items;
             console.log("Products extracted from OCR:")
-            products.map((prod) => {
+            const finalProducts = [];
+
+            products.map(async (prod) => {
                 console.log(prod.barcode)
+                const myProductData = await getSpecificProductFrom_my_table(prod.barcode);
+
+                if (myProductData.quantity > 0) {
+                    finalProducts.push({
+                        barcode: prod.barcode,
+                        product_name: myProductData.prod_name,
+                        category: myProductData.category,
+                        current_quantity: myProductData.quantity,
+                        new_quantity: prod.quantity
+                    })
+                } else {
+                    const productData = await getSpecificProduct(prod.barcode);
+                    if (productData) {
+                        finalProducts.push({
+                            barcode: prod.barcode,
+                            product_name: productData.prod_name,
+                            category: productData.category,
+                            current_quantity: productData.quantity || 0,
+                            new_quantity: prod.quantity
+                        })
+                    } else {
+                        finalProducts.push({
+                            barcode: prod.barcode,
+                            product_name: prod.prod_name,
+                            category: prod.category,
+                            current_quantity: prod.quantity || 0,
+                            new_quantity: prod.quantity
+                        })
+                    }
+                }
             })
 
 

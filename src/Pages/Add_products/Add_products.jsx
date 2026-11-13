@@ -29,6 +29,8 @@ function Add_products() {
     const [Db_product, setDb_product] = useState(false);
     const [prodCategory, setProdCAtegory] = useState("")
 
+    const [OCRproducts, setOCRproducts] = useState([]);
+
     const resetForm = (formElement) => {
         // 1. Reset DOM form inputs
         if (formElement) formElement.reset();
@@ -67,7 +69,8 @@ function Add_products() {
                     }
                 }
             );
-            console.log(res.data)
+            console.log("OCR products:", res.data)
+            setOCRproducts(res.data.data)
         } catch (e) {
             console.error("An error occured while sending the image to OCR api:", e)
         }
@@ -469,6 +472,91 @@ function Add_products() {
                     )}
                 </div>
             </div>
+
+            {OCRproducts.length > 0 && (
+                <div className="mt-6 overflow-x-auto rounded-lg border border-white/10">
+                    <table className="w-full text-left" >
+                        <thead className="bg-base-300">
+                            <tr>
+                                <th className="px-4 py-3">Product Code</th>
+                                <th className="px-4 py-3">Product Name</th>
+                                <th className="px-4 py-3">Category</th>
+                                <th className="px-4 py-3">Current Quantity</th>
+                                <th className="px-4 py-3">Quantity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {OCRproducts.map((product, index) => (
+                                <tr
+                                    key={index}
+                                    className="border-t border-white/10 hover:bg-base-200"
+                                >
+                                    <td className="px-4 py-3">
+                                        {product.barcode}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        {product.product_name}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        <select
+                                            name="cat_id"
+                                            className="select w-full"
+                                            required
+                                            value={prodCategory}
+                                            onChange={(e) => setProdCAtegory(e.target.value)}
+                                        >
+
+
+                                            <option value="" disabled>
+                                                Select a category
+                                            </option>
+
+                                            {categories.map((cat) => (
+                                                <option
+                                                    value={cat.Cat_ID}
+                                                    key={cat.Cat_ID}
+                                                    defaultValue={product.category_id}
+                                                >
+                                                    {cat.Cat_name}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        {product.current_quantity || 0}
+                                    </td>
+
+                                    <td className="px-4 py-3">
+                                        {product.new_quantity}
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setOCRproducts(prev =>
+                                                    prev.filter((_, i) => i !== index)
+                                                );
+                                            }}
+                                            className="rounded-md bg-red-500 px-3 py-1 text-white hover:bg-red-600"
+                                        >
+                                            Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    <button
+                        type="button"
+                        onClick={AddMultipleSuppliedProducts}
+                        className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                    > Save
+                    </button>
+                </div>
+            )}
 
             {/* Manual Product Insertion */}
             <div className="rounded-xl border border-white/10 bg-base-200 p-4">

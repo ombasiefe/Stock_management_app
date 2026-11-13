@@ -33,6 +33,10 @@ export async function ParseInvoice({ text, availableCategories }) {
                                 matched_category: {
                                     type: Type.STRING,
                                     description: "Must be chosen from the provided allowed categories list"
+                                },
+                                category_id: {
+                                    type: Type.NUMBER,
+                                    description: 'The ID of matched category from the provided allowed categories list'
                                 }
                             },
                             required: ["description", "quantity", "matched_category"]

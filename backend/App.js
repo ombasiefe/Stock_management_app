@@ -641,6 +641,7 @@ app.post("/api/google-ocr",
                             product_name: prod.description || prod.prod_name, // fallback to Gemini's description field
                             category: prod.matched_category || prod.category,
                             current_quantity: 0,
+                            category_id: prod.category_id,
                             new_quantity: prod.quantity
                         });
                     }

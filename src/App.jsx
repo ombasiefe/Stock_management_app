@@ -14,7 +14,7 @@ import Add_products from './Pages/Add_products/Add_products';
 import Edit_This_Product from './Pages/Edit_This_Product';
 import Add_purchase from './Pages/Add_purchase';
 import Settings from './Components/Settings';
-
+import Ai_Supply_List from './Pages/Ai_Supply_List';
 function App() {
 
   return (
@@ -39,6 +39,7 @@ function App() {
           <Route path='add_purchase' element={<Add_purchase />} />
           <Route path='edit_product/:prod_code' element={<Edit_This_Product />} />
           <Route path='settings' element={<Settings />} />
+          <Route path='ai_supply_list' element={<Ai_Supply_List />} />
         </Route>
       </Routes>
     </BrowserRouter>

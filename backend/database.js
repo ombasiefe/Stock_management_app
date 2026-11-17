@@ -75,6 +75,7 @@ FROM (
 ) AS product_data`, [days_number, days_number, days_number - 1, user_id]);
     return products;
 }
+//Sales 
 export async function getAll_Sold_products(user_id) {
     const [sold_products] = await pool.query('SELECT * FROM sold_products_view WHERE User_id=?', [user_id]);
     return sold_products;
@@ -88,7 +89,7 @@ export async function get_Sold_products_Date_Category_based(from_date, to_date, 
     const [sold_products_date_category_based] = await pool.query('SELECT * FROM sold_products_view WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=? AND User_id=?', [from_date, to_date, category, user_id]);
     return sold_products_date_category_based;
 }
-
+//Supplies
 export async function getSupplied_products(user_id) {
     const [supplied_products] = await pool.query('SELECT * FROM supplied_products_view  WHERE User_id=?', [user_id]);
     return supplied_products;

@@ -45,6 +45,7 @@ import cron from 'node-cron';
 import multer from "multer";
 import vision from "@google-cloud/vision";
 import { ParseInvoice } from "./InvoiceParser.js";
+import { SupplyListAgent } from "./SupplyListAgent.js";
 
 dotenv.config();
 
@@ -903,7 +904,38 @@ app.get('/analytics/statistics/supplies-vs-sales', verifyToken, async (req, res)
         });
     }
 })
+//AI supplyList Generator (Agent)
+app.post('/ai/supply-list-generator/:supply-period', verifyToken, async (req, res) => {
+    try {
+        const user = req.user.user_id
+        const { supply_period } = req.params;
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+        const prvious_period_sold_units = await getPreviusSoldUnits(period, user);
+        const top_10_sold_products = await getTop10Products(period, user);
+        const most_sold_categories = await getMost_Sold_Categories(user);
+        const sold_products_statistics = await get_Sold_Products_Statistics(user);
+        const supplied_products_list = await getSupplied_products(user);
 
+        const supply_list = await SupplyListAgent({
+            supply_period, previous_sold_units: prvious_period_sold_units,
+            top_10_products_in_sales: top_10_sold_products, most_sold_categories,
+            sold_products_statistics, supplied_products: supplied_products_list
+        })
+
+        res.json({
+            success: true,
+            data: supply_list
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            success: false,
+            error: err.message
+        });
+    }
+})
 
 
 

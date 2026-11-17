@@ -905,7 +905,7 @@ app.get('/analytics/statistics/supplies-vs-sales', verifyToken, async (req, res)
     }
 })
 //AI supplyList Generator (Agent)
-app.post('/ai/supply-list-generator/:supply-period', verifyToken, async (req, res) => {
+app.post('/ai/supply-list-generator/:supply_period', verifyToken, async (req, res) => {
     try {
         const user = req.user.user_id
         const { supply_period } = req.params;

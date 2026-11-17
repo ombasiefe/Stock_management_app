@@ -30,6 +30,7 @@ function Add_products() {
     const [prodCategory, setProdCAtegory] = useState("")
 
     const [OCRproducts, setOCRproducts] = useState([]);
+    const [editable, setEditable] = useState(false);
 
     const resetForm = (formElement) => {
         // 1. Reset DOM form inputs
@@ -430,6 +431,182 @@ function Add_products() {
             toast.error("Supply could not be added!");
         }
     };
+
+    const editOCRProducts = (index, name, value) => {
+        // 1. Create a copy of the current products array
+        const updatedProducts = [...OCRproducts];
+
+        // 2. Update the specific property of the object at that index
+        updatedProducts[index] = {
+            ...updatedProducts[index],
+            [name]: value // Dynamic key (e.g., 'barcode', 'product_name', 'new_quantity')
+        };
+
+        // 3. Save the new array back into state
+        setOCRproducts(updatedProducts);
+        console.log("updatedProducts", updatedProducts)
+    }
+
+    const AddOCRProducts = async () => {
+        const token = localStorage.getItem("token");
+
+        if (!token || token === "undefined" || token === "null") {
+            toast.error("Please log in again.");
+            return;
+        }
+
+        if (OCRproducts.length === 0) {
+            toast.error("No products added.");
+            return;
+        }
+
+        try {
+            const sup_date = new Date()
+                .toISOString()
+                .split("T")[0]
+                .replace(/-/g, "/");
+
+            // --------------------------------
+            // 1. Create ONE supply
+            // --------------------------------
+
+            const supplyResponse = await axios.post(
+                `${API_URL}/supplied_products/new-supply`,
+                { sup_date },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const sup_id = supplyResponse.data.supply.sup_id;
+
+            // --------------------------------
+            // 2. Process every product
+            // --------------------------------
+
+            await Promise.all(
+                OCRproducts.map(async (ocr_prod) => {
+
+                    // Check whether product already exists
+                    const response = await axios.get(
+                        `${API_URL}/dashboard/product/${ocr_prod.barcode}`,
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    const existingProduct = response.data;
+
+
+                    // -----------------------------
+                    // Product already exists
+                    // -----------------------------
+
+                    if (existingProduct) {
+
+                        const currentQuantity =
+                            Number(existingProduct.quantity);
+
+                        const totalQuantity =
+                            currentQuantity + Number(ocr_prod.new_quantity);
+
+                        await axios.patch(
+                            `${API_URL}/dashboard/product/${ocr_prod.barcode}`,
+                            {
+                                quantity: totalQuantity
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        );
+
+                    }
+                    //------------------------------
+                    //Product already exists in products table
+                    //------------------------------
+                    else if (Db_product) {
+                        await axios.post(
+                            `${API_URL}/dashboard/new_existing_prod`,
+                            {
+                                prod_code: ocr_prod.barcode,
+                                prod_name: ocr_prod.product_name,
+                                quantity: Number(ocr_prod.new_quantity),
+                                category: Number(ocr_prod.category_id),
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        )
+                        setDb_product(false);
+
+                    }
+                    // -----------------------------
+                    // Product doesn't exist
+                    // -----------------------------
+
+                    else {
+
+                        await axios.post(
+                            `${API_URL}/dashboard/new_prod`,
+                            {
+                                prod_code: ocr_prod.barcode,
+                                prod_name: ocr_prod.product_name,
+                                cat_id: Number(ocr_prod.category_id),
+                                quantity: Number(ocr_prod.new_quantity)
+                            },
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${token}`
+                                }
+                            }
+                        );
+                    }
+
+
+                    // --------------------------------
+                    // 3. Add product to the supply
+                    // --------------------------------
+
+                    await axios.post(
+                        `${API_URL}/supplied_products/new-supplied-product`,
+                        {
+                            sup_id,
+                            prod_code: ocr_prod.barcode,
+                            quantity: Number(ocr_prod.new_quantity)
+                        },
+                        {
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            }
+                        }
+                    );
+                })
+            );
+
+            toast.success("Supply from OCR added successfully!");
+
+            // Empty the list after everything succeeded
+            setOCRproducts([]);
+
+        } catch (err) {
+
+            console.error(
+                "Error while inserting OCR products:",
+                err
+            );
+
+            toast.error("Supply could not be added!");
+        }
+    };
+
     return (
         <div className="flex flex-col gap-6">
 
@@ -483,21 +660,35 @@ function Add_products() {
                                 <th className="px-4 py-3">Category</th>
                                 <th className="px-4 py-3">Current Quantity</th>
                                 <th className="px-4 py-3">Quantity</th>
+                                <th>
+                                    <button className='px-4 py-3 border border-white rounded-md'
+                                        onClick={() => setEditable(!editable)}>
+                                        {editable ? 'Cancel' : 'Edit'}
+                                    </button>
+                                </th>
                             </tr>
+
                         </thead>
 
                         <tbody>
+
                             {OCRproducts.map((product, index) => (
+
                                 <tr
                                     key={index}
                                     className="border-t border-white/10 hover:bg-base-200"
                                 >
+
                                     <td className="px-4 py-3">
-                                        {product.barcode}
+                                        {editable ? (
+                                            <input type="text" name="barcode" value={product.barcode} onChange={(e) => editOCRProducts(index, 'barcode', e.target.value)} />
+                                        ) : product.barcode}
                                     </td>
 
                                     <td className="px-4 py-3">
-                                        {product.product_name}
+                                        {editable ? (
+                                            <input type="text" name="product_name" value={product.product_name} onChange={(e) => editOCRProducts(index, 'product_name', e.target.value)} />
+                                        ) : product.product_name}
                                     </td>
 
                                     <td className="px-4 py-3">
@@ -505,7 +696,7 @@ function Add_products() {
                                             name="cat_id"
                                             className="select w-full"
                                             required
-                                            value={prodCategory}
+                                            value={product.category_id}
                                             onChange={(e) => setProdCAtegory(e.target.value)}
                                         >
 
@@ -530,8 +721,11 @@ function Add_products() {
                                     </td>
 
                                     <td className="px-4 py-3">
-                                        {product.new_quantity}
+                                        {editable ? (
+                                            <input type="number" name="new_quantity" value={product.new_quantity} onChange={(e) => editOCRProducts(index, 'new_quantity', e.target.value)} />
+                                        ) : product.new_quantity}
                                     </td>
+
                                     <td className="px-4 py-3">
                                         <button
                                             type="button"
@@ -545,13 +739,14 @@ function Add_products() {
                                             Delete
                                         </button>
                                     </td>
+
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                     <button
                         type="button"
-                        onClick={AddMultipleSuppliedProducts}
+                        onClick={AddOCRProducts}
                         className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
                     > Save
                     </button>
@@ -848,7 +1043,6 @@ function Add_products() {
                     </table>
                     <button
                         type="button"
-                        onClick={AddMultipleSuppliedProducts}
                         className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
                     > Save
                     </button>

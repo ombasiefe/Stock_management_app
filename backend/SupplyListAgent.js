@@ -18,13 +18,14 @@ export async function SupplyListAgent({ supply_period, previous_sold_units, top_
     const response = await ai.models.generateContent({
         model: 'gemini-3.8-flash',
         contents: `You are an expert supply chain analyst and automated inventory manager. 
-        Analyze the comprehensive retail dataset provided below. 
+        Analyze the comprehensive retail dataset provided below for a ${supply_period}-day supply cycle.
 
-        Your objectives:
-        1. Compare current sales statistics against previous period sold units to determine consumption velocity trends (rising, stable, or declining demand).
-        2. Give absolute restock priority to items featured in the top 10 best sellers and top-performing categories.
-        3. Cross-reference with supplied products history to ensure you don't recommend redundant or premature reorders.
-        4. Calculate precise, data-driven suggested supply quantities and assign priority levels (High, Medium, Low) for each item requiring replenishment.
+        CRITICAL INSTRUCTIONS:
+        1. Evaluate EVERY product present in the inventory/sales statistics data, not just the top 10 best sellers. 
+        2. Cross-reference current stock levels with consumption velocity. If an item has low stock and is depleting fast, it must be included in the suggestions regardless of whether it is in the top 10.
+        3. Use the 'top_10_products_in_sales' and 'most_sold_categories' as priority weights to adjust quantities upward, but do NOT restrict your output solely to those items.
+        4. Cross-reference with 'supplied_products' history to avoid recommending items that were very recently restocked.
+        5. Calculate precise, data-driven suggested supply quantities and assign priority levels (High, Medium, Low) for all items that require replenishment.
 
         Dataset Context:
         ${JSON.stringify(inventoryPayload, null, 2)}`,

@@ -8,18 +8,19 @@ function Ai_Supply_List() {
         const formData = new FormData(e.currentTarget)
         const supply_period = Number(formData.get('supply_period'));
 
-
-        await axios.post(`${API_URL}/ai/supply-list-generator/${supply_period}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${localStorage.getItem("token")}`
-                }
-            }).then(res => {
-                console.log("Supply list", res.data)
-            })
-            .catch(err => {
-                console.error(err)
-            })
+        const token = localStorage.getItem("token");
+        try {
+            const response = await axios.post(`${API_URL}/ai/supply-list-generator/${supply_period}`, {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
+            console.log("Supply list", response.data)
+        }
+        catch (err) {
+            console.error(err)
+        }
     }
     return (
         <div>

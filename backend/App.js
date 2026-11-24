@@ -192,7 +192,7 @@ const sendWeeklyEmails = async () => {
                             </h2>
 <div style="text-align: center; padding: 20px 0;">
     <img
-        src="https://stock-management-app-five.vercel.app/static/media/Smartventory_Logo._Horizontalpng-removebg-preview(1).077b42cb49e1fd0ad21a.png"
+        src="https://stock-management-app-five.vercel.app/Smartventory_Logo.png"
         alt="Smartventory Logo"
         width="150"
         style="display: block; margin: auto; max-width: 150px;"

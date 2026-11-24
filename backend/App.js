@@ -46,7 +46,6 @@ import multer from "multer";
 import vision from "@google-cloud/vision";
 import { ParseInvoice } from "./InvoiceParser.js";
 import { SupplyListAgent } from "./SupplyListAgent.js";
-import Logo from '../public/Smartventory_Logo.png'
 dotenv.config();
 
 const upload = multer();
@@ -192,7 +191,7 @@ const sendWeeklyEmails = async () => {
                             </h2>
 <div style="text-align: center; padding: 20px 0;">
     <img
-        src=${Logo}
+        src=''
         alt="Smartventory Logo"
         width="150"
         style="display: block; margin: auto; max-width: 150px;"

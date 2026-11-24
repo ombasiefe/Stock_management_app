@@ -20,7 +20,7 @@ function Products_Number_Card() {
             });
     }, []);
     return (
-        <div className="card bg-base-100 w-max md:w-96 shadow-sm border border-white">
+        <div className="card bg-base-100 w-max md:w-96 shadow-sm border dark:border-white border-gray-600" >
             <div className="card-body ">
                 <div className='flex'>
                     <h1 className="card-title text-2xl hidden md:block"> Products </h1>

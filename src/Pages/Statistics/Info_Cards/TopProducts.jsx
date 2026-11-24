@@ -24,22 +24,22 @@ function TopProducts() {
             })
     }, [])
     return (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-700/70 shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-slate-700/70 shadow-sm overflow-hidden">
 
             {/* Header */}
-            <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-700/70">
+            <div className="px-6 py-5 border-b border-slate-700/70">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h2 className="text-lg font-bold text-slate-800 dark:text-white">
+                        <h2 className="text-lg font-bold text-white">
                             Top 10 Products
                         </h2>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <p className="text-xs text-slate-400 mt-1">
                             Best-selling products over the last 30 days
                         </p>
                     </div>
 
                     <svg
-                        className="w-6 h-6 text-blue-600 dark:text-blue-400"
+                        className="w-6 h-6 text-blue-400"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -57,7 +57,7 @@ function TopProducts() {
             {/* Table */}
             <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
-                    <thead className="text-xs uppercase text-slate-500 dark:text-slate-400">
+                    <thead className="text-xs uppercase text-slate-400">
                         <tr>
                             <th className="px-6 py-4 font-semibold">Rank</th>
                             <th className="px-6 py-4 font-semibold">Product Code</th>
@@ -67,35 +67,35 @@ function TopProducts() {
                         </tr>
                     </thead>
 
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-700/70">
+                    <tbody className="divide-y divide-slate-700/70">
                         {topProducts.length > 0 ? (
                             topProducts.map((product, index) => (
                                 <tr
                                     key={product.Prod_code}
-                                    className="hover:bg-slate-50/50 dark:hover:bg-slate-700/10 transition-colors"
+                                    className="hover:bg-slate-700/10 transition-colors"
                                 >
                                     <td className="px-6 py-4">
                                         <span className={`font-semibold ${index === 0
-                                                ? 'text-amber-500'
-                                                : index === 1
-                                                    ? 'text-slate-400'
-                                                    : index === 2
-                                                        ? 'text-orange-500'
-                                                        : 'text-slate-500 dark:text-slate-400'
+                                            ? 'text-amber-500'
+                                            : index === 1
+                                                ? 'text-slate-400'
+                                                : index === 2
+                                                    ? 'text-orange-500'
+                                                    : 'text-slate-400'
                                             }`}>
                                             #{index + 1}
                                         </span>
                                     </td>
 
-                                    <td className="px-6 py-4 text-slate-500 dark:text-slate-400">
+                                    <td className="px-6 py-4 text-slate-400">
                                         {product.Prod_code}
                                     </td>
 
-                                    <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
+                                    <td className="px-6 py-4 font-medium text-slate-200">
                                         {product.Prod_name}
                                     </td>
 
-                                    <td className="px-6 py-4 text-center font-semibold text-blue-600 dark:text-blue-400">
+                                    <td className="px-6 py-4 text-center font-semibold text-blue-400">
                                         {product.sold_units}
                                     </td>
 
@@ -109,7 +109,7 @@ function TopProducts() {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="5" className="px-6 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+                                <td colSpan="5" className="px-6 py-12 text-center text-sm text-slate-400">
                                     No product sales found.
                                 </td>
                             </tr>
@@ -119,12 +119,12 @@ function TopProducts() {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-slate-200 dark:border-slate-700/70 flex items-center justify-between">
+            <div className="px-6 py-3 border-t border-slate-700/70 flex items-center justify-between">
                 <p className="text-xs text-slate-400">
                     Showing {topProducts.length} of 10 products
                 </p>
 
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-400">
                     Last {period} days
                 </span>
             </div>

@@ -46,6 +46,7 @@ import multer from "multer";
 import vision from "@google-cloud/vision";
 import { ParseInvoice } from "./InvoiceParser.js";
 import { SupplyListAgent } from "./SupplyListAgent.js";
+import Logo from '../public/Smartventory_Logo.png'
 dotenv.config();
 
 const upload = multer();
@@ -191,7 +192,7 @@ const sendWeeklyEmails = async () => {
                             </h2>
 <div style="text-align: center; padding: 20px 0;">
     <img
-        src=''
+        src="https://stock-management-app-five.vercel.app/static/media/Smartventory_Logo._Horizontalpng-removebg-preview(1).077b42cb49e1fd0ad21a.png"
         alt="Smartventory Logo"
         width="150"
         style="display: block; margin: auto; max-width: 150px;"
@@ -277,7 +278,7 @@ cron.schedule(
 );
 console.log("Weekly email cron job registered.");
 
-sendWeeklyEmails();
+// sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {

@@ -46,7 +46,6 @@ import multer from "multer";
 import vision from "@google-cloud/vision";
 import { ParseInvoice } from "./InvoiceParser.js";
 import { SupplyListAgent } from "./SupplyListAgent.js";
-import Logo from '../public/Smartventory_Logo.png'
 dotenv.config();
 
 const upload = multer();

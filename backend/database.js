@@ -145,9 +145,9 @@ export async function update_lowStockLimit(limit, user) {
 }
 
 //Home page Queries
-export async function get_Low_Stock_Products(user_id) {
+export async function get_Low_Stock_Products(limit, user_id) {
     const [Low_Stock_products] = await pool.query(
-        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, category.Cat_name AS Category FROM products, users_products,category WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10 AND category.Cat_id=users_products.Category", [user_id]
+        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, category.Cat_name AS Category FROM products, users_products,category WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=? AND category.Cat_id=users_products.Category", [limit, user_id]
     );
     console.log(Low_Stock_products)
     return Low_Stock_products;

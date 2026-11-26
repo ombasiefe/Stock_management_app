@@ -439,7 +439,10 @@ app.patch('/update-low-stock-limit', verifyToken, async (req, res) => {
 app.get('/low_stock_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
-        const low_stock_products = await get_Low_Stock_Products(user);
+        const user_data = await get_Profile_data(user);
+        const limit = user_data[0].Low_stock_prod_limit
+        console.log("limit:", limit)
+        const low_stock_products = await get_Low_Stock_Products(limit, user);
         res.json(low_stock_products);
     } catch (err) {
         console.error(err);

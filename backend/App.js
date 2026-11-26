@@ -31,7 +31,8 @@ import {
     getTop10Products,
     getTop10SuppliedProducts,
     getSuppliesVSsales,
-    update_userMetricsDay_numbers
+    update_userMetricsDay_numbers,
+    update_lowStockLimit
 } from "./database.js";
 
 import jwt from "jsonwebtoken";
@@ -419,6 +420,18 @@ app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
         });
     } catch (err) {
         console.error("An error occured while updating Metrics day !", err);
+    }
+})
+app.patch('/update-low-stock-limit', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { limit } = req.body;
+    try {
+        const newLimit = await update_lowStockLimit(limit, user)
+        return res.status(201).json({
+            message: "Low stock limit updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating low stock limit !", err);
     }
 })
 

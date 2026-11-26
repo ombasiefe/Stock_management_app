@@ -137,6 +137,12 @@ export async function update_userMetricsDay_numbers(metrics_day, user) {
     )
     return true;
 }
+export async function update_lowStockLimit(limit, user) {
+    const [low_stock_limit] = await pool.query(
+        `UPDATE users SET Low_stock_prod_limit=? WHERE user_id=?`, [limit, user]
+    )
+    return true;
+}
 
 //Home page Queries
 export async function get_Low_Stock_Products(user_id) {

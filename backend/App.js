@@ -603,6 +603,8 @@ app.delete('/dashboard/product/delete-product/:prod_code', verifyToken, async (r
 app.post("/api/google-ocr",
     verifyToken, upload.single("image"),
     async (req, res) => {
+        const user = req.user.user_id;
+
         try {
             if (!req.file) {
                 return res.status(400).json({
@@ -630,7 +632,7 @@ app.post("/api/google-ocr",
 
             for (const prod of products) {
                 console.log(prod.barcode)
-                const myDBproducts = await getSpecificProductFrom_my_table(prod.barcode);
+                const myDBproducts = await getSpecificProductFrom_my_table(prod.barcode, user);
 
                 const myProductData = myDBproducts?.data || myDBproducts;
                 console.log("myProductData:", myProductData)

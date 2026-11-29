@@ -286,6 +286,7 @@ function Add_products() {
         }
 
         try {
+            console.log("IT WORKS")
             const sup_date = new Date()
                 .toISOString()
                 .split("T")[0]
@@ -325,13 +326,13 @@ function Add_products() {
                     );
 
                     const existingProduct = response.data;
-
+                    console.log("existingProduct:", existingProduct)
 
                     // -----------------------------
                     // Product already exists
                     // -----------------------------
 
-                    if (existingProduct) {
+                    if (existingProduct.quantity > 0) {
 
                         const currentQuantity =
                             Number(existingProduct.quantity);
@@ -944,7 +945,11 @@ function Add_products() {
                                 <label className="flex flex-col gap-2">
                                     <span className="text-sm font-medium">Category</span>
 
-                                    <select name='cat_id'>
+                                    <select name='cat_id'
+                                        required
+                                        value={prodCategory}
+                                        onChange={(e) => setProdCAtegory(e.target.value)}
+                                    >
                                         {category && (
                                             <option >{categoryName}</option>
                                         )}
@@ -1044,6 +1049,7 @@ function Add_products() {
                     <button
                         type="button"
                         className="w-full align-middle  rounded-lg bg-[#C46838] px-4 py-3 font-semibold text-white hover:opacity-90"
+                        onClick={AddMultipleSuppliedProducts}
                     > Save
                     </button>
                 </div>

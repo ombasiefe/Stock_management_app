@@ -278,9 +278,9 @@ export async function add_existing_product(prod_code, quantity, category, user_i
     return true;
 }
 
-export async function getSpecificProductFrom_my_table(prod_code) {
+export async function getSpecificProductFrom_my_table(prod_code, user) {
     const [product] = await pool.query(
-        'SELECT * FROM All_products_view WHERE Prod_code=?', [prod_code]
+        'SELECT * FROM All_products_view WHERE Prod_code=? AND user_id=?', [prod_code, user]
     )
     console.log("Product is:", product)
     return product[0];

@@ -531,9 +531,11 @@ app.post('/dashboard/new_existing_prod', verifyToken, async (req, res) => {
 
 app.get('/dashboard/product/:prod_code', verifyToken, async (req, res) => {
     const { prod_code } = req.params;
+    const user = req.user.user_id;
+
     var product;
     try {
-        product = await getSpecificProductFrom_my_table(prod_code);
+        product = await getSpecificProductFrom_my_table(prod_code, user);
         if (product) {
             console.log("my product is:", product)
             return res.json(product);

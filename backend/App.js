@@ -627,7 +627,7 @@ app.post("/api/google-ocr",
             console.log("Parse_result:", parsedData);
 
             const products = parsedData.items;
-            console.log("Products extracted from OCR:")
+            console.log("Products extracted from OCR:", products)
             const finalProducts = [];
 
             for (const prod of products) {

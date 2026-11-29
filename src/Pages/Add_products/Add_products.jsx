@@ -213,11 +213,11 @@ function Add_products() {
                 setDb_product(true);
                 console.log("is DB product:", Db_product)
                 setProdName(res.data.Prod_name || res.data.prod_name)
-                console.log("product Name :", res.data.Prod_name)
+                console.log("product Name :", res.data.Prod_name || res.data.prod_name)
                 console.log("product Category:", res.data.Category || res.data.category)
                 setQuantity(res.data.quantity)
 
-                const categoryRes = await axios.get(`${API_URL}/dashboard/category/${res.data.Category || res.data.category}`,
+                const categoryRes = await axios.get(`${API_URL}/dashboard/category/${res.data.cat_id || res.data.category}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

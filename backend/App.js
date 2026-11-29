@@ -650,7 +650,7 @@ app.post("/api/google-ocr",
                     if (productData) {
                         finalProducts.push({
                             barcode: prod.barcode,
-                            product_name: productData.prod_name,
+                            product_name: productData.prod_name || productData.Prod_name,
                             category: productData.category,
                             current_quantity: productData.quantity || 0,
                             new_quantity: prod.quantity

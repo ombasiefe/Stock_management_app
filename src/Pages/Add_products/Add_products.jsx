@@ -482,7 +482,7 @@ function Add_products() {
             );
 
             const sup_id = supplyResponse.data.supply.sup_id;
-
+            console.log("OCR products:", OCRproducts)
             // --------------------------------
             // 2. Process every product
             // --------------------------------
@@ -501,14 +501,14 @@ function Add_products() {
                     );
 
                     const existingProduct = response.data;
-
+                    console.log("existing OCR product: ", existingProduct)
 
                     // -----------------------------
                     // Product already exists
                     // -----------------------------
 
-                    if (existingProduct) {
-
+                    if (existingProduct.quantity > 0) {
+                        console.log("first")
                         const currentQuantity =
                             Number(existingProduct.quantity);
 
@@ -531,14 +531,15 @@ function Add_products() {
                     //------------------------------
                     //Product already exists in products table
                     //------------------------------
-                    else if (Db_product) {
+                    else if (existingProduct) {
+                        console.log("second")
                         await axios.post(
                             `${API_URL}/dashboard/new_existing_prod`,
                             {
                                 prod_code: ocr_prod.barcode,
                                 prod_name: ocr_prod.product_name,
                                 quantity: Number(ocr_prod.new_quantity),
-                                category: Number(ocr_prod.category_id),
+                                category: Number(ocr_prod.category_id) || Number(existingProduct.Category),
                             },
                             {
                                 headers: {
@@ -554,7 +555,7 @@ function Add_products() {
                     // -----------------------------
 
                     else {
-
+                        console.log("last")
                         await axios.post(
                             `${API_URL}/dashboard/new_prod`,
                             {

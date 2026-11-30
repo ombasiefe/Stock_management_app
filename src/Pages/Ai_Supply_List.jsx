@@ -582,7 +582,8 @@ function Ai_Supply_List() {
 
                                     </table>
 
-                                    <div onClick={() => setShowPopup(true)} className='bg-orange-500 text-white  hover:scale-x-90 hover:cursor-pointer text-center p-2 rounded-md'>
+                                    <div onClick={() => setShowPopup(true)}
+                                        className='bg-orange-500 text-white  hover:scale-x-90 hover:cursor-pointer text-center p-2 rounded-md'>
                                         <button >Add +</button>
                                     </div>
                                 </div>
@@ -686,7 +687,7 @@ function Ai_Supply_List() {
 
                                     <button
                                         type="submit"
-                                        className="rounded-lg bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white hover:text-bl active:scale-95"
+                                        className="rounded-lg bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white hover:text-black active:scale-95"
                                     >
                                         + Add Product
                                     </button>

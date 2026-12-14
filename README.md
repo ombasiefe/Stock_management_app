@@ -69,7 +69,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-Copyright © 2026 [Το όνομά σου].
+Copyright © 2026 EFE OMPASI.
 All Rights Reserved.
 
 The source code is publicly available for viewing

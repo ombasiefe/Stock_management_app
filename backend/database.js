@@ -75,6 +75,7 @@ FROM (
 ) AS product_data`, [days_number, days_number, days_number - 1, user_id]);
     return products;
 }
+//Sales 
 export async function getAll_Sold_products(user_id) {
     const [sold_products] = await pool.query('SELECT * FROM sold_products_view WHERE User_id=?', [user_id]);
     return sold_products;
@@ -88,7 +89,7 @@ export async function get_Sold_products_Date_Category_based(from_date, to_date, 
     const [sold_products_date_category_based] = await pool.query('SELECT * FROM sold_products_view WHERE Sal_date BETWEEN  ? AND  ? AND Cat_name=? AND User_id=?', [from_date, to_date, category, user_id]);
     return sold_products_date_category_based;
 }
-
+//Supplies
 export async function getSupplied_products(user_id) {
     const [supplied_products] = await pool.query('SELECT * FROM supplied_products_view  WHERE User_id=?', [user_id]);
     return supplied_products;
@@ -136,11 +137,17 @@ export async function update_userMetricsDay_numbers(metrics_day, user) {
     )
     return true;
 }
+export async function update_lowStockLimit(limit, user) {
+    const [low_stock_limit] = await pool.query(
+        `UPDATE users SET Low_stock_prod_limit=? WHERE user_id=?`, [limit, user]
+    )
+    return true;
+}
 
 //Home page Queries
-export async function get_Low_Stock_Products(user_id) {
+export async function get_Low_Stock_Products(limit, user_id) {
     const [Low_Stock_products] = await pool.query(
-        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, category.Cat_name AS Category FROM products, users_products,category WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=10 AND category.Cat_id=users_products.Category", [user_id]
+        "SELECT products.Prod_code, products.Prod_name, users_products.Quantity, category.Cat_name AS Category FROM products, users_products,category WHERE User_id=? AND products.Prod_code=users_products.Prod_code AND Quantity<=? AND category.Cat_id=users_products.Category", [user_id, limit]
     );
     console.log(Low_Stock_products)
     return Low_Stock_products;
@@ -271,9 +278,9 @@ export async function add_existing_product(prod_code, quantity, category, user_i
     return true;
 }
 
-export async function getSpecificProductFrom_my_table(prod_code) {
+export async function getSpecificProductFrom_my_table(prod_code, user) {
     const [product] = await pool.query(
-        'SELECT * FROM All_products_view WHERE Prod_code=?', [prod_code]
+        'SELECT * FROM All_products_view WHERE Prod_code=? AND user_id=?', [prod_code, user]
     )
     console.log("Product is:", product)
     return product[0];

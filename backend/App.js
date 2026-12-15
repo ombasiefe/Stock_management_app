@@ -31,8 +31,10 @@ import {
     getTop10Products,
     getTop10SuppliedProducts,
     getSuppliesVSsales,
-    update_userMetricsDay_numbers
+    update_userMetricsDay_numbers,
+    update_lowStockLimit
 } from "./database.js";
+
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 
@@ -43,16 +45,17 @@ import cron from 'node-cron';
 // Google cloud vision API Setup
 import multer from "multer";
 import vision from "@google-cloud/vision";
-
+import { ParseInvoice } from "./InvoiceParser.js";
+import { SupplyListAgent } from "./SupplyListAgent.js";
 dotenv.config();
 
-// const upload = multer();
-// const credentials = JSON.parse(
-//     process.env.GOOGLE_APPLICATION_CREDENTIALS
-// );
-// const client = new vision.ImageAnnotatorClient({
-//     credentials,
-// });
+const upload = multer();
+const credentials = JSON.parse(
+    process.env.GOOGLE_APPLICATION_CREDENTIALS
+);
+const client = new vision.ImageAnnotatorClient({
+    credentials,
+});
 
 const app = express();
 app.use(express.json());
@@ -189,7 +192,7 @@ const sendWeeklyEmails = async () => {
                             </h2>
 <div style="text-align: center; padding: 20px 0;">
     <img
-        src="https://stock-management-app-five.vercel.app/logo.png"
+        src="https://stock-management-app-five.vercel.app/Smartventory_Logo.png"
         alt="Smartventory Logo"
         width="150"
         style="display: block; margin: auto; max-width: 150px;"
@@ -275,7 +278,7 @@ cron.schedule(
 );
 console.log("Weekly email cron job registered.");
 
-// sendWeeklyEmails();
+//sendWeeklyEmails();
 
 //Get all products from Table Products 
 app.get('/products', verifyToken, async (req, res) => {
@@ -419,12 +422,27 @@ app.patch('/update-metrics-day-number', verifyToken, async (req, res) => {
         console.error("An error occured while updating Metrics day !", err);
     }
 })
+app.patch('/update-low-stock-limit', verifyToken, async (req, res) => {
+    const user = req.user.user_id;
+    const { limit } = req.body;
+    try {
+        const newLimit = await update_lowStockLimit(limit, user)
+        return res.status(201).json({
+            message: "Low stock limit updated successfully !",
+        });
+    } catch (err) {
+        console.error("An error occured while updating low stock limit !", err);
+    }
+})
 
 
 app.get('/low_stock_products', verifyToken, async (req, res) => {
     const user = req.user.user_id;
     try {
-        const low_stock_products = await get_Low_Stock_Products(user);
+        const user_data = await get_Profile_data(user);
+        const limit = user_data[0].Low_stock_prod_limit
+        console.log("limit:", limit)
+        const low_stock_products = await get_Low_Stock_Products(limit, user);
         res.json(low_stock_products);
     } catch (err) {
         console.error(err);
@@ -513,9 +531,11 @@ app.post('/dashboard/new_existing_prod', verifyToken, async (req, res) => {
 
 app.get('/dashboard/product/:prod_code', verifyToken, async (req, res) => {
     const { prod_code } = req.params;
+    const user = req.user.user_id;
+
     var product;
     try {
-        product = await getSpecificProductFrom_my_table(prod_code);
+        product = await getSpecificProductFrom_my_table(prod_code, user);
         if (product) {
             console.log("my product is:", product)
             return res.json(product);
@@ -579,33 +599,99 @@ app.delete('/dashboard/product/delete-product/:prod_code', verifyToken, async (r
         console.error('An error occured while deleting the product.', err);
     }
 })
-// app.post("/api/google-ocr",
-//     verifyToken, upload.single("image"),
-//     async (req, res) => {
-//         try {
-//             const [result] = await client.documentTextDetection({
-//                 image: {
-//                     content: req.file.buffer,
-//                 },
-//             });
-//             const extractedText = result.fullTextAnnotation?.text || "";
-//             res.json({ success: true, text: extractedText });
-//         } catch (error) {
-//             console.error(error);
-//             res.status(500).json({
-//                 success: false,
-//                 error: error.message
-//             });
-//         }
-//     }
-// )
+//GOOGLE OCR 
+app.post("/api/google-ocr",
+    verifyToken, upload.single("image"),
+    async (req, res) => {
+        const user = req.user.user_id;
 
-// app.get("/vision-test", async (req, res) => {
-//     res.json({
-//         googleCredentialsIsLoaded:
-//             !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
-//     });
-// });
+        try {
+            if (!req.file) {
+                return res.status(400).json({
+                    success: false,
+                    error: "No image uploaded"
+                });
+            }
+
+            const [result] = await client.documentTextDetection({
+                image: {
+                    content: req.file.buffer,
+                },
+            });
+
+            const extractedText = result.fullTextAnnotation?.text || "";
+
+            const categories = await getAllCategories();
+            // Call your function and await its result
+            const parsedData = await ParseInvoice({ text: extractedText, availableCategories: categories });
+            console.log("Parse_result:", parsedData);
+
+            const products = parsedData.items;
+            console.log("Products extracted from OCR:", products)
+            const finalProducts = [];
+
+            for (const prod of products) {
+                console.log(prod.barcode)
+                const myDBproducts = await getSpecificProductFrom_my_table(prod.barcode, user);
+
+                const myProductData = myDBproducts?.data || myDBproducts;
+                console.log("myProductData:", myProductData)
+
+                if (myProductData && myProductData.quantity > 0) {
+                    finalProducts.push({
+                        barcode: prod.barcode,
+                        product_name: myProductData.prod_name,
+                        category: myProductData.category,
+                        current_quantity: myProductData.quantity,
+                        new_quantity: prod.quantity
+                    });
+                } else {
+                    const productData = await getSpecificProduct(prod.barcode);
+                    if (productData) {
+                        finalProducts.push({
+                            barcode: prod.barcode,
+                            product_name: productData.prod_name || productData.Prod_name,
+                            category: productData.category,
+                            current_quantity: productData.quantity || 0,
+                            new_quantity: prod.quantity
+                        });
+                    } else {
+                        finalProducts.push({
+                            barcode: prod.barcode,
+                            product_name: prod.description || prod.prod_name, // fallback to Gemini's description field
+                            category: prod.matched_category || prod.category,
+                            current_quantity: 0,
+                            category_id: prod.category_id,
+                            new_quantity: prod.quantity
+                        });
+                    }
+                }
+            }
+
+
+            // Send the structured JSON data back to the client instead of just raw text
+            res.json({
+                success: true,
+                raw_text: extractedText,
+                data: finalProducts
+            });
+
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({
+                success: false,
+                error: error.message
+            });
+        }
+    }
+)
+
+app.get("/vision-test", async (req, res) => {
+    res.json({
+        googleCredentialsIsLoaded:
+            !!process.env.GOOGLE_APPLICATION_CREDENTIALS,
+    });
+});
 
 app.post('/supplied_products/new-supply', verifyToken, async (req, res) => {
     const { sup_date } = req.body;
@@ -837,7 +923,38 @@ app.get('/analytics/statistics/supplies-vs-sales', verifyToken, async (req, res)
         });
     }
 })
+//AI supplyList Generator (Agent)
+app.post('/ai/supply-list-generator/:supply_period', verifyToken, async (req, res) => {
+    try {
+        const user = req.user.user_id
+        const { supply_period } = req.params;
+        const profileData = await get_Profile_data(user);
+        const period = profileData[0].Metrics_day_number;
+        console.log("period", period);
+        const prvious_period_sold_units = await getPreviusSoldUnits(period, user);
+        const top_10_sold_products = await getTop10Products(period, user);
+        const most_sold_categories = await getMost_Sold_Categories(user);
+        const sold_products_statistics = await get_Sold_Products_Statistics(user);
+        const supplied_products_list = await getSupplied_products(user);
 
+        const supply_list = await SupplyListAgent({
+            supply_period, previous_sold_units: prvious_period_sold_units,
+            top_10_products_in_sales: top_10_sold_products, most_sold_categories,
+            sold_products_statistics, supplied_products: supplied_products_list
+        })
+
+        res.json({
+            success: true,
+            data: supply_list
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            success: false,
+            error: err.message
+        });
+    }
+})
 
 
 

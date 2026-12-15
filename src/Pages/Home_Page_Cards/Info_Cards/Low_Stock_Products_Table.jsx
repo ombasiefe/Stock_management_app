@@ -15,7 +15,7 @@ function Low_Stock_Products_Table() {
             })
     }, [])
     return (
-        <div className="overflow-x-auto border border-white rounded-md min-w-[400px]">
+        <div className="overflow-x-auto border dark:border-white border-gray-600 rounded-md min-w-[400px]">
             <h1 className='text-center text-2xl'>Low Stock Products</h1>
             <table className="table">
                 {/* head */}

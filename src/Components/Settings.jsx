@@ -88,6 +88,30 @@ function Settings() {
             toast.success("User Metrics day updated successfully !");
         }
     }
+    const updateLowStockLimit = async (e) => {
+        const token = localStorage.getItem('token')
+
+        e.preventDefault();
+
+        const low_stock_limit = e.target.low_stock_limit.value
+
+        if ((low_stock_limit === profileData.Low_stock_prod_limit)) {
+            //console.log('true')
+            return;
+        } else {
+            await axios.patch(`${API_URL}/update-low-stock-limit`,
+                {
+                    limit: low_stock_limit
+                },
+                {
+                    headers:
+                        { Authorization: `Bearer ${token}` }
+                }
+            )
+            toast.success("Low stock limit updated successfully !");
+        }
+    }
+
     return (
 
         <div className="min-h-screen  p-6">
@@ -167,6 +191,28 @@ function Settings() {
                             />
                         </div>
                     ))}
+                    <div className='flex justify-between py-4'>
+                        <div className='flex flex-col'>
+                            <h2 className="text-sm font-medium text-gray-800">
+                                Low Stock Limit
+                            </h2>
+                            <p className="mt-1 text-xs text-gray-500"> Set your own low stock limit </p>
+                        </div>
+                        <div className='flex'>
+                            <form method='PUT' onSubmit={updateLowStockLimit}>
+                                <input
+                                    type="number"
+                                    min={0}
+                                    name='low_stock_limit'
+                                    defaultValue={profileData.Low_stock_prod_limit}
+                                    placeholder="Your Low stock limit... "
+                                    className="w-fit rounded-xl border  text-black border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none focus:border-orange-500"
+                                />
+                                <button type="submit" className="rounded-xl bg-orange-500 px-6 py-3  text-sm font-semibold w-max text-white transition hover:bg-emerald-700 "
+                                >Save</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Analytics Settings */}

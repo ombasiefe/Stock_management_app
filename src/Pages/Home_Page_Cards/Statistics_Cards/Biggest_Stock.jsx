@@ -18,7 +18,7 @@ function Biggest_Stock() {
             color: 'white',
             padding: '5px, 3px, 0 , 3px',
             minWidth: '250px'
-        }}>
+        }} className='border-gray-600'>
             <h2>Biggest Stock</h2>
             <PieChartTest />
         </div>

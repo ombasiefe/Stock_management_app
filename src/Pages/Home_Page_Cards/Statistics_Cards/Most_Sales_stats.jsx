@@ -12,13 +12,13 @@ function Most_Sales_stats() {
 
         <div style={{
             width: 'fit-content',
-            border: '1px solid white',
+
             borderRadius: '10px',
             backdropFilter: 'blur(10px)',
             color: 'white',
             padding: '10px',
             minWidth: '400px'
-        }}>
+        }} className='border  border-[#4B5563]'>
             <h2>Sales By Category</h2>
             <ThemeProvider theme={dark}>
                 <Most_Sold_Categories />

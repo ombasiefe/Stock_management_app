@@ -258,6 +258,7 @@ const Add_purchase = () => {
                                         id="barcode"
                                         value={barcode}
                                         onChange={(e) => setBarcode(e.target.value)}
+                                        required
                                         onKeyDown={(e) => {
                                             if (e.key === "Enter") {
                                                 handleSearch();
@@ -342,6 +343,7 @@ const Add_purchase = () => {
                                                         console.log("The Barcode is:", code);
 
                                                         setBarcode(code);
+                                                        handleSearch();
                                                         setShowScanner(false);
                                                     }}
                                                     onCameraError={(error) => {
@@ -391,7 +393,7 @@ const Add_purchase = () => {
                                     <path d="m20 20-4-4" />
                                 </svg>
 
-                                Search
+                                {!isMobile && 'Search'}
 
                             </button>
 
@@ -400,7 +402,7 @@ const Add_purchase = () => {
 
 
                     {/* ================= PRODUCT NAME ================= */}
-                    <div className="mb-7 flex flex-row gap-6">
+                    <div className="mb-7 flex flex-row flex-wrap gap-6">
 
                         {/* Product Name */}
                         <div className="flex flex-1 flex-col gap-2">

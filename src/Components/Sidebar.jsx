@@ -104,9 +104,9 @@ function Sidebar({ children }) {
                             </button>
                         </li>
                         <li>
-                            <button >
+                            <button onClick={() => navigate('/my-dashboard/ai_supply_list')}>
                                 <FaBrain />
-                                <span>AI Product list</span>
+                                <span>AI Supply list</span>
                             </button>
                         </li>
 

@@ -57,6 +57,9 @@ const client = new vision.ImageAnnotatorClient({
     credentials,
 });
 
+const app = express();
+
+app.use(express.json());
 const allowedOrigins = [
     "https://stock-management-app-five.vercel.app",
     "http://localhost:3000"
@@ -79,6 +82,21 @@ app.use(cors({
     },
     credentials: true
 }));
+(async () => {
+    try {
+        await transporter.verify();
+        console.log("Gmail SMTP connection successful!");
+    } catch (error) {
+        console.error("Gmail SMTP connection failed:", error.message);
+    }
+})()
+
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+    console.error("JWT_SECRET is missing in .env");
+    process.exit(1);
+}
+
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;

@@ -51,7 +51,7 @@ dotenv.config();
 
 const upload = multer();
 const credentials = JSON.parse(
-    process.env.GOOGLE_APPLICATION_CREDENTIALS
+    process.env.GOOGLE_CREDENTIALS_JSON
 );
 const client = new vision.ImageAnnotatorClient({
     credentials,

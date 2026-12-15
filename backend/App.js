@@ -57,31 +57,28 @@ const client = new vision.ImageAnnotatorClient({
     credentials,
 });
 
-const app = express();
-app.use(express.json());
+const allowedOrigins = [
+    "https://stock-management-app-five.vercel.app",
+    "http://localhost:3000"
+];
+
 app.use(cors({
-    origin: ["https://stock-management-app-five.vercel.app",
-        "http://localhost:3000"
-    ],
-    // origin: "http://localhost:3000",
+    origin: function (origin, callback) {
+        // Allow requests with no origin (e.g. mobile apps, Postman)
+        if (!origin) return callback(null, true);
+
+        // Allow exact matches OR Vercel preview URLs for your project
+        if (
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/stock-management-[a-z0-9-]+-ombasiefes-projects\.vercel\.app$/.test(origin)
+        ) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
 }));
-
-(async () => {
-    try {
-        await transporter.verify();
-        console.log("Gmail SMTP connection successful!");
-    } catch (error) {
-        console.error("Gmail SMTP connection failed:", error.message);
-    }
-})()
-
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET) {
-    console.error("JWT_SECRET is missing in .env");
-    process.exit(1);
-}
-
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
